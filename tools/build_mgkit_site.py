@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the МГКИТ materials browser inside the teaching repo.
+"""Build the УКИТ materials browser inside the teaching repo.
 
 Copies vetted files from ~/nextcloud/files/organized_hand/МГКИТ/published
 into <repo>/mgkit/, skipping anything that mentions student names, and
@@ -62,7 +62,7 @@ footer {{ margin-top: 28px; font-size: .8rem; opacity: .55 }}
 <ul>
 {items}
 </ul>
-<footer>Материалы курсов МГКИТ (МГУТУ им. К.Г. Разумовского).</footer>
+<footer>Материалы курсов УКИТ (МГУТУ им. К.Г. Разумовского).</footer>
 </body>
 </html>
 """
@@ -114,7 +114,7 @@ def write_indexes():
         up = "../" * depth
         crumbs = []
         if depth:
-            crumbs.append(f'<a href="{up}index.html">МГКИТ</a>')
+            crumbs.append(f'<a href="{up}index.html">УКИТ</a>')
             for i, part in enumerate(parts):
                 href = "../" * (depth - i - 1) + quote(part) + "/index.html"
                 crumbs.append(f'<a href="{href}">{part}</a>')
@@ -133,7 +133,7 @@ def write_indexes():
             items.append(f'<li><a href="{quote(f)}">{f}</a><span class="size">{size}</span></li>')
         if not items:
             items.append("<li>— пусто —</li>")
-        title = "МГКИТ — материалы курсов" if rel == "." else rel.replace(os.sep, " / ")
+        title = "УКИТ — материалы курсов" if rel == "." else rel.replace(os.sep, " / ")
         html = PAGE_TMPL.format(title=title, crumbs=" → ".join(crumbs), items="\n".join(items))
         with open(os.path.join(root, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(html)
