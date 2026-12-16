@@ -15,7 +15,7 @@ dotfiles and \\input fragments are hidden.
 
 Run:  python3 tools/build_mgkit_site.py [--index-only]
 """
-import os, shutil, sys
+import os, re, shutil, sys
 from urllib.parse import quote
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +34,10 @@ EXCLUDE_FILES = {
 
 # extensions never listed on the pages (compilation helpers)
 HIDDEN_EXT = {'.cls', '.sh', '.py'}
+# images and TeX intermediate artifacts are assets, not downloadable documents
+IMAGE_EXT = {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.bmp', '.webp', '.ico'}
+ARTIFACT_EXT = {'.xdv', '.aux', '.log', '.out', '.toc', '.lof', '.lot',
+                '.fls', '.fdb_latexmk', '.ps', '.dvi', '.gz', '.bbl', '.blg'}
 
 COURSE_TITLES = {
     "ОП":        ("Основы программирования", "лекции, экзаменационные билеты, задачи, рабочие программы"),
@@ -102,7 +106,7 @@ def visible_file(d, fn):
     if fn.startswith('.') or fn == 'index.html':
         return False
     ext = os.path.splitext(fn)[1].lower()
-    if ext in HIDDEN_EXT:
+    if ext in HIDDEN_EXT or ext in IMAGE_EXT or ext in ARTIFACT_EXT:
         return False
     if ext == '.tex':
         # published as PDF instead; show source only as fallback
@@ -110,6 +114,82 @@ def visible_file(d, fn):
             return False
         return is_complete_doc(os.path.join(d, fn))
     return True
+
+
+def _balanced_brace(text, open_idx):
+    """open_idx points at '{'; return the balanced inner content or None."""
+    depth = 0
+    start = None
+    i = open_idx
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == '{':
+            depth += 1
+            if depth == 1:
+                start = i + 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0:
+                return text[start:i]
+        i += 1
+    return None
+
+
+def _clean_title(t):
+    t = re.sub(r'\\{2,}', ' ', t)            # \\ / \\\\ line breaks -> space
+    t = re.sub(r'\\[a-zA-Z@]+\*?', ' ', t)   # \command -> space
+    t = re.sub(r'\\([^a-zA-Z])', r'\1', t)   # \& \$ \_ -> bare character
+    t = t.replace('{', '').replace('}', '')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def extract_title(path):
+    """Meaningful document name from \\title or \\setDiscipline, or None."""
+    try:
+        with open(path, encoding='utf-8', errors='replace') as fh:
+            text = fh.read()
+    except OSError:
+        return None
+    for pat in (r'\\title\s*(?:\[[^\]]*\])?\s*\{', r'\\setDiscipline\s*\{'):
+        m = re.search(pat, text)
+        if m:
+            inner = _balanced_brace(text, m.end() - 1)
+            if inner:
+                cleaned = _clean_title(inner)
+                if cleaned:
+                    return cleaned
+    return None
+
+
+def year_of(name):
+    """Last 20xx year appearing in a file/dir name, else None."""
+    m = re.findall(r'20\d{2}', name)
+    return int(m[-1]) if m else None
+
+
+def base_label(root, fn):
+    """Human-friendly link text: document title (+ year) or cleaned name."""
+    base, ext = os.path.splitext(fn)
+    if ext.lower() in ('.tex', '.pdf'):
+        tex_path = os.path.join(root, base + '.tex')
+        if os.path.exists(tex_path):
+            title = extract_title(tex_path)
+            if title:
+                y = year_of(base)
+                if y and str(y) not in title:
+                    return f"{title} ({y})"
+                return title
+    return base.replace('_', ' ')
+
+
+def _sort_key(name):
+    """Newest-first: dated items by year desc, then undated by name."""
+    y = year_of(name)
+    return (0 if y else 1, -(y or 0), name.lower())
 
 
 def human_size(n):
@@ -198,20 +278,31 @@ def write_indexes():
                 href = "../" * (depth - i - 1) + quote(part) + "/index.html"
                 crumbs.append(f'<a href="{href}">{part}</a>')
         items = []
-        for d in dirs:
+        for d in sorted(dirs, key=_sort_key):
             if rel == "." and d in COURSE_TITLES:
                 name, desc = COURSE_TITLES[d]
                 items.append(f'<li><a class="dir" href="{quote(d)}/index.html">📁 {name}</a>'
                              f'<span class="size">{desc}</span></li>')
             else:
                 items.append(f'<li><a class="dir" href="{quote(d)}/index.html">📁 {d}/</a></li>')
-        for f in sorted(files):
-            if not visible_file(root, f):
-                continue
+        vis = sorted((f for f in files if visible_file(root, f)), key=_sort_key)
+        labels = {f: base_label(root, f) for f in vis}
+        counts = {}
+        for f in vis:
+            counts[labels[f]] = counts.get(labels[f], 0) + 1
+        for f in vis:
+            lab = labels[f]
+            if counts[lab] > 1:  # same title twice -> append a distinguishing token
+                stem, ext = os.path.splitext(f)
+                nums = re.findall(r'\d+', stem)
+                if nums:
+                    lab = f"{lab} {nums[-1]}"
+                else:
+                    lab = f"{lab} ({ext.lstrip('.')})"
             size = human_size(os.path.getsize(os.path.join(root, f)))
             note = '<span class="src">источник (не скомпилировано)</span>' \
                 if f.endswith('.tex') else ''
-            items.append(f'<li><a href="{quote(f)}">{f}</a>'
+            items.append(f'<li><a href="{quote(f)}">{lab}</a>'
                          f'<span class="size">{size}</span>{note}</li>')
         if not items:
             items.append("<li>— пусто —</li>")

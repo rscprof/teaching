@@ -70,7 +70,8 @@ jobs:
         run: |
           find mgkit -type f \( -name '*.aux' -o -name '*.log' -o -name '*.out' \
             -o -name '*.toc' -o -name '*.fls' -o -name '*.fdb_latexmk' \
-            -o -name '*.synctex.gz' -o -name '*.ps' -o -name '*.dvi' \) -delete
+            -o -name '*.synctex.gz' -o -name '*.ps' -o -name '*.dvi' \
+            -o -name '*.xdv' -o -name '*.bbl' -o -name '*.blg' \) -delete
 
       - name: Commit results
         run: |
