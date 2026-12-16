@@ -1,0 +1,85 @@
+name: Compile УКИТ materials to PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mgkit/**'
+      - 'tools/**'
+      - '.github/workflows/compile-mgkit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compile-mgkit
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-lang-cyrillic \
+            texlive-lang-greek \
+            texlive-science \
+            texlive-xetex \
+            texlive-pictures \
+            texlive-pstricks \
+            texlive-plain-generic \
+            texlive-fonts-recommended \
+            ghostscript \
+            fonts-liberation
+          # The materials reference Windows font names (Times New Roman, Arial,
+          # Courier New). XeTeX only resolves *installed* font family names -- it
+          # ignores fontconfig family aliases -- so install the real MS fonts.
+          # Best-effort: if the download fails, affected docs fall back to .tex.
+          sudo add-apt-repository -y multiverse >/dev/null 2>&1 || true
+          echo 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true' \
+            | sudo debconf-set-selections
+          sudo apt-get install -y ttf-mscorefonts-installer >/dev/null 2>&1 \
+            || echo 'WARNING: mscorefonts install failed; continuing'
+          fc-cache -f >/dev/null 2>&1 || true
+          fc-match "Times New Roman"
+          # sanity: all packages used by the materials must resolve
+          for f in verbatimbox.sty cprotect.sty uml.sty extarticle.cls \
+                   pstricks.sty pst-bar.sty pst-plot.sty pstricks-add.sty \
+                   listings.sty fancyvrb.sty tikz.sty fontspec.sty polyglossia.sty \
+                   siunitx.sty puenc-greek.def; do
+            kpsewhich "$f" >/dev/null || echo "MISSING: $f"
+          done
+
+      - name: Compile tex -> pdf
+        run: python3 tools/compile_tex.py
+
+      - name: Regenerate index pages
+        run: python3 tools/build_mgkit_site.py --index-only
+
+      - name: Remove leftover build artifacts
+        run: |
+          find mgkit -type f \( -name '*.aux' -o -name '*.log' -o -name '*.out' \
+            -o -name '*.toc' -o -name '*.fls' -o -name '*.fdb_latexmk' \
+            -o -name '*.synctex.gz' -o -name '*.ps' -o -name '*.dvi' \) -delete
+
+      - name: Commit results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A mgkit
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+          else
+            git commit -m 'УКИТ: скомпилированные PDF материалов [skip ci]'
+            git push
+          fi
