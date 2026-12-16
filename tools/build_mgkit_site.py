@@ -35,6 +35,8 @@ EXCLUDE_FILES = {
 # extensions never listed on the pages (build helpers and Office sources —
 # .docx/.doc are published as compiled PDFs by the CI, see compile_docx.py)
 HIDDEN_EXT = {'.cls', '.sh', '.py', '.docx', '.doc'}
+# never publish, never copy from source: spreadsheets with student grades
+FORBIDDEN_EXT = {'.ods'}
 # images and TeX intermediate artifacts are assets, not downloadable documents
 IMAGE_EXT = {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.bmp', '.webp', '.ico'}
 ARTIFACT_EXT = {'.xdv', '.aux', '.log', '.out', '.toc', '.lof', '.lot',
@@ -124,7 +126,6 @@ FILE_LABELS = {
     "ОП/2013/ktp.pdf": "Календарно-тематический план",
     "ОП/2013/ktp_new.pdf": "Календарно-тематический план (обновлённый)",
     "ОП/2013/problems_for_mk_2013.pdf": "Сборник практических работ",
-    "ОП/2013/ОП 2013.ods": "ОП 2013 (электронная таблица)",
     "ОП/2013/Лекции/all.pdf": "Полный курс лекций",
     "ОП/2013/КР/kr7.pdf": "Контрольная работа №7",
     "ОП/2013/КР/kr9.pdf": "Контрольная работа №9",
@@ -337,6 +338,9 @@ def excluded(rel):
         return True
     # .cpt are bare "\input{...}" stubs (ticket assembly helpers) - never published
     if os.path.splitext(rel)[1].lower() == '.cpt':
+        return True
+    # .ods spreadsheets hold student grades - never published, never synced
+    if os.path.splitext(rel)[1].lower() in FORBIDDEN_EXT:
         return True
     # _-prefixed files/dirs are stripped by Jekyll on GitHub Pages (404 there);
     # they are legacy drafts (_p/_q1/_q2.txt duplicates), never published
