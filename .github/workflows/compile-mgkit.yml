@@ -60,8 +60,16 @@ jobs:
             kpsewhich "$f" >/dev/null || echo "MISSING: $f"
           done
 
+      - name: Install LibreOffice (docx -> pdf)
+        run: |
+          sudo apt-get install -y --no-install-recommends libreoffice-writer
+          soffice --version
+
       - name: Compile tex -> pdf
         run: python3 tools/compile_tex.py
+
+      - name: Compile docx -> pdf
+        run: python3 tools/compile_docx.py
 
       - name: Regenerate index pages
         run: python3 tools/build_mgkit_site.py --index-only

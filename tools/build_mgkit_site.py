@@ -9,9 +9,9 @@ then regenerates index.html in every directory.
 --index-only: regenerate index pages from the current mgkit/ tree without
 copying (used by GitHub Actions after tex -> pdf compilation).
 
-Index rules: PDFs are published instead of .tex sources; .tex is shown only
-as a fallback when no compiled PDF exists. Build helpers (.cls/.sh/.py),
-dotfiles and \\input fragments are hidden.
+Index rules: only compiled output is published - PDFs replace .tex and
+.docx sources, which are never listed. Build helpers (.cls/.sh/.py), images,
+intermediate artifacts, dotfiles and \\input fragments are hidden.
 
 Run:  python3 tools/build_mgkit_site.py [--index-only]
 """
@@ -32,8 +32,9 @@ EXCLUDE_FILES = {
     os.path.join("ОП", "2014", "parents.txt"),       # student surnames + comments
 }
 
-# extensions never listed on the pages (compilation helpers)
-HIDDEN_EXT = {'.cls', '.sh', '.py'}
+# extensions never listed on the pages (build helpers and Office sources —
+# .docx/.doc are published as compiled PDFs by the CI, see compile_docx.py)
+HIDDEN_EXT = {'.cls', '.sh', '.py', '.docx', '.doc'}
 # images and TeX intermediate artifacts are assets, not downloadable documents
 IMAGE_EXT = {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.bmp', '.webp', '.ico'}
 ARTIFACT_EXT = {'.xdv', '.aux', '.log', '.out', '.toc', '.lof', '.lot',
