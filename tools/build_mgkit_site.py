@@ -92,15 +92,6 @@ def excluded(rel):
     return rel in EXCLUDE_FILES
 
 
-def is_complete_doc(path):
-    """True if the .tex is a standalone document (has \\documentclass)."""
-    try:
-        with open(path, encoding='utf-8', errors='replace') as f:
-            return '\\documentclass' in f.read(4096)
-    except OSError:
-        return False
-
-
 def visible_file(d, fn):
     """Whether a file in directory d should be listed."""
     if fn.startswith('.') or fn == 'index.html':
@@ -109,10 +100,8 @@ def visible_file(d, fn):
     if ext in HIDDEN_EXT or ext in IMAGE_EXT or ext in ARTIFACT_EXT:
         return False
     if ext == '.tex':
-        # published as PDF instead; show source only as fallback
-        if os.path.exists(os.path.join(d, fn[:-4] + '.pdf')):
-            return False
-        return is_complete_doc(os.path.join(d, fn))
+        # sources are never published directly - only their compiled PDFs
+        return False
     return True
 
 
@@ -263,11 +252,43 @@ def sync():
 
 
 def write_indexes():
+    # bottom-up: does a directory hold anything worth linking to?
+    _hc = {}
+
+    def has_content(d):
+        if d in _hc:
+            return _hc[d]
+        _hc[d] = False
+        try:
+            entries = os.listdir(d)
+        except OSError:
+            return False
+        res = False
+        for e in entries:
+            p = os.path.join(d, e)
+            if os.path.isdir(p):
+                if not e.startswith('.') and has_content(p):
+                    res = True
+                    break
+            elif visible_file(d, e):
+                res = True
+                break
+        _hc[d] = res
+        return res
+
     n = 0
+    pruned = 0
     for root, dirs, files in os.walk(DST):
         dirs.sort()
         dirs[:] = [d for d in dirs if not d.startswith('.')]
         rel = os.path.relpath(root, DST)
+        # a directory with nothing visible to list is not part of the site
+        if rel != "." and not has_content(root):
+            stale = os.path.join(root, "index.html")
+            if os.path.exists(stale):
+                os.remove(stale)
+                pruned += 1
+            continue
         parts = [] if rel == "." else rel.split(os.sep)
         depth = len(parts)
         up = "../" * depth
@@ -279,6 +300,8 @@ def write_indexes():
                 crumbs.append(f'<a href="{href}">{part}</a>')
         items = []
         for d in sorted(dirs, key=_sort_key):
+            if not has_content(os.path.join(root, d)):
+                continue
             if rel == "." and d in COURSE_TITLES:
                 name, desc = COURSE_TITLES[d]
                 items.append(f'<li><a class="dir" href="{quote(d)}/index.html">📁 {name}</a>'
@@ -300,18 +323,14 @@ def write_indexes():
                 else:
                     lab = f"{lab} ({ext.lstrip('.')})"
             size = human_size(os.path.getsize(os.path.join(root, f)))
-            note = '<span class="src">источник (не скомпилировано)</span>' \
-                if f.endswith('.tex') else ''
             items.append(f'<li><a href="{quote(f)}">{lab}</a>'
-                         f'<span class="size">{size}</span>{note}</li>')
-        if not items:
-            items.append("<li>— пусто —</li>")
+                         f'<span class="size">{size}</span></li>')
         title = "УКИТ — материалы курсов" if rel == "." else rel.replace(os.sep, " / ")
         html = PAGE_TMPL.format(title=title, crumbs=" → ".join(crumbs), items="\n".join(items))
         with open(os.path.join(root, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(html)
         n += 1
-    print(f"generated {n} index pages -> {DST}")
+    print(f"generated {n} index pages, pruned {pruned} empty dirs -> {DST}")
 
 
 def main():
