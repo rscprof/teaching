@@ -1,0 +1,347 @@
+\documentclass[a5paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[margin=0.6cm]{geometry}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{calc}
+\usetikzlibrary{automata}
+\usetikzlibrary{decorations.pathmorphing}
+
+\newcommand{\definitionnotindex}[1]{{\bfseries #1}}
+\newcommand{\definitionindex}[2]{\definitionnotindex{#2}\index{#1}}
+\newcommand{\definition}[1]{\definitionnotindex{#1}\index{#1}}
+
+
+\usepackage{makeidx}
+
+\usepackage{listings}
+
+\usepackage{amssymb}
+
+
+\newlength{\flowcharta} %a �� �����
+\newlength{\flowchartb} %b �� �����
+\setlength{\flowcharta}{15mm}
+\setlength{\flowchartb}{2\flowcharta} %������� �����
+
+
+%� ��������� ���������� ������ ��� ���������, ����� ������ ������ ������� ��������� ����-�����
+\makeatletter
+\pgfdeclareshape{fcloop}{
+\savedanchor{\upperleftcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=-0.5\flowcharta
+}
+\savedanchor{\leftcorner}{
+\pgf@y=0pt
+\pgf@x=-0.5\flowchartb
+}
+\savedanchor{\rightcorner}{
+\pgf@y=0pt
+\pgf@x=0.5\flowchartb
+}
+\savedanchor{\upperrightcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=0.5\flowcharta
+}
+\savedanchor{\downerleftcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=-0.5\flowcharta
+}
+\savedanchor{\downerrightcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowcharta
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downerrightcorner\pgf@x=0pt}
+\anchor{south}{\upperrightcorner\pgf@x=0pt}
+\anchor{east}{\pgf@y=0pt\pgf@x=.5\flowchartb}
+\anchor{west}{\pgf@y=0pt\pgf@x=-.5\flowchartb}
+\anchor{north east}{\downerrightcorner}
+\anchor{north west}{\downerleftcorner}
+\anchor{south west}{\upperleftcorner}
+\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+   \upperleftcorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   \upperrightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   \downerrightcorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%
+   \rightcorner                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  \downerleftcorner   
+  \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \leftcorner                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+\pgfdeclareshape{fcdata}{
+\savedanchor{\upperleftcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=-0.5\flowchartb
+%\advance\pgf@x by -0.125\flowcharta
+}
+\savedanchor{\upperrightcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=0.5\flowchartb
+\advance\pgf@x by -0.25\flowcharta
+}
+\savedanchor{\downerleftcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=-0.5\flowchartb
+\advance\pgf@x by 0.25\flowcharta
+}
+\savedanchor{\downerrightcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb
+%\advance\pgf@x by 0.125\flowcharta
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb\advance\pgf@x by -0.125\flowcharta
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downerrightcorner\pgf@x=0pt}
+\anchor{south}{\upperrightcorner\pgf@x=0pt}
+\anchor{east}{\pgf@y=0pt\pgf@x=.5\flowchartb}
+\anchor{west}{\pgf@y=0pt\pgf@x=-.5\flowchartb}
+\anchor{north east}{\downerrightcorner}
+\anchor{north west}{\downerleftcorner}
+\anchor{south west}{\upperleftcorner}
+\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+   \upperleftcorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   \upperrightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   \downerrightcorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  \downerleftcorner   
+  \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+\pgfdeclareshape{fcif}{
+\savedanchor{\leftcorner}{
+\pgf@y=0pt
+\pgf@x=-0.5\flowchartb
+}
+\savedanchor{\rightcorner}{
+\pgf@y=0pt
+\pgf@x=0.5\flowchartb
+}
+\savedanchor{\uppercorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downercorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downercorner}
+\anchor{south}{\uppercorner}
+\anchor{east}{\rightcorner}
+\anchor{west}{\leftcorner}
+%\anchor{north east}{\downerrightcorner}
+%\anchor{north west}{\downerleftcorner}
+%\anchor{south west}{\upperleftcorner}
+%\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+   \uppercorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   \rightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   \downercorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  \leftcorner   
+  \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+
+\pgfdeclareshape{fccircle}{
+\savedanchor{\leftcorner}{
+\pgf@y=0pt
+\pgf@x=-0.25\flowcharta
+}
+\savedanchor{\rightcorner}{
+\pgf@y=0pt
+\pgf@x=0.25\flowcharta
+}
+\savedanchor{\uppercorner}{
+\pgf@y=-0.25\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downercorner}{
+\pgf@y=0.25\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.25\flowcharta
+\pgf@x=0.25\flowcharta
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downercorner}
+\anchor{south}{\uppercorner}
+\anchor{east}{\rightcorner}
+\anchor{west}{\leftcorner}
+%\anchor{north east}{\downerrightcorner}
+%\anchor{north west}{\downerleftcorner}
+%\anchor{south west}{\upperleftcorner}
+%\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+  \pgfpathcircle{\pgfpoint{0pt}{0pt}}{0.25\flowcharta}
+%   \uppercorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   %\rightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   %\downercorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   %\pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   %\pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%                                                                                                                                    
+   %\pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  %\leftcorner   
+  %\pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+%   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+
+\makeatother
+\newlength{\flowchartc}
+\flowchartc=\flowchartb
+\advance\flowchartc by -0.5\flowcharta
+
+\tikzstyle{startstop}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=0.5\flowcharta,rounded corners=0.25\flowcharta]
+\tikzstyle{oper}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=\flowcharta]
+\tikzstyle{begloop}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=0.5\flowcharta]
+\tikzstyle{endloop}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=0.5\flowcharta]
+\tikzstyle{loop}=[align=center,fcloop,draw,text width=\flowcharta, minimum height=0.5\flowcharta]
+\tikzstyle{data}=[fcdata,draw,text width=\flowchartc,minimum height=\flowcharta,align=center] %align=center,xslant=0.4,draw,text width=\flowchartb, minimum height=\flowcharta
+\tikzstyle{if}=[fcif,draw,align=center, text width=0.6\flowchartb,minimum height=\flowcharta]
+
+
+
+\makeindex
+\begin{document}
+
+\tableofcontents
+
+\section*{Введение}
+Данное методическое пособие представляет собой переработанный и дополненный конспект лекций, прочитанных автором в университетском
+колледже информационных технологий московского государственного университета технологий и управления имени К. Г. Разумовского 
+(бывшем московском государственном колледже информационных технологий) в 2011-2012 учебном году. 
+
+Издание соответствует стандарту третьего поколения по специальности <<Программирование в компьютерных системах>> и 
+рабочей программе колледжа по дисциплине <<Основы программирования>>. В качестве дополнения в пособие включены лекции,
+которые входили в программы предыдущих лет, но были исключены в 2012-2013 учебном году в связи с уменьшением учебной нагрузки
+и превращением курса из годового в семестровый.
+
+
+
+Автор благодарит студента колледжа А. И. Лазарева за первоначальный набор и редактирование конспекта лекций, руководство
+вечерней физико-математической школы при московском государственном институте электроники и математики (ныне ФМШ МИЭМ НИУ ВШЭ)
+ в лице её директора Боголюбова Д. П., заместителей директора Гришкину М. П. и Чернацкого С. Г. за возможность в течении
+десяти лет вести курсы по информатике и программированию у учащихся 8-11 классов; руководство колледжа в лице 
+Кумсковой И. А. за содействие в преподавательской деятельности; учащихся ФМШ МИЭМ и МГКИТ, прослушавших данный и предыдущие версии курса
+и повлиявших на его формирование. 
+
+В процессе создания данного сборника применялось исключительно свободное программное обеспечение: прежде всего, 
+операционная система семейства Linux, издательская система \LaTeX.
+
+\section*{Как читать данное пособие (напутствие студенту)}
+
+Прежде всего необходимо отметить, что это пособие не заменяет учебника, поскольку представляет собой краткое изложение того
+материала, который можно прочитать в литературе в развёрнутом виде. Тем не менее изложенного здесь материала достаточно для
+успешного выполнения самостоятельных и практических работ, сдачи зачетов и экзаменов по курсу. Краткость изложения позволяет
+быстро повторить материал или даже его усвоить студентами, обладающими достаточными способностями в программировании и 
+математике. Однако, если понять материал становится затруднительно, то я, как автор, рекомендую обратиться к учебнику,
+сайтам, содержащим курсы программирования и другим материалам. 
+
+Изложение материала начинается <<с нуля>> и не требует предварительного знания программирования. Однако само изложение 
+проводится достаточно быстро, а последующие лекции опираются на предыдущие. 
+
+Изучение курса <<Основы программирования>> как и любого практического курса подразумевает не только хорошую проработку 
+теоретического материала, но и выполнение практических заданий (в форме самостоятельных и практических работ). 
+
+Все вводимые понятия обозначаются \definitionnotindex{жирным шрифтом}. 
+
+\include{lection0}
+
+\chapter{Основные алгоритмические структуры и их реализация в языке программирования Паскаль}
+
+%\include{lection1}
+
+\section*{Предметный указатель}
+
+\printindex
+
+\begin{thebibliography}{}
+  \bibitem{Knut} Кнут Д. Э. Искусство программирования. Том 1. Основные алгоритмы./М.:Вильямс, ISBN 978-5-8459-0080-7, 0-201-89683-4, 720 стр.
+  \bibitem{GOST} ГОСТ 19.701-90. Единая система программной документации. Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения 
+\end{thebibliography}
+
+
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{xltxtra}
+\usepackage{xunicode}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage[babelshorthands=true,indentfirst=true]{russian}
+\setotherlanguage{english}
+%\setotherlanguage{english}
+
+
+\defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+
+
+\setmainfont{Times New Roman}
+\setromanfont{Times New Roman} 
+\setsansfont{Arial} 
+\setmonofont{Courier New}
+
+
+\newfontfamily{\cyrillicfont}{Times New Roman} 
+\newfontfamily{\cyrillicfontrm}{Times New Roman}
+\newfontfamily{\cyrillicfonttt}{Courier New}
+\newfontfamily{\cyrillicfontsf}{Arial}
+
+\usepackage{hyperref}
+
+\begin{document}
+
+
+{\Large\bfseries\centering
+
+Практическое занятие 
+
+<<Apache, mariadb, php, docker>>
+
+
+}
+
+\section{Цели и задачи выполнения практического задания}
+
+Цель работы -- практическое освоение методики установки и настройки веб-серверов
+
+
+Задачи практического задания: 
+\begin{enumerate}
+\item Освоение установки и настройки веб-серверов
+\end{enumerate}
+
+\section{Методические указания по выполнению задания}
+
+
+Работа выполняется в среде archlinux с нуля.
+В отчёте сохраняйте снимки экрана (части экрана) для всех воспроизводимых действий таким образом, чтобы авторство было очевидно.
+
+
+\section{Задания}
+
+\begin{enumerate}
+\item Установите apache.
+\item Установите и настройте php для работы с apache.
+\item Установите и нстройтке mariadb для работы с php.
+\item Создайте и настройте три сайта:
+\begin{enumerate}
+\item Доменное имя - ваша фамилия, содержимое index.html - ваше имя;
+\item Доменное имя - ваше имя, содержимое index.html - ваша вамилия;
+\item phpmyadmin
+\item Создайте базу данных, название которой - ваша фамилия
+\end{enumerate}
+\item С помощью docker установите и настройте контейнеры для mariadb и phpmyadmin
+\item Создайте базу данных, название которой - ваша фамилия
+\end{enumerate}
+
+
+
+\section{Контрольные вопросы}
+
+\begin{enumerate}
+\item Опишите методику установки и настройки apache.
+\item Опишите методику установки и настройки php (в интеграции с apache).
+\item Опишите методику установки и настройки mariadb (в интеграции с php).
+\item Опишите назначение и методику работы с docker.
+\end{enumerate}
+
+\end{document}

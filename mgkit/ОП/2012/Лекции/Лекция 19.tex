@@ -1,0 +1,274 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №19}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №19
+\normalfont 
+17.04.12
+
+}
+
+{\centering
+Процедурный тип
+
+}
+
+В переменную процедурного типа можно записать адрес процедуры или функции с фиксированным набором параметров.
+
+В f можно записать адрес любой процедуры, у которой аргумент типа риал и она типа риал
+
+Уравнения вида func(x)=0
+
+функия в точке а+ в с- или наоборот
+
+a[1]:=add - первый элемент массива - процедура добавления.
+
+\begin{lstlisting}
+
+type f=fuction(x:real):real;
+Function solve(func:f a,b:real):real;
+var c:real;
+begin
+  while b-a<0.0001 do
+  begin
+    c:=(a+b)/2;
+    if func(a)*func(c)<0 then b:=c else a:=c;
+  end;
+  solve:=(a+b)/2;
+end.
+
+function s(x:real):real;
+begin
+  s:=x*x-2;
+end;
+begin
+  writeln(solve(s,0,2);
+end.
+
+a[1]:=add;
+
+\end{lstlisting}
+
+{\centering
+Бестиповые параметры
+
+}  
+
+У процедур и функций можно указывать параметры не указывая типы.
+
+\begin{lstlisting}
+
+procedure show (var a; t:integer);
+begin
+  if t=1 then writeln(integer(a):5);
+  if t=2 then writeln(string(a));
+
+var i:integer absolute a;
+s:string absolute a;
+
+\end{lstlisting}
+
+Есть несколько типов для работы с бестиповыми параметрами
+
+\begin{enumerate}
+
+\item Явное приведение типа writeln(integer(a):5);
+
+\item Специальный способ объявления локальных переменных
+
+\end{enumerate}
+
+integer(a):=5 - передается значение 5 в эту переменную.
+
+Явное преобразовние можно делать не только с бестиповыми но и с другими.
+
+var c:char
+
+writeln(byte(c));
+
+absolute - Заменяет integer(a):5
+
+Процедуры в процедурном типе должны быть объявлены через {\$ F+} {\$ F-}
+
+call 1257 - ближний вызов - вызов подпрограммы, которая находится в том же сегменте.
+
+call 1100:300 - дальный вызов - вызов из другого сегмента
+
+Если используем F, то будет дальний else ближний
+
+Для выхода ret far - дальний, ближний - ret
+
+{\centering
+Системно-зависимое расширение
+
+}
+
+var a:array [0..100] of byte absolute \$ b800: \$ 0000 - знак \$ - в паскле означает, что число 16-тиричное. b800 - адрес видео памяти в текстовом режиме.
+
+a[0]=65 - буква А появиться в левом верхнем углу.
+
+a[1]= 15 - А - белого цвета.
+
+Такой способ быстр для вывода на экран.
+
+Модуль dos
+
+uses dos;
+
+Intr (in:byte; var regs:registers)  - позволяет вызвать прерывание номера in записывается в regs
+
+Registers - запись, у которой есть поля ax,bx,cx,dx,si,di,es,ds,bp,flags
+
+al,bl,cl,dl,ah,bh,ch,dh
+
+\begin{lstlisting}
+uses dos;
+var r:registers;
+begin
+  r.AX:=$4c00;
+  intr($21,r);
+end.
+\end{lstlisting}
+
+MSDOS(r) - Аргумент - регистр - вызывает любую процедуру 21 прерывания.
+
+Существует 5 массивов, имеющих специальный смысл
+
+Mem - 
+
+Memw -  Обращение к произвольной части памяти
+
+Mem L - 
+
+Port - 
+                       Обращение к портам
+Port W - 
+
+При работе с внешними устройствами передачи информации в устройва и прием информации из устройства производится путем записи и чтения информации в порт. Если записали инфу в порт, она передается на устройство.
+
+Существует несколько портов, соответствующих клаве. Есть Капс или нет, есть Num или нет. Если например, я хочу обработать одновременное нажатие 2-ч клавиш, нужно одновременно работать с портами и клавиатурой и менять прерывание. Напрямую к экрану, жесткому диску. Работа с портами позволяет тонко работать с устройствами.
+
+Работа с массивами
+
+ Mem[ \$ b800: \$ 0000]:=65;
+
+memw - обращение, ячейки как 2-х байтовые
+
+meml - оборащение, ячейки как 4-х байтовые
+
+Port[ \$ 30 ]:=56;
+
+write(port[ \$ 30);
+
+Portw - 2 байта.
+
+{\centering
+Для заставки
+
+}
+
+Функцию readkey использовать нельзя. Надо keypressed - возвращает true если нажато что-то, false - если нет.
+
+uses dos;
+
+Getime(var h,m,s,s 100: word);
+
+Можно получить время. Часы, минуты, секунды, сотые доли
+
+Если количество секунд совпало с тем, что нужно, то вызываем заставку.
+
+{\centering
+Ассемблерные вставки
+
+}
+
+asm {
+
+Текст на ассемблере
+
+}
+
+Пример программы, которая работает с мышью.
+
+\begin{lstlisting}
+
+uses crt;
+var kn,sost,hor,vert:word;
+begin    {Init}
+  asm  
+    mov ax,00
+    int 33h  
+    mov sost,ax
+    mov kn,bx
+  end;
+if sost=0 then writeln('No mouse') 
+else begin asm
+   mov ax,1
+   int 33h          {Show cursor}
+end;
+while not keypressed do begin
+  asm
+  mov ax,3
+  int 33h
+  mov sost, bx
+  mov hor,cx
+  vert,dx
+end;
+  gotoxy(1,1);
+  writeln(hor);
+  writeln(vert);
+  if sost and 1=1 then write('L') else write(' ');
+  if sost and 2=2 then write('R') else write(' ');
+  end;
+end;
+readkey;
+  asm
+    mov ax,2    {hide}
+    int 33h
+  end;
+end;
+end.
+
+\end{lstlisting}
+
+int 33 - работа с мышью.
+
+Init - проверка наличия мыши и т.д. 
+
+ax,1 - показ курсора
+
+ax,3 - Чтение состояния мыши.
+
+ax, 2
+
+and,or,not,xor - могут работать с integer, осуществляют побитовое.
+
+6 and 12 = 4 
+
+6 - 0110
+
+12 - 1100
+
+производим соответствубщую операцию.
+
+sost and 1=1 - выделение последнего разряда.
+
+Младший разряд =1 если нажата левая кнопка
+
+Второй разряд - правая кнопка мыши
+
+ax,2 - включение курсора.
+
+
+
+\end{document}

@@ -1,0 +1,277 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №9}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №9
+\normalfont 
+21.11.11
+
+}
+
+{\centering
+Множества
+
+}
+
+\textit{Множества} --- это базовое понятие математики, которое, строго говоря, не имеет определения. Множества - совокупность каких - либо элементов. Множество целых чисел.
+
+Основная операция: Свойство принадлежности ( знак принадлежит) a(-A.
+
+Операции над множествами: 
+
+\begin{enumerate}
+
+\item Объединение множеств --- Множества, в которые вхоядт все элементы а и b.
+
+\item Пересечение - Множества, в которые входят элементы, принадлежащие обоим множествам.
+
+\item Вычитание - Все элементы множества a, которые не принадлежат b.
+
+\item А подмножеством b - все элементы множества а входят во множество b. 
+ Пустое подмножество является подмножеством любого элемента.
+
+\item a(b a - собственное подмножество b. А подмножество b, но a не равно b.
+
+\end{enumerate}
+
+{\centering
+Тип данных множества
+
+}
+
+Set of <базовый тип>
+
+S: set of 1\dots5; - Множество s, которое может быть равно любому из чисел.
+
+\textit{Литералы}
+
+s:[ ]; {пустое}
+
+s:=[1,3,5];
+
+s:=[1..3,5]
+
+Базовым типом может быть: Ограниченный, до 256, byte,char,boolean,перечислимый.
+
+set of char; Все элементы
+
+s:=['A'\dots'Z'];
+
+{\centering
+Операции над множествами
+
+} 
+
+\begin{enumerate}
+
+\item Объединение. Знак + - s:=s2; s:=['A'\dots'Z']; s2:=['a'\dots'z]; s:=s+s2 - объединение
+
+\item Пересечение - * s3:=s+s2; s:=[1\dots10] s2:=[3,5,13,15]; s3:=s*s2; {13,15}
+
+\item вычитание - - s3:=s-s2; {[1,2,4,6\dots10]}
+
+\item If 1 in s then - if c in буквы, цифры, знаки подчеркивания - выхоядит ли туда.
+
+\verb|s:set of char; for c:=#0 to #255 do If c in s then writeln(c); |
+
+\item Сравение if s=s2 then
+
+\end{enumerate}
+
+\textit{Процедуры и функции}
+
+include(s,c); - добавление элемента c во множество s 
+ 
+exclude(s.c) - удаление элемента c из множества s 
+
+Пример: Вывести все цифры данного натурального числа без повторений.
+
+\begin{lstlisting}
+
+var n:integer;
+      s:set of 0..9;
+begin 
+  readln(n);
+  s:=[];
+  repeat  
+    s:=s+[n mod 10]; { include(s,n mod10)}
+    n:= n div 10;
+  until n=0;
+  for n:=0 to 9 do 
+    if n in s then write(n);
+end.
+
+\end{lstlisting}
+
+Пример 2 Вывести на экран символы, которые входят в обе заданные строки
+
+\begin{lstlisting}
+
+var s1,s2:string;
+      i:integer;
+      m1,m2:set of char;
+      c:char;
+begin
+  readln(s1);
+  readln(s2);
+  for i:=1 to length(s1) do include(m1,s1[1]);
+    m2:=[];
+    for i:=1 to length(s2) do include (m2,s2[i]);
+    m1:=m1*m2;
+    For c:=#0 to #255 do if c in m1 then write(c);
+end.
+
+\end{lstlisting}
+
+{\centering
+Лексический анализ
+
+}
+
+Конечный автомат, изучаем на примере.
+
+Пример, смотреть тетрадь.
+
+\begin{lstlisting}
+
+var s:string;
+
+      sost:integer;
+
+      i:integer;
+
+     error:boolean;
+
+     str:string;
+
+     w:real;
+
+begin
+
+  readln(s);
+
+  sost:=1;
+
+  error:=false;
+
+  while (i<=length(s)) and (not error) do
+  
+    begin
+
+    case sost of
+
+      1: If s[i]='-' then sost:=2 else
+
+            if s[i] in ['0'..'9'] then sost:=3 else
+
+            then begin
+    
+               begin
+
+                 error:=true;
+
+                 str:='0 - ozidalas cifra ili znak -';
+
+       end;
+
+       2: if s[i] in ['0'..'9'] then
+
+sost:=3 else begin
+
+error:=true;
+
+str:='ozidalas cifra';
+
+     end;       
+
+3: if s[i]='.' then sost:=4 else
+
+           if s[i] in ['e','E'] then sost:=5 else
+
+          if s[i] in ['0'..'9'] then sost:=3 else
+
+         begin
+
+           error:=true;
+
+           str:='0 ozidalas cifra,e,ili to4ka';
+
+       end;
+
+4: if s[i] in ['0'..'9'] then sost:=4
+
+    else if s[i] in ['e','E'] then sost:=5 else
+
+    else begin
+
+   erroe:=true;
+
+   str:='ozidalas cifra ili E';
+
+   end;
+
+5: if s[i]='-' then sost:=6 else
+
+if s[i] in ['0'..'9']
+
+then sost:=7 else
+
+begin
+
+error:=true;
+
+str:='ozidalas cifra ili -';
+
+end;
+
+6: if s[i] in ['0'..'9'] then sost:=7 else
+
+begin
+
+error:=true;
+
+str:='ozidalas cifra';
+
+end;
+
+7: if not s[i] in ['0'..'9'] then
+
+begin
+
+error:=true
+
+str:'ozidalas cifra'
+
+end;
+
+end;
+
+i:=i+1;
+
+end;
+
+if (not error) and (sost in [3,4,7] then write('ok')
+
+else writeln('error');
+
+end.
+
+\end{lstlisting}
+
+ 
+
+
+
+
+
+\end{document}

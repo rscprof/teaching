@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №6}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №6
+\normalfont 
+06.10.11
+
+}
+
+read key
+keypressed
+Когда пользователь нажимает клавишу, происходит аппаратное прерывание. При обработке этого прерывания, происходит анализ, какую клавишу он нажал. Если он нажал "обычную клавишу", то ее код попадает в буфер клавиатуры. Часть клавиш имеют расширенный код, состоящий не из 1 байта, а из 2-х. Клавиша вниз 0 и 72. Расширенный ко имеют клавиши стрелки, функциональные клавиши и некоторые другие. После обработки происходит выход из прерывания. Есть 2 упрощения: 1) есть прерывание, когда клавиши не только нажимается, но и отжимается. Если долго удерживать одну и ту же клавишу, происходит повторное прерывание. Когда пользовательская программа хочет узнать, какая клавиша введена, используется readkey. Она проверяет, если буфер клавиатуры не пуст, то она позвращает символ, первый, который находится в буфре клавиатуры, при этом этот символ из буфера удаляется. Если в буфере ничего нету, то ф-ия ожидает, пока в буфере не появится хотя бы 1 байт. Буфер клавиатуры имеет ограниченный размер. 15 символов.  Keypressed проверяет, буфер клавиатуры пусть или нет. if keypressed... Если true, то буфер не пуст.
+
+\begin{lstlisting}
+
+uses crt;
+var c:char;
+begin
+  repeat
+  c:=readkey;
+  if c=#0 then 
+  begin
+    c:=readkey;
+    writeln('Rassirennii kod',ord(c));
+    end else
+    writeln('KOD', ord(c));
+  until c=#27 {esc};
+end.
+
+\end{lstlisting}
+
+\begin{lstlisting}
+
+while keypressed do c:=readkey;
+
+\end{lstlisting}
+
+Очистка буфера клавиатуры
+
+\end{document}

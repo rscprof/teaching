@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №16}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №16
+\normalfont 
+06.03.12
+
+}
+
+{\centering
+Модули
+
+}
+
+\textit{Модуль} --- это набор процедур, функций, переменных, констант, типов, размещенный в отдельном файле( написанные на Паскаль)
+
+Зачем нужны модули? 
+
+\begin{enumerate}
+
+\item Чтобы нумеровать процедуры, функции, типы, переменные, константы в соответствии с какими - либо принципами. 
+
+\item Повторное использование модулей. В каждой программе не должно быть больше 20 функций.
+
+\end{enumerate}
+
+Модуль пишется в отдельном файле с расширеннием pas. Для своих целей можно располагать в том же каталоге, где и программа, но можно настроить ТП так, что модули могут читаться из других каталогов.  
+
+module.pas
+
+unit <название модуля>; Название файла и модуля должны совпадать.
+
+Состоит из 3-х частей:
+
+\begin{enumerate}
+
+\item interface
+
+\item inmplemetation
+
+\item(может отсутсвовать)
+
+begin
+
+end. 
+
+\end{enumerate}
+
+\textbf {После interface пишутся:} Константы, типы, переменные и заголовки процедур и функций, которые доступны из вне.Можно написать uses другой модуль.Из вне обратиться можно.
+
+\textbf {После implementation пишутся:} Константы, типы, переменные, которые из вне не доступны. uses другой модуль.Если uses указано, то из вне к нему обраться нельзя
+
+\textbf {После begin пишутся:} Операторы, которые должны быть выполнены в начале работы программы.
+
+\textit{Обязательное требование:}  После  interface наряду с описаниями на языке Паскаль, нужно писать комментарии, которые позволят использовать модуль не читая ничего, что написано после слова implementation. 
+
+Пример. Модуль хранитель чисел.Модуль может ссылаться на другие модули
+
+\begin{lstlisting}
+
+unit saver;
+interface 
+  type t=integer;
+  function add(n:t) :boolean;
+  function delete:boolean;
+  function get(i:integer; var n:t):boolean;
+  function change(i:integer; n:t):boolean;
+implementation
+  const max=100;
+  var a:array[1..max] of t;
+         c:integer;
+  function add(n:t):boolean;
+  begin
+    if c=max then add:=false else
+    begin 
+      c:=c+1;
+      a[c]:=n;
+      Add:=true;
+    end;
+  end;
+  function delete:boolean;
+  begin
+    if c=0 then delete:=false else
+    begin
+      delete:=true;
+      c:=c-1;
+    end;
+  end;
+  function get(i:integer; var n:t):boolean;
+   begin
+     if(i<1) or (i>c) then add:=false else begin
+       get:=true;
+       n:=a[i];
+    end;
+  end;
+  function change(i:integer; n:t):boolean;
+  begin
+    if (i<1) or (i>c) then change:=false
+    else
+    begin
+      change:=true;
+      a[i]:=n;
+    end;
+  end;
+begin
+  c:=0;
+end.
+\end{lstlisting}
+
+\textbf {Интерфейс нужно разрабатывать таким образом, чтобы реализацию можно было менять не изменяя интефейса.Это обеспечивает независимость разработки модулей и программ.}
+
+\end{document}
+  
+
+
+

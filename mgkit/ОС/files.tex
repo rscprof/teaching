@@ -1,0 +1,213 @@
+\documentclass[pdf,hyperref={unicode}]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\title{Операционные системы и среды}
+\subtitle{Файловые системы, файлы, управление файлами}
+\author{А. И. Глускер}
+\institute{МГУТУ им. К. Г. Разумовского (ПКУ)}
+\date{2019}
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}
+	\frametitle{План}
+	\begin{enumerate}
+		\item Основные понятия
+		\item Примеры файловых систем
+		\item Каталоги: свойства и операции в Linux и Windows
+		\item Файлы: свойства и операции в Linux и Windows
+		\item Классификация файлов
+		\item Кейс конкретной файловой системы
+		\item Классификация файловых систем
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Базовые понятия}
+  \begin{itemize}
+	  \item \textbf{Файл} -- \pause именованный набор записей, хранящийся и обрабатываемый как целое (ISO/IEC 2382:2015)
+		  \pause
+	  \item \textbf{Файловая система} -- \pause методы и структуры данных, что используют программы (обычно, операционные системы) для
+		  хранения файлов (на носителе).
+  \end{itemize}  
+\end{frame}
+
+\begin{frame}
+  \frametitle{Примеры файловых систем}
+	\pause
+	\begin{itemize}
+		\item FAT \pause
+		\item ext \pause
+		\item NTFS \pause
+		\item ISO 9660 \pause
+		\item Hadoop \pause
+		\item devfs, procfs, sysfs, tmpfs \pause
+		\item eCryptFS
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+
+  \frametitle{Каталоги}
+
+  	\begin{itemize}
+		\item иерархический характер файловых систем\pause
+		\item в ОС Windows: устройства и разделы\pause
+		\item полный путь: \verb|c:\windows\system\file.txt| и \verb|/home/user/file.txt| \pause
+		\item текущий каталог: \verb|pwd| и \verb|cd|\pause
+		\item относительный путь: \verb|system\file.txt| и \verb|user/file.txt| \pause
+		\item в Windows -- регистронезависимые имена, в Linux -- регистрозависимые \pause
+		\item Команды: \verb|mkdir|, \verb|rmdir|, \verb|cd|, \verb|dir|, \verb|ls| 
+	\end{itemize}
+ 	
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Файлы: характеристики}
+	
+	\begin{itemize}
+		\item  Имя.расширение
+		\item Размер
+		\item Права доступа
+		\item Месторасположение на носителе
+		\item Тип файла
+		\item Количество жестких ссылок
+		\item Время создания, изменения, доступа
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+
+	\frametitle{Файлы: команды}
+	\begin{itemize}	
+		\item  \verb|copy|, \verb|cp|
+		\item \verb|move|, \verb|mv|, \verb|rename|
+		\item \verb|erase|, \verb|rm| 
+		\item \verb|ln|, \verb|mklink|
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Файлы: классификация в Linux}
+	\begin{itemize}
+		\item сокет (mysql.sock)
+		\item \textbf{символическая ссылка}
+		\item \textbf{обычный файл}=жесткая ссылка
+		\item блочное устройство (/dev/sda)
+		\item \textbf{каталог} (/home)
+		\item символьное устройство (/dev/tty, /dev/mouse, /dev/random)
+		\item FIFO 
+	\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+	\frametitle{Основные атрибуты файлов в Windows}
+	\begin{itemize}
+		\item  архивный
+		\item сжатый
+		\item зашифрованный
+		\item скрытый
+		\item readonly
+		\item временный
+		\item разреженный
+		\item доступный для индексирования
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Примеры расширений файлов}
+	\begin{itemize}
+		\item exe
+		\item bat (sh)
+		\item ps1
+		\item php, cpp, c, pas, h, hpp
+		\item obj (o)
+		\item dll (so)
+		\item lib
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+
+	\frametitle{Устройство файловой системы изнутри (FAT12 и FAT16)}
+	\begin{itemize}
+		\item понятие \verb|сектор|\pause
+		\item понятие \verb|кластер|\pause
+		\item 0 сектор (boot sector): BPB (Bios parameter block); MBR (master boot record)\pause
+		\item FAT\pause
+		\item корневой каталог\pause
+		\item данные
+	\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+	\frametitle{Bios parameter block}
+	\begin{tabular}{|l|l|}
+		\hline
+		размер&назначение\\
+		3&команда перехода\\
+		8&---\\
+		2&количество байтов в секторе (512)\\
+		1&количество секторов в кластере\\
+		2&количество зарезервированных секторов (1)\\
+		1&количество копий FAT (2)\\
+		2&количество записей в корневом каталоге\\
+		2&количество секторов\\
+		1&---\\
+		2&количество секторов в FAT\\
+		2+2+4+4+1+1&---\\
+		1&0x29 (признак наличия следующих полей)\\
+		4&серийный номер\\
+		11&метка диска\\
+		8&имя файловой системы (FAT, FAT16, FAT32)\\
+		\hline
+	\end{tabular}
+
+\end{frame}
+
+\begin{frame}
+	\frametitle{FAT}
+	\begin{itemize}
+		\item кластеров меньше 4085 $\Rightarrow$ FAT12
+		\item кластеров меньше 65525 $\Rightarrow$ FAT16
+		\item иначе FAT32
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{FAT: способ хранения}
+	\begin{itemize}
+		\item 2 -- первый кластер, где хранятся данные 
+		\item значения 0xFFF, 0xFFFF -- конец файла  (в принципе любое число от 0xFF8, 0xFFF8)
+		\item значения 0xFF7 -- bad cluster
+		\item значение 0 -- свободный кластер
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+	\frametitle{Элемент каталога}
+
+	\begin{tabular}{|l|p{8cm}|}
+		\hline
+		размер&назначение\\
+		11&имя (0xe5 и 0x0  -- отсутствие файла и файлов)\\
+		1&атрибуты (0x1 -- READ ONLY, 0x2 -- скрытый, 0x4 -- системный, 0x10 -- каталог, 0x20 -- архивный)\\
+		1&--- (0)\\
+		1&миллисекунды\\
+		2&--- (0)\\
+		2&время записи (5 битов -- секунды/2, 6 битов -- минуты, 5 битов -- часы)\\
+		2&дата записи (5 битов -- день, 4 бита -- месяц, 7 битов -- год)\\
+		2&номер кластера\\
+		4&размер файла\\
+		\hline
+	\end{tabular}
+
+\end{frame}
+
+
+
+
+\end{document}

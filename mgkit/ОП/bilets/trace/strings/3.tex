@@ -1,0 +1,25 @@
+Для чего предназначена следующая программа?
+Приведите несколько примеров ее работы (включая подробную ручную трассировку) и сформулируйте общее правило.
+Правильный ответ без решения оценивается в 0 баллов.
+\begin{lstlisting}[multicols=2]
+var i: integer;
+    b: boolean;
+    s: string;
+    j: integer;
+    j2: integer;
+begin
+  readln(s);
+  b:=false;j:=0;j2:=256;
+  for i:=1 to length(s) do
+    if b and (s[i]=' ') then 
+    begin 
+      b:=false;if j2>j then j2:=j;
+    end
+    else if b and (s[i]<>' ') then 
+                             j:=j+1
+    else if (not b) and (s[i]<>' ') 
+    then begin b:=true;j:=1;end;
+  if b then if j2>j then j2:=j;
+  writeln(j2);
+end.
+\end{lstlisting}

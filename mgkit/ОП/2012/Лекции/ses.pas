@@ -1,0 +1,1 @@
+const a: record a:string end = (a:'test');

@@ -1,0 +1,20 @@
+Опишите, для чего предназначена следующая программа.
+Приведите несколько примеров ее работы (каков будет результат при вводе конкретных 
+исходных данных) и сформулируйте общее правило. Подробно опишите свое решение.
+\begin{lstlisting}
+var i: integer;
+    s: string;
+    g: boolean;
+    x: integer;
+begin
+  readln(s);
+  i:=length(s);g:=false;x:=0;
+  while (i>=1) and (not g) do
+  begin
+    g:=not (s[i] in ['0'..'9']);
+    if not g then x:=x*10+ord(s[i])-48;
+    i:=i-1;
+  end;
+  writeln (x);
+end.
+\end{lstlisting}

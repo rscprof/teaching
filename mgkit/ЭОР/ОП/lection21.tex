@@ -1,0 +1,420 @@
+\documentclass{article}
+\usepackage{xltxtra}
+
+\defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+
+\setmainfont{Times New Roman}
+
+\setromanfont{Times New Roman} 
+\setsansfont{Arial} 
+\setmonofont{Courier New} 
+\usepackage{listings}
+\begin{document}
+{\centering\Large\bfseries
+ООП
+
+}
+
+{\centering\large\bfseries
+Цели и задачи лекции
+
+}
+
+\begin{enumerate}
+	\item изучить основные понятия ООП
+	\item изучить объектную модель языка Паскаль
+\end{enumerate}
+
+{\centering\large\bfseries
+
+Конспект-презентация лекции
+
+}
+
+
+\textit {Объект в Паскале} --- это тип данных, который обладает всеми свойствами записей( комбинированного типа) и который содержит набор методов, т.е. процедур и функций.
+
+Пример:
+
+\begin{lstlisting}
+
+type complex=object
+	x,y:real;
+	function abs:real;
+	procedure print;
+ 	procedure mul(n:real);
+       end;
+function complex.abs:real;
+begin
+  abs:=sqrt(x*x+y*y);
+end;
+function complex.print;
+begin
+  write(x:5:3,'+',y:5:3,'i');
+end;
+procedure mul(n:real);
+begin
+  n:=x*n;
+  y:=y*n;
+end;
+var c:complex;
+begin
+  c.x:=5;
+  c.y:=6;
+  writeln(c.abs);
+  c.mul(10);
+  c.print;
+end.	
+	
+\end{lstlisting}	
+
+Достоинство этого подхода состоит в том, что набор данных и способы воздействия на них описываются в одном и том же месте.
+
+Существует 3 основных свойства ООП
+
+\begin{enumerate}
+
+\item Инкапсюляция
+
+\item Наследование
+
+\item Полиморфизм
+
+\end{enumerate}
+
+\textit{Инкапсюляция} - В Паскале реализовано так: Каждый объект состоит из 2-х частей: Первая часть объекта доступна из любой части программы, а вторая доступна только из модуля где описан объект.
+
+Private - недоступно из вне.
+
+Принято, чтобы прямого доступа к полям объекта не было, вместо этого для доступа к ним используются специальные процедуры.
+\begin{lstlisting}
+
+type complex=object
+       function abs:real;
+       procedure show;
+       procedure mul(a:real);
+       procedure setx(n:real);
+       procedure sety(n:real);
+       function getx:real;
+       function gety:real;
+private 
+   x,y;real;
+end;
+Procedure complex.setx(n:real);
+begin
+  x:=n;
+end;
+procedure complex.sety(n:real);
+begin
+  y:=n;
+end;
+function complex.getx:real;
+begin
+  getx:=x;
+end;
+function complex.gety:real;
+begin
+  gety:=y;
+end;
+
+var c:complex;
+
+c.setx(5);
+c.sety(6);
+writeln(c.getx);
+
+\end{lstlisting}
+
+Такое проектирование позволяет изменить способ хранения свойств объектов, не меняя тех методов, которые доступны извне.
+
+Зачастую нельзя предсказать, какие нужно делать дополнительные действия наряду с изменениями свойств.
+
+\textit{Наследование} - С его помощью можно создавать один объект на основе другого обекта, при этом создоваемый объект называется дочерним, а объект, на основе которого создаётся объект - родительским. По умолчанию дочерние имеют такие же свойства, что и родительские, однако в дочерние можно добавлять новые свойства, методы или изменять старые.
+
+Иерархия должна отображать классификацию элементов окружающего мира. В этом случае программа будет более интуитивно понятна.
+
+Геометрическая фигура
+|
+|
+Точка   Окружность
+
+\begin{lstlisting}
+
+procedure figure.show;
+begin
+end;
+procedure figure.hide;
+begin
+end;
+
+procedure figure.setfields(x2,y2:integer);
+begin
+  x:=x2;
+  y:=y2;
+end;
+
+type figure=object
+  procedure move(dx,dy:integer);
+  procedure show; 
+  procedure hide;
+  procedure setfields(x2,y2:integer)
+  begin
+      figuresetfields(x2,y2); z:=z2;
+  end;
+private
+  x,y:integer;
+end;
+  procedure figure.move(dx,dy:integer);
+  begin
+    x:=x+dx;
+    y:=y+dy;
+  end;
+procedure point.show;
+begin
+  putpixel(x,y,15);
+end;
+end;
+type point=object(figure)
+procedure show;
+
+
+end;
+type circle figure=object(figure)
+  procedure show;
+  procedure hide;
+  procedure setfields(x2,y2,z2:integer);
+private 
+  r:integer;
+procedure circlefigure.show;
+begin
+  setcolor(15);
+  circle(x,y,r);
+end;
+
+var p:point;
+      c:circlefigure;
+begin
+  p.setfields(2,3);
+  c.setfields(10,10,5);
+  p.show;
+  c.show;
+  c.hide;
+  c.move(10,10);
+
+
+
+\end{lstlisting}
+
+Наследование позволяет:
+
+\begin{enumerate}
+
+\item Сократить количество программного кода за счет испольщования одинаковых методов с разными объектами (  например move  )
+
+\item ООП и в частности наследование позволяет использовать методы с одинаковыми названиями для разных объектов.
+
+\end{enumerate}
+
+{\centering
+UML
+
+}
+
+UML - язык диаграмм, который позволяет описывать архитектуру программ
+
+Диаграмма классов
+
+Объект figure
+
+В этом объекте есть 2 свойства, которые описывают место расположения фигуры x,y:integer; Не доступны извне ( обозначаются - )
+
+Которые доступны извне
+
++ setfields(x2,y2:integer);
+
++show
+
++Hide
+
++Move(dx,dy:integer);
+
+|                                 |
+|                                 |
+Point                      circlefigure
+                               - r:integer;
++show                    +setfields(x2,y2,z2:integer);
++Hide                        +show
+                                +hide
+
+Обычно объкты сначала проектируются, затем пишутся.
+Многие UML редакторы позволяют генерировать автоматически программный код из программы. 
+
+Использование диаграмм позволяет организовать совместную разработку
+
+В других языках используется другая терминология в ООП а именно:
+
+Таблица
+
+ТП                                                                Др.языки
+
+Объекты                                                         Классы
+
+Переменная типа объект                              Объект  
+
+Поля                                                                  Свойства, данные,  члены класса
+
+процедуры функции объекта                          Методы, функции члена класса
+
+\textit{Полиморфизм} - свойство ООП, выражающееся в том, что при помощи одинакового вызова процедур или функций могут реально выполняться различные процедуры и функции.
+
+\begin{enumerate}
+
+\item Конструктор - это такая процедура, которая осуществляет начальные действия при работе с объектами. Constructor. Обычно, конструктор - первая процедура, которая вызывается для объекта.( setfields)
+
+\item Destructor - процедура, совершающая завершение операции с объектом ( В примере мог бы стирать фигуры)
+
+\item Указатели на объекты - 
+
+var x:\^point; y:\^circlefigure; z:\^figure; p:point; c:circlefigure;
+
+y:=\@c;
+
+z:=\@c;  - Присвоение адреса дочернего объекта
+
+z\^.show - вызывается figure.show
+
+\end{enumerate}
+
+По умолчанию в ТП используется статическое связывание. Это означает, что функция или процедура используется от объекта, который является базовым типом для указателя.
+            
+На ряду со статическим, есть динамическое связывание. Метод вызывается от того объета, которому принадлежит объект. Чтобы активировать его, надо в описании объектов, после тех процедур, для которых статическое связывание нужно указать слово virtual;
+ procedure show;virtual;
+
+Везде, где show.
+
+{\centering
+Способ реализации динамического связывания
+
+}
+
+В памяти, наряду с  хранятся адреса
+
+С
+
+x=5 y=6 z=2 адрес \@ circlefigure.show
+
+Если виртуал не написано, то circlefigure.show нету. 
+
+Таблица виртуальных процедур и функций.
+
+Создаётся конструктором, поэтому, если конструктор не вызвать, то испоользовать виртуальные процедуры и функции нельзя. Таблица эта уничтожается диструктором, поэтому его необходимо использовать для объектов, где используются виртуальные процедуры и функции. 
+
+Написать программу, которая позволяет вводить оценки учащегося с клавиатуры, при этом оцени могут быть следующих типов: Первый тип - зачет, незачет, второй тип - оценка в 5-ти бальной системе. После надо вывести их на экран.
+
+\begin{lstlisting}
+
+type mark=object
+  procedure show;virtual;
+  destructor done;virtual;
+end;
+procedure mark.show;
+begin
+end;
+destructor mark.done;
+begin
+end;
+type markzn=object(Mark)
+  procedure show;virtual;
+  constructor create(b:boolean);
+private
+  m:boolean;
+end;
+procedure markzn.show;
+begin
+  if m then writeln('Zachet') else writeln('Nezachet');
+end;
+constructor markzn.create(b:boolean);
+begin
+m:=b;
+end;
+type mark25=object(mark)
+  procedure show;virtual;
+  constructor create(b:integer);
+private
+  m:integer;
+end;
+procedure mark25.show; 
+begin
+  writeln(m);
+end;
+constructor mark25.create(b:integer); 
+begin
+  m:=b;
+end;
+type pmark=\^mark;
+  pitem=\^item;
+  item=record
+    value:pmark;
+    next:pitem;
+  end;
+var mzn:\^markzn;
+      m25:\^mark25;
+      first,last,p:pitem;
+      n:integer;
+      c:char;
+      pm:\^mark;
+begin
+  first:=NIL;
+  last:=NIL;
+  repeat
+    write('1-zachet/nezachet; 2- 2-5: ');
+    readln(c);
+    if c=1 then then begin
+      write('1-zachet; 2-nezachet');
+      readln(c);
+      if c=1 then new(mnz,create(true)) else new(mzn,create(false);
+      pm:=mzn;    
+    end 
+    else begin
+      readln(n);
+      new(m25,create(n));
+      pm:=m25;
+    end;
+    {pm hranit adres objecta ocenki}
+    new(p);
+    p\^.next:=NIL;
+    p\^.value:=pm;
+    if first=NIL then begin
+      last:=p;
+      first:=p;
+    end
+    else begin
+      last\^.next:=p;
+      last:=p;
+    end;
+    write('Continue(Y/N):');
+    readln(c);
+  until c='N';
+  p:=first;
+  while p<>NIL do begin
+    p\^ .value\^ .show;
+    p:=p\^.next;
+  end;
+  while first<>NIL do begin
+    p:=first\^ .next;
+    dispose(first\^ .value,done);
+    dispose(first);
+    first:=p;
+  end;
+end.
+
+\end{lstlisting} 
+
+{\centering\large\bfseries
+
+Выводы
+
+}
+
+В ходе лекции изучены основные понятия ООП: объект, наследование, инкапсуляция, полиморфизм; рассмотрены примеры.
+\end{document}

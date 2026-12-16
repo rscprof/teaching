@@ -1,0 +1,414 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №6}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №6
+\normalfont 
+06.10.11
+
+}
+
+{\centering
+Циклы
+
+}
+
+Бывают трех видов: 
+
+\begin{enumerate}
+
+\item Циклы с предусловием
+
+\item Циклы с постусловием
+
+\item Циклы со счетчиком
+
+\end{enumerate}
+
+\verb| REPEAT |
+ 
+\textit{операторы}
+
+\verb| UNTIL | \textit{условие}
+
+Сначала выполняются операторы, потом условие, если условие False, операторы выполняются заново.
+
+\begin{lstlisting}
+i:=1 s=1
+\end{lstlisting}
+
+\verb| Repeat |
+ \verb| s:= s*i |
+ \verb| i:= i+1 |
+\verb| Until i>n |
+
+Пример 1 блок схема
+
+Программа 
+
+Факториал
+
+\begin{lstlisting}
+
+var e, s, f, slag:real;
+       i:integer;
+begin
+  readln(e);
+  s:=1;
+  i:=1;
+  f:=1;
+  repeat
+     f:= f*i;
+     i:= i+1;
+     slag:= 1/f;
+     s:= s+slag;
+   until slag<e
+   writeln('s');
+end.
+
+\end{lstlisting}
+
+пример 2 блок схема
+
+Программа
+
+Степень
+
+\begin{lstlisting}
+
+var e,s,f,slag:real;
+begin
+  readln(e);
+  s:=1;
+  f:=1;
+  repeat
+    s:=f*2;
+    slag:=1/f;
+    s:=s+slag;
+  until slag<e
+  writeln(s);
+end.
+
+\end{lstlisting}
+
+Пример 3 блок схема
+
+Фиббоначи
+
+Программа
+
+\begin{lstlisting}
+
+var x,y,z:integer;
+
+      e,s,slag:real;
+begin
+  readln(e);
+  s:=2;
+  x:=1;
+  y:=1;
+  repeat
+    z:=x+y;
+    x:=y;
+    y:=z;
+    slag:=1/z;
+    s:=s+slag;
+  until slag<e
+  writeln(s);
+end.
+
+\end{lstlisting}
+
+Мощный пример, сразу так не напишешь))
+
+Программа
+
+\begin{lstlisting}
+
+var e,slag,s,f:real;
+       x,y,z,i: integer;
+begin
+  writeln(e);
+  s:=1/2 - sqrt(2)/8;
+  x:=1;
+  y:=1;
+  st:=-4;
+  f:=2;
+  i:=2;
+  repeat
+    z:=x+y;
+    x:=y;
+    y:=z;
+    i:=i+1;
+    f:=f*i;
+    st:=-2*st;
+    slag:=z+sqrt(i)/f/st;
+    s:=s+slag;
+  until abs (slag)< e;
+  writeln(s);
+end.
+
+\end{lstlisting}
+
+{\centering
+Цикл с предусловием
+
+}
+
+While \textit {условие} do \textit {оператор};
+
+Если условие истинно, выполняется оператор, до тех пор, пока условие не станет ложным.
+
+\begin{lstlisting}
+
+i:=1;
+s:=1;
+while i<=n do begin
+  s:= s*i;
+  i:=i+1;
+end;
+
+\end{lstlisting}
+
+{\centering
+Сравнение операторов Repeat until и While do
+
+}
+
+\begin{tabular}{||c|c||}
+\hhline{|t:==:t|}
+\bfseries Repeat until&\bfseries While do\\
+\hhline{|:==:|}
+Условие выхода из цикла& Условие продолжения цикла\\
+\hhline{||--||}
+Тело цикла - много операторов& Тело цикла - один оператор\\
+\hhline{||--||}
+Тело цикла выполняется хотя бы 1 раз& может быть не выполненно ниразу\\
+\hhline{|b:==:b|}
+\end{tabular}
+
+{\centering
+Цикл со счетчиком
+
+}
+
+For \textit{имя\_ переменной}:= \textit{начальное значение} to or down to \textit{конечное значение} do \textit{оператор}
+
+В переменную записывается начальное значение
+
+\begin{lstlisting}
+
+s:=1;
+for i:=1 to n do s:=s*i;
+
+\end{lstlisting}
+
+ Переменная цикла может иметь любой целочисленный тип.
+
+Может быть переменная типа  boolean, перечислимого, ограниченного, целого.
+
+down to- уменьшение
+
+Если используется to и конечное значение < начального, то оператор не будет выполнен ниразу.
+
+Если используется down to и конечное > начального, то оператор не будет выполнен ниразу.
+
+{\centering
+Сравнение видов цикла
+
+}
+
+\begin{tabular}{||c|c|c||}
+\hhline{|t:===:t|}
+\bfseries Repeat until&\bfseries While do&\bfseries For to do\\
+\hhline{|:===:|}
+Количество повторений заранее неизвестно& Кол-во повторений заранее неизвестно&Известно кол-во повторений\\
+\hhline{||---||}
+Тело цикла - много операторов& Тело цикла - один оператор& тело цикла - один оператор\\
+\hhline{|b:===:b|}
+\end{tabular}
+
+{\centering
+Правило выбора вида циклов
+
+}
+
+\begin{enumerate}
+
+\item Если заранее известно количество повторений, берем for to
+
+\item Если тело цикла должно быть выполнено хотя бы 1 раз, то используем Repeat until или While do
+
+\end{enumerate}
+
+{\centering
+Рекомендации и требования
+
+}
+
+  В цикле For запрещено изменять переменную цикла. В конкретных реализациях языка Pascal это требование может не проверяться. Например, ТР при не выполнении этого условия, компиляция будет успешна, a во Free Pascal - не успешна. В любом случае в программе этот прием запрещен, так как это запутывает программу. После окончания выполнения цикла со счетчиком, значение переменной цикла может быть произвольным, зависящим от транслятора. В связи с этим, в практических использование этого приема также запрещено.
+
+{\centering
+Элементы теории доказательства программ
+
+}
+  
+   Одним из этапов жизненого цикла программного продукта является тестирование. Целью этого этапа является максимально возможное уменьшение количества ошибок в программе. Чем более сложен процесс тестирования, тем более он эффективен, но тем более дорог. Самый эффективный метод - это (математическое) доказательство правильности программы. Он используется только в проектах, в которых стоимость ошибки очень велика. Например, управление ракетой, доставляющей ядерный заряд в другую страну.
+
+\begin{lstlisting}
+begin
+readln(a,b);
+if a>0 then writeln ('(,-b/a,;+inf.)'); 
+  else if a<0 then writeln('(-inf.; ,-b/a')'); 
+  if b>0 then writeln('luboe 4islo'); 
+    else writeln(' net resheniy'); 
+end.
+
+\end{lstlisting}
+
+Та же программа факториала, только с комментариями.
+
+{\centering
+Проверка
+
+}
+
+\begin{enumerate}
+
+\item Цикл оканчивается
+
+\item После выполнения цикла получается правильный результат.
+
+\end{enumerate}
+
+\textit{Инвариант} --- это (в программировании) логическое выражение, которое верно при каждом выполнении тела цикла в его фиксированной точке.
+
+Используется для 2-х целей:
+
+\begin{enumerate}
+
+\item Для правильности
+
+\item Для проектирования циклов
+
+\end{enumerate}
+
+{\centering 
+Массивы
+
+}
+
+\textit {Массив} --- Тип данных, в котором значение состоит из нескольких значений одного и того же базового типа.
+
+\verb| var a:array [ тип индекса ] of базовый тип |
+
+  Часть массива, хранящая одно значение базового типа - называется \textit {элементом массива.}
+
+Для того чтобы использовать конкретный элемент массива используется индекс.
+
+Индекс может быть следующих типов:
+
+\begin{enumerate}
+
+\item Boolean [ boolean ]
+
+\item Перечислимый [ color ]
+
+\item Ограниченный [ -3..3 ]
+
+\item  И другие, которые пока не изучали.
+
+\end{enumerate}
+
+{\centering
+Базовый тип
+
+}
+
+  На базовый тип ограничений нет( главное, чтобы массив уместился в памяти) . Получается базовый тип может быть
+
+\begin{lstlisting}
+
+array [-3..3] of
+  array [ color ] of
+    array [ boolean ] of real
+
+\end{lstlisting}
+
+Для обращения к элементу массива используется: название массива [ индекс ]
+
+С элементами массива можно совершать те же операции, допустимые в данном типе.
+
+a[-2] +1
+
+С массивами в целом можно проводить только 1 операцию: Присваивание, при этом (b:=a) оба массива должны быть определены через "," как переменные, либо должны иметь один тип.
+
+\verb|b,a:array [1..3] of real; |
+
+\begin{lstlisting}
+
+type arr=array [1..3] of real;
+a:=arr;
+b:=arr;
+
+\end{lstlisting}
+
+Правильно
+
+\begin{lstlisting}
+
+var b: array [1..3] of real;
+      a:array [1..3] of real
+
+\end{lstlisting}
+
+Не правильно
+
+{\centering
+Пример
+
+}
+
+С клавиатуры вводится массив. Вывести максимальное число в массиве, сумму элементов массива и заменить все отрицательные элементы 0.
+
+\begin{lstlisting}
+
+const nm=100;
+var a:array [1..nm] of real;
+       i.n:integer;
+      Max,Sum: real;
+begin
+  Writeln('kol-vo');
+  readln(n);
+  for i:=1 to n do
+  begin 
+    write('i-tii element');
+    readln(a[i]);
+  end;
+  Sum:=0;
+  Max:=a[1];
+  for i:=1 to n do
+  begin
+  Sum:=Sum=a[i];
+  if max<a[i] then max:=a[i];
+    if a[i]<0 then a[i]:=0;
+  end;
+  Writeln('maximum',max);
+  Writeln('summa',Sum);
+  for i:=1 to n do
+  write(a[i]:8:3);
+end.
+
+\end{lstlisting}
+
+\end{document}

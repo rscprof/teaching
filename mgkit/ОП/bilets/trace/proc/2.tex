@@ -1,0 +1,19 @@
+Напишите, что выведет следующая программа на экран. Подробно объясните свой ответ.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x,p:integer; 
+    z:integer);
+  var a: integer;
+begin
+  a:=x+y;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=3;z:=2;x:=4;y:=1;p:=5;
+  p2(a,z,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}

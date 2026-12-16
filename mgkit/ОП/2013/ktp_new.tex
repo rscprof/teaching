@@ -1,0 +1,508 @@
+\documentclass[12pt]{article}
+\usepackage{polyglossia}
+\setromanfont[Mapping=tex-text]{Liberation Serif}
+\setdefaultlanguage{russian}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[margin=1cm]{geometry}
+\usepackage{ulem} %переносы у underline (команда \uline)
+\usepackage{rotating} %поворот для заголовков таблицы
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{lscape}
+\usepackage{hyperref}
+\pagestyle{empty}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Служебные макрокоманды%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\claim}{УТВЕРЖДАЮ\newline
+ Зам. директора по учебно-\newline
+ методической работе:\newline\newline
+ <<\underline{\hspace{0.7cm}}>> \underline{\hspace{3cm}} г.}
+\newcommand{\oneducationalyear}[1]{На #1 учебный год}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Содержательные макрокоманды%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\thisyear}{2013/2014}
+\newcommand{\namediscipline}{ОП.05 Основы программирования}
+\newcommand{\refaccordance}{ФГОС СПО, утвержденным приказом №696\\ от 23.06.2010 г., и
+рабочей программой, утвержденной на заседании ПЦК 30.08.2013 года}
+\newcommand{\namecommitee}{общепрофессиональных дисциплин програм\-ми\-ро\-ва\-ния}
+\newcommand{\datecommitee}{30.08.2013}
+\newcommand{\numprotocol}{1}
+\newcommand{\namespec}{230115 Программирование в компьютерных системах}
+\newcommand{\fioteacher}{Кумскова И. А., Глускер А. И.}
+
+\newcommand{\numcourse}{2}
+\newcommand{\numterm}{3}
+\newcommand{\maxcounthours}{260}
+\newcommand{\formattest}{экзамен}
+\newcommand{\numpracthours}{80}
+\newcommand{\fiopredsed}{Т. В. Доррер}
+\newcommand{\numcontrolhours}{9}
+\newcommand{\indworkhours}{80}
+\newcommand{\commonhours}{100}
+\begin{document}
+{
+\centering
+ ФГБОУ ВПО МГУТУ им. К. Г. Разумовского\\
+ Университетский колледж информационных технологий\\
+}
+\vspace{0.5cm}
+
+\begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}}
+ \claim&\claim&\claim\\
+\end{tabular}
+
+\vspace{0.5cm}
+
+{\centering\Large\bfseries\underline{КАЛЕНДАРНО-ТЕМАТИЧЕСКИЙ ПЛАН}
+
+}
+
+\vspace{1cm}
+
+\begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.3\textwidth}}
+\oneducationalyear{\thisyear}&\oneducationalyear{\underline{\phantom{\thisyear}}}&\oneducationalyear{\underline{\phantom{\thisyear}}}\\
+\end{tabular}
+
+По дисциплине \underline{\namediscipline}
+
+\vspace{1cm}
+
+Календарно-тематический план составлен в соответствии с \uline{\refaccordance}
+
+\vspace{1cm}
+
+
+Рассмотрен на заседании(-ях) предметной (цикловой) комиссии \uline{\namecommitee}
+\hfill\raisebox{-16pt}[0pt][0pt]{
+{\begin{tabular}{lllll}
+от&\underline{\datecommitee}&протокол №&\numprotocol\\
+от&\underline{\phantom{30.08.2013}}&протокол №&\underline{\hspace{1cm}}\\
+от&\underline{\phantom{30.08.2013}}&протокол №&\underline{\hspace{1cm}}\\
+\end{tabular}
+
+}
+}
+
+\vspace{2cm}
+
+Специальность/профессия \underline{\namespec}
+
+
+\vspace{1cm}
+
+Преподаватель \underline{\fioteacher}
+
+\vspace{1cm}
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\rotatebox{90}{\parbox{3cm}{\centering Курс\newline}}}&
+\multirow{2}{*}{\rotatebox{90}{\parbox{3cm}{\centering Семестр\newline}}}&
+\multirow{2}{*}{\rotatebox{90}{\parbox{3cm}{\centering Максимальная учебная нагрузка (час.)\newline}}}&
+\multirow{2}{*}{\rotatebox{90}{\parbox{3cm}{\centering Внеаудиторная (самостостоятельная) нагрузка (час.)\newline}}}&
+\multicolumn{4}{c|}{В том числе}&
+\multirow{2}{*}{\rotatebox{90}{\parbox{3.5cm}{Обязательных контрольных работ по программе}}} &
+\multirow{2}{*}{\rotatebox{90}{\parbox{3.5cm}{Форма промежуточной аттестации}}} \\
+\cline{5-8}
+&&&&\rotatebox{90}{Занятия на уроках (час.)}&
+\rotatebox{90}{\parbox{3cm}{лабораторные работы (час.)}}&
+\rotatebox{90}{\parbox{3cm}{практических занятий (час.)}}&
+\rotatebox{90}{\parbox{3cm}{курсовое проектирование (час.)}}&&\\
+\hline
+\numcourse&\numterm&\maxcounthours&\indworkhours&\commonhours&--&\numpracthours&&\numcontrolhours&\formattest\\
+\hline
+\end{tabular}
+
+\vspace{1cm}
+
+\noindent\begin{tabular}{lc}
+Председатель предметной (цикловой) комиссии &\underline{\fiopredsed}\\
+Председатель предметной (цикловой) комиссии &\underline{\phantom{\hspace{6cm}}}\\
+Председатель предметной (цикловой) комиссии &\underline{\phantom{\hspace{6cm}}}
+\end{tabular}
+
+\newpage
+\begin{landscape}
+
+{\Large\bfseries\centering II. Содержание календарно-тематического плана
+
+}
+
+\begin{longtable}{|p{3cm}|p{5cm}|p{1.5cm}|p{1.5cm}|p{2cm}|p{3cm}|p{2.5cm}|p{4cm}|}
+\hline
+\multirow{2}{*}{№№ занятий}&\multirow{2}{4cm}{Наименование разделов, тем дисциплины}&\multicolumn{2}{c|}{Количество часов}&
+\multirow{2}{*}{Вид занятий}&\multirow{2}{2cm}{Материально-техническое обеспечение за\-ня\-тия. Интернет-ресурсы}&
+\multicolumn{1}{p{2.5cm}|}{Задания для обучающихся}&\multirow{2}{4cm}{Основная и дополнительная литература}\\
+\cline{3-4}\cline{7--7}
+&&аудитор\-ных занятий&вне\-урочной (самостоятельной) работы&&&Виды индивидуальной (самостоятельной) работы&\\
+\hline
+\multicolumn{1}{|c|}{1}&
+\multicolumn{1}{c|}{2}&
+\multicolumn{1}{c|}{3}&
+\multicolumn{1}{c|}{4}&
+\multicolumn{1}{c|}{5}&
+\multicolumn{1}{c|}{6}&
+\multicolumn{1}{c|}{7}&
+\multicolumn{1}{c|}{8}\\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{1}&
+\multicolumn{1}{c|}{2}&
+\multicolumn{1}{c|}{3}&
+\multicolumn{1}{c|}{4}&
+\multicolumn{1}{c|}{5}&
+\multicolumn{1}{c|}{6}&
+\multicolumn{1}{c|}{7}&
+\multicolumn{1}{c|}{8}\\
+\hline
+\endhead
+\hline
+\endfoot
+\centering 1--3 \newline &\centering Введение \newline&\centering 6 \newline &\centering 6 \newline&&&&\\
+\hline
+\centering 1 \newline&Цели и задачи дисциплины&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 2 \newline&Контрольная работа №1. Проверка знаний, полученных в школе и на 1 курсе, по предметам, на которых базируется дисциплина&\centering 2 \newline&&контроля&&&\\
+\hline
+\centering 3 \newline&Классификация языков программирования.  Цикл жизни ПО&\centering 2 \newline&&комбинир.&&&\\
+\hline
+&Самостоятельная работа. Подготовка эссе, показывающего роль дисциплины и специальности&&\centering 6 \newline&&&Подготовка эссе, показывающего роль дисциплины и специальности&\\
+\hline
+\centering 4--32 \newline &Раздел 1. Основные алгоритмические структуры и их реализация в изучаемом языке программирования. 
+&\centering 58 \newline &\centering 25 \newline&&&&\\
+\hline
+\centering 4--5 \newline &
+Тема 1.1. Основные понятия алгоритмизации. Алгоритм, типы алгоритмов, свойства алгоритмов, способы представления алгоритмов. Переменная. Типы данных. Вспомогательные алгоритмы.
+&\centering 4 \newline &\centering 3 \newline&\centering комбинир. \newline&&&
+ГОСТ 19.701-90 <<СХЕМЫ АЛГОРИТМОВ, ПРОГРАММ, ДАННЫХ И СИСТЕМ. УСЛОВНЫЕ ОБОЗНАЧЕНИЯ И ПРАВИЛА ВЫПОЛНЕНИЯ>>\\
+\hline
+
+\centering 4 \newline&Основные понятия алгоритмизации. Переменные.&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 5 \newline&Классификация алгоритмов. Вспомогательные алгоритмы&\centering 2 \newline&&комбинир.&&&\\
+\hline
+&Самостоятельная работа. Составление простых алгоритмов в форме блок-схем&&\centering 3 \newline&&&Составление простых алгоритмов в форме блок-схем&\\
+\hline
+
+
+\centering 6--9 \newline &
+Тема 1.2. Программирование алгоритмов линейной структуры. Структура программы. Объявление переменных. Встроенные простые типы переменных. Встроенные подпрограммы. Основные элементы языка. Интерактивная среда разработки. Тестирование методом ручной трассировки. Требования к оформлению. 
+&\centering 8 \newline &\centering 2 \newline&&&&Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+\centering 6 \newline&Структура программы на языке Паскаль. Типы переменных. Операторы ввода-вывода&\centering 2 \newline&&комбинир.&&&стр. 32-40; 57-60; 76-78\\
+\hline
+\centering 7 \newline&Встроенные процедуры и функции языка. Модуль CRT&\centering 2 \newline&&комбинир.&&&стр. 67-70\\
+\hline
+\centering 8 \newline&Метод ручной трассировки.&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 9 \newline&Интерактивная среда разработки. Требования к оформлению программ&\centering 2 \newline&&комбинир.&проектор&&\\
+\hline
+&Самостоятельная работа. Решение задач на тему «программирование алгоритмов линейной структуры»&&\centering  2 \newline&&& Решение задач на тему «программирование алгоритмов линейной структуры»&\\
+\hline
+
+
+\centering 10--14 \newline &
+Тема 1.3. Программирование алгоритмов с ветвлениями. Логический тип. Ограниченный тип. Перечислимый тип. 
+&\centering 10 \newline &\centering 5 \newline&\centering комбинир., практика, контроль \newline&\centering ПК \newline& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+
+\centering 10 \newline&Операторы ветвления&\centering 2 \newline&&комбинир.&&&стр. 88-93\\
+\hline
+\centering 11 \newline&Логический, перечислимый и ограниченный типы&\centering 2 \newline&&комбинир.&&&стр. 62-64\\
+\hline
+\centering 12--13 \newline&Практическая работа №1. Программирование алгоритмов с ветвлениями&\centering 4 \newline&&практика&\centering ПК\newline&&Сборник практических заданий\\
+\hline
+\centering 14 \newline&Контрольная работа №2. 
+Алгоритмизация. Языки программирования. 
+Программирование линейных  алгоритмов и алгоритмов с ветвлениями. &\centering 2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Решение задач на тему «программирование алгоритмов с ветвлениями»&&\centering 5 \newline&&&Решение задач на тему «программирование алгоритмов с ветвлениями»&\\
+\hline
+
+
+\centering 15--21 \newline &
+Тема 1.4. Программирование алгоритмов циклической структуры. Цикл с предусловием. Цикл с постусловием. Цикл со счётчиком. Инвариант цикла
+&\centering 14 \newline &\centering 13 \newline&\centering комбинир., практика, контроль \newline&\centering ПК \newline& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+\centering 15 \newline&Операторы цикла с пред- и постусловием&\centering 2 \newline&&комбинир.&&&стр. 93-97\\
+\hline
+\centering 16 \newline&Инвариант цикла. Сумма ряда&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 17--18 \newline&Практическая работа №2. 
+Составление программ, имеющих циклическую структуру (1 часть)&\centering 4 \newline&&практика &\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 19 \newline&Цикл со счётчиком.&\centering 2 \newline&&комбинир.&&&стр. 97-99\\
+\hline
+\centering 20 \newline&Практическая работа №2. Составление программ, имеющих циклическую структуру (2 часть)&\centering 2 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 21 \newline&Контрольная работа №3. Программирование алгоритмов, имеющих циклическую структуру&\centering 2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Решение задач на тему «программирование циклических алгоритмов»&&\centering 7 \newline&&&Решение задач на тему «программирование циклических алгоритмов»&\\
+\hline
+&Самостоятельная работа. Составление программ, предназначенных для нахождения сумм рядов&&\centering 6 \newline&&&Составление программ, предназначенных для нахождения сумм рядов&\\
+\hline
+
+
+\centering 22--32 \newline &
+Тема 1.5. Программирование вспомогательных алгоритмов. Подпрограмма. Типы подпрограмм. Типы параметров. Рекурсия.  Принципы структурного программирования. Модули. Модульное программирование. 
+&\centering 22 \newline &\centering 2 \newline&&\centering ПК \newline& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+
+\hline
+
+\centering 22--23 \newline&Процедуры. Типы параметров. Трассировка&\centering 4 \newline&&комбинир.&&&стр. 118-128, 131-134, 137-139\\
+\hline
+\centering 24 \newline&Практическая работа №3. Программирование вспомогательных алгоритмов. (1 часть)&\centering 2 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 25 \newline&Функции. Структурное программирование&\centering 2 \newline&&комбинир.&&&стр. 114-115\\
+\hline
+\centering 26 \newline&Практическая работа №3. Программирование вспомогательных алгоритмов. (2 часть)&\centering 2 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 27 \newline&Рекурсия.&\centering 2 \newline&&комбинир.&&&стр. 134-136\\
+\hline
+\centering 28--29 \newline&Практическая работа №3. Программирование вспомогательных алгоритмов. (3 часть)&\centering 4 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 30 \newline&Модули и модульное программирование&\centering 2 \newline&&комбинир.&&&стр. 48-49\\
+\hline
+\centering 31 \newline&Практическая работа №4. Создание модуля на основе готовой спецификации&\centering 2 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 32 \newline&Контрольная работа №4. Программирование вспомогательных алгоритмов&\centering 2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Трассировка процедур и функций&&\centering 2 \newline&&&Трассировка процедур и функций&\\
+\hline
+
+\hline
+\centering 33--90 \newline &Раздел 2. Основные сложные типы данных и их реализация в изучаемом языке программирования.
+&\centering 116 \newline &\centering 49 \newline&&& \\
+\hline
+\centering 33--42 \newline &
+Тема 2.1. Массив. Одномерные массивы. Двумерные массивы. Многомерные массивы. Типичные алгоритмы для работы с массивами и их реализация в языке программирования. Методы сортировки.
+&\centering 20 \newline &\centering 14 \newline&&& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+\centering 33 \newline&Массив. Одномерные массивы. Основные алгоритмы&\centering 2 \newline&&комбинир.&&&стр. 164-174\\
+\hline
+\centering 34--35 \newline&Методы сортировки&\centering 4 \newline&&комбинир.&\centering проектор \newline&&стр. 174-182\\
+\hline
+\centering 36--37 \newline&Практическая работа №5. Одномерные массивы&\centering 4 \newline&&практика&\centering  ПК \newline&&Сборник практических заданий	\\
+\hline
+\centering 38 \newline&Двумерные и многомерные массивы.&\centering 2 \newline&&комбинир.&&&стр. 164-174\\
+\hline
+\centering 39--41 \newline&Практическая работа №6. Двумерные массивы&\centering 6 \newline&&практика &\centering  ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 42 \newline&Контрольная работа №5. Массивы&\centering 2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Трассировка и программирование алгоритмов, включающих работу с массивами.&&\centering 10 \newline&&&Трассировка и программирование алгоритмов, включающих работу с массивами.&\\
+\hline
+&Самостоятельная работа. Подготовка доклада по теме «методы сортировки»&&\centering 4 \newline&&&Подготовка доклада по теме «методы сортировки»&\\
+\hline
+
+
+\centering 43--54 \newline &Тема 2.2. Множества. Строки.
+&\centering 24 \newline &\centering 6 \newline&&& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+\centering 43 \newline&Символы. Множества&\centering 2 \newline&&комбинир.&&&стр. 195-198; 61-62\\
+\hline
+\centering 44 \newline&Строки.&\centering 2 \newline&&комбинир.&&&стр. 143-146\\
+\hline
+\centering 45 \newline&Практическая работа №7. Программирование алгоритмов, включающих работу с множествами&\centering 2 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 46 \newline&Модуль CRT: readkey, keypressed&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 47 \newline&Функции и процедуры для работы со строками&\centering 2 \newline&&комбинир.&&&стр. 146-148\\
+\hline
+\centering 48 \newline&Конечный автомат&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 49--50 \newline&Практическая работа №8. Строки&\centering 4 \newline&&практика &\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 51--53 \newline&Практическая работа №9. Конечный автомат&\centering 6 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+
+\centering 54 \newline&Контрольная работа. Строки и множества.&\centering  2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Трассировка и программирование алгоритмов, включающих работу со строками&&\centering 6 \newline&&&Трассировка и программирование алгоритмов, включающих работу со строками&\\
+\hline
+
+
+
+\centering 55--59 \newline &
+Тема 2.3. Комбинированный тип.
+&\centering 10 \newline &\centering 2 \newline&&& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+
+\centering 55 \newline&Комбинированный тип&\centering 2 \newline&&комбинир.&&&стр. 208-221\\
+\hline
+\centering 56--58 \newline&Практическая работа №10. Программирование алгоритмов, включающих работу с комбинированным типом&\centering 6 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 59 \newline&Контрольная работа. Программирование алгоритмов, включающих работу с комбинированным типом&\centering 2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Программирование алгоритмов, использующих комбинированный тип данных&&\centering 2 \newline&&&Програм\-ми\-ро\-вание алгоритмов, использующих комбинированный тип данных&\\
+\hline
+
+
+\centering 60--71 \newline &
+Тема 2.4. Файлы. Типизированные файлы. Тестовые файлы. Бестиповые файлы.
+&\centering 24 \newline &\centering 8 \newline&&& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+\centering 60 \newline&Типизированные файлы&\centering 2 \newline&&комбинир.&&&стр. 234-250\\
+\hline
+\centering 61--62 \newline&Практическая работа №11. Модификация программы, созданной в 
+практической работе №10, включающая работу с типизированными файлами.&\centering 4 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 63 \newline&Текстовые файлы&\centering 2 \newline&&комбинир.&&&стр. 231-234\\
+\hline
+\centering 64--66 \newline&Практическая работа №12. Текстовые файлы&\centering 6 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 67 \newline&Бестиповые файлы&\centering 2 \newline&&комбинир.&&&стр. 250-266\\
+\hline
+\centering 68--70 \newline&Практическая работа №13. Бестиповые файлы&\centering 6 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 71 \newline&Контрольная работа №8. Файлы&\centering 2 \newline&&контроля&&&\\
+\hline
+
+&Самостоятельная работа. Ручная трассировка и программирование алгоритмов, включающих работу с файлами&&\centering 8 \newline&&&Ручная трассировка и программирование алгоритмов, включающих работу с файлами&\\
+\hline
+
+
+\centering 72--80 \newline &
+Тема 2.5. Указатели  и динамические структуры данных.  ASCIIZ-строки.
+&\centering 18 \newline &\centering 10 \newline&&& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+\centering 72 \newline&Указатели&\centering 2 \newline&&комбинир.&&&стр. 272-276\\
+\hline
+\centering 73--75 \newline&Динамические структуры данных&\centering 6 \newline&&комбинир.&\centering проектор \newline&&стр. 279-288\\
+\hline
+\centering 76--79 \newline&Практическая работа №14. Программирование алгоритмов, включающих работу с динамической памятью&\centering 8 
+\newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 80\newline&ASCIIZ-строки&\centering 2\newline&&комбинир.&&&\\
+\hline
+&Самостоятельная работа. Ручная трассировка и программирование алгоритмов, включающих работу с динамической памятью&&\centering 6\newline&&&Ручная трассировка и программирование алгоритмов, включающих работу с динамической памятью&\\
+\hline
+&Самостоятельная работа. Подготовка докладов по динамическим структурам данных&&\centering 4\newline&&&Подготовка докладов по динамическим структурам данных&\\
+\hline
+
+
+\centering 81--88 \newline &
+Тема 2.6. Объектно-ориентированное программирование
+&\centering 16 \newline &\centering 6 \newline&&& 
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+\hline
+
+
+\centering 81 \newline&Объектно-ориентированное программирование. Инкапсуляция&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 82 \newline&Наследование и полиморфизм&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 83 \newline&Реализация принципов ООП в примерах&\centering 2 \newline&&комбинир.&&&\\
+\hline
+\centering 84--87 \newline&Практическая работа №15. Объектно-ориентированное программирование&\centering 8 \newline&&практика&\centering ПК \newline&&Сборник практических заданий\\
+\hline
+\centering 88 \newline&Контрольная работа №9. Указатели, динамическая память, ООП&\centering 2 \newline&&контроля&&&\\
+\hline
+&Самостоятельная работа. Программирование в объектно-ориентированной парадигме&&\centering 6 \newline&&&Програм\-ми\-ро\-ва\-ние в объектно-ориенти\-ро\-ван\-ной парадигме&\\
+\hline
+
+\centering 89--90 \newline &
+Тема 2.7. Тенденции развития практики программирования
+&\centering 4 \newline &\centering 3 \newline&&& 
+
+&
+Turbo Pascal для школьников: Учебно-методическое пособие / В.Б. Попов. - 2-e изд. - М.: ИЦ РИОР:  ИНФРА-М, 2012. - 373 с.\\
+
+\hline
+
+\centering 89-90 \newline&Тенденции развития практики программирования&\centering 4 \newline&&комбинир.&проектор&&\\
+\hline
+&Самостоятельная работа. Подготовка докладов по теме <<тенденции развития практики программирования>>&&\centering 3 \newline&&&Подготовка докладов по теме <<тенденции развития практики программирования>>&\\
+\hline
+
+ 
+\end{longtable}
+
+\newpage
+
+{\Large\bfseries\centering III. Используемая литература
+
+}
+
+\vspace{1cm}
+
+{\large\bfseries\centering Основная
+
+}
+
+\vspace{0.5cm}
+
+\begin{tabular}{|c|p{0.5\textwidth}|c|c|}
+\hline
+№ п/п&\multicolumn{1}{c|}{наименование}&автор&Издательство и год издания\\
+\hline
+1&Turbo Pascal для школьников: Учебно-методическое пособие& В.Б. Попов.&2012, ИЦ РИОР,  ИНФРА-М\\
+\hline
+\end{tabular}
+
+\vspace{1cm}
+
+{\large\bfseries\centering Дополнительная
+
+}
+
+\vspace{0.5cm}
+
+\begin{tabular}{|c|p{0.5\textwidth}|c|c|}
+\hline
+№ п/п&\multicolumn{1}{c|}{наименование}&автор&Издательство и год издания\\
+\hline
+1&Задачи по программированию&под ред. С. М. Окулова&2006, Бином. Лаборатория знаний\\
+\hline
+2&Программирование: теоремы и задачи&А. Шень.&2011, МЦНМО\\
+\hline
+3&ГОСТ 19.701-90 <<СХЕМЫ АЛГОРИТМОВ, ПРОГРАММ, ДАННЫХ И СИСТЕМ. УСЛОВНЫЕ ОБОЗНАЧЕНИЯ И ПРАВИЛА ВЫПОЛНЕНИЯ>>&&\\
+\hline
+\end{tabular}
+
+\vspace{1cm}
+
+{\large\bfseries\centering Интернет-ресурсы
+
+}
+
+\vspace{0.5cm}
+
+\begin{enumerate}
+\item Т. А. Павловская. Программирование на языке высокого уровня Паскаль [Электронный ресурс] -- режим доступа: \url{http://www.intuit.ru/studies/courses/628/484/info}
+
+\item Free Pascal: Reference Guide -- режим доступа: \url{ftp://ftp.freepascal.org/pub/fpc/docs-pdf/ref.pdf}
+
+\item Free Pascal: Run-time library reference guide -- режим доступа: \url{ftp://ftp.freepascal.org/pub/fpc/docs-pdf/rtl.pdf}
+\end{enumerate}
+
+
+
+
+
+\end{landscape}
+\end{document}

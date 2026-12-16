@@ -1,0 +1,120 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №13}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №13
+\normalfont 
+09.02.12
+
+}
+
+{\centering
+Комбинированный тип (Записи)
+
+}
+
+Комбинированный тип - это тип данных, к котором значение состоит из нескольких частей, возможно различный типов. Каждая часть называется поле. 
+
+mark  name   za4et
+5       Вика   TRUE
+
+var h:record;
+
+      mark:1..5;
+
+  last name, name: string;
+
+      za4et: boolean;
+
+Описание полей
+
+end;
+
+Записи можно присваивать, целиком.
+
+h2:=h;
+
+Выводить на экран и вводить с клавиатуры нельзя.
+
+readln(h.mark) - 5 вводится
+
+readln(h.name)
+
+{\centering
+Операто WITH
+
+}
+
+with h do
+
+begin
+
+  readln(mark); readln(name);
+
+end;
+
+Пример:
+
+С кавиатуры вводится фамилия имя оценка. Вывести на экран тех учеников, у которых оценка выше среднего балла в группе
+
+\begin{lstlisting}
+
+var a:array [1..50] of
+         record
+         last_name,name:string;
+         mark:integer;
+        end;
+   i,n:integer;
+  sr:real;
+  s:integer;
+Begin
+  readln(n);
+  for i:=1 to n do
+    with a[i] do
+       readln(last_name,name,mark);
+  s:=0
+  for i:=1 to n do
+    s:=s+a[i].mark; - osenka i-togo u4enika
+  sr:=s/n;
+  for i:=1 to n do
+    if a[i].mark> sr then with a[i] do
+      writeln(last_name,' ',name,' ',mark);
+end;
+
+\end{lstlisting}
+
+{\centering
+Записи с вариантами
+
+}
+
+Это такая запись, в которой, в зависимости от ситуации, разный набор полей.
+
+Поля для разных случаев храняться в одной области памяти
+
+Пример: Геометрическая фигура
+
+\begin{lstlisting}
+
+type figure=record
+         x,y:real;
+         case t:(point, circle, line, rect) of
+            point: ();
+            circle: (r:real);
+            line(x2,y2:real);
+            rect: (dx,dy:real);
+        end;
+
+\end{lstlisting}
+
+\end{document}

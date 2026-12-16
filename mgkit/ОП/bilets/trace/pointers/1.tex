@@ -1,0 +1,14 @@
+Напишите, что выведет следующая программа на экран. Подробно объясните способ решения этой задачи.
+\begin{lstlisting}
+  var p,p2: ^integer;
+       a,b: integer;
+begin
+  a:=2;
+  p:=@a;
+  b:=3;
+  p2:=p;
+  p:=@b;
+  p2^:=p^*10+p2^;
+  writeln (a,' ',b);
+end.
+\end{lstlisting}

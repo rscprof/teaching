@@ -1,0 +1,21 @@
+Опишите, для чего предназначена следующая программа.
+Приведите несколько примеров ее работы (каков будет результат при вводе конкретных 
+исходных данных) и сформулируйте общее правило. Подробно опишите свое решение.
+\begin{lstlisting}[multicols=2]
+var i: integer;
+    b: boolean;
+    s,s2: string;
+begin
+  readln(s);
+  b:=false;
+  s2:='';
+  for i:=1 to length(s) do
+  begin
+    if b  then s2:=s2+'а';
+    s2:=s2+s[i];
+    b:=s[i]='а';
+  end;
+  if b  then s2:=s2+'а';
+  writeln(s2);
+end.
+\end{lstlisting}

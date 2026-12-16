@@ -1,0 +1,249 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №4}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №4
+\normalfont 
+15.09.11
+
+}
+
+
+{\centering
+В начале программы должен быть комментарий.
+
+}
+
+\begin{enumerate}
+
+\item Текст задания
+
+\item Номер варианта
+
+\item Инфорация об авторе
+
+\item Список тестов: Исходных данных и прогнозируемых результатов.
+ 
+\end{enumerate}
+
+У большинства переменных должен быть указан комментарий, описывающийих предназначение.
+  
+\textit{Программа суммирования 2-х чисел}
+
+\begin{lstlisting}
+
+var x,y: integer; 
+begin 
+  writeln('summ 2 4isel');  
+  write('input first:'); 
+  readln(x); 
+  write('input second:'); 
+  readln(y); 
+  writeln('summ',x+y); 
+end.
+                          
+\end{lstlisting}
+
+{\centering \bfseries
+Выражения языка Pascal
+
+}
+                                 
+{\centering
+Выражения:
+
+}
+
+\begin{enumerate}
+
+\item Переменные
+
+\item Константы
+
+\item Операции
+
+\item Функции
+
+\item Литералы
+
+\item Скобки
+
+\end{enumerate}  
+ 
+\textit{Литерал} --- это конкретное значение какого-либо типа данных.
+                              
+{\centering
+Литералы типа integer.
+
+}
+
++156, -156, кроме того можно указать числа в 16-тиричной системе счисления. $AB$
+                              
+{\centering
+Литералы типа real.
+
+}
+
+\begin{enumerate}
+
+\item+- 565.234 оформляется как: последовательность цифр.последовательность цифр
+
+\item Показательная форма
+ 
+\end{enumerate}
+
+Любое десятичное число кроме 0, можно представить в следующем виде: $+a*10^b$ 
+
+\textit{$125=1,25*10^2$}
+
+1<=a<10  
+
+ b-целое число
+
+ Число а - число Мантисса
+
+ Число b - порядок
+
+ На языке Pascal:
+
+\verb| 125=1.25E2 |
+                            
+{\centering
+Литералы типа boolean
+ 
+}
+
+true and false 
+ 
+\textit{переменный тип}
+ 
+\verb| color=(red,yellow,green) | - литералы
+
+                                   Таблица операций
+\begin{tabular}{||c|c|c|c||}
+\hhline{|t:====:t|}
+\bfseries Операция&\bfseries 1-ый аргумент&\bfseries 2-ой аргумент&\bfseries результат\\
+\hhline{|:====:|}
++& integer&integer&integer\\
+ & real&integer&real\\
+ & integer&real&real\\
+ &real&real&real\\
+\hhline{||----||}
+-& integer& integer&integer\\
+ & real& integer& real\\
+ & integer& real& real\\
+ & real& real& real\\
+\hhline{||----||}
+*& integer& integer& integer\\
+ & real& integer& real\\
+ & integer& real& real\\
+ & real& real& real\\
+\hhline{||----||}
+/ & integer or real& integer or real& real\\
+\hhline{||----||}
+mod& integer&integer&integer\\
+div &integer& integer& integer\\
+<, >, <=, >=,<=>& integer or real& integer or real& boolean\\
+                                & boolean& boolean& boolean\\
+                                & перечислимый тип& перечислимый тип& boolean\\
+\hhline{||----||}
+and, or, xor& boolean& boolean& boolean\\
+not& boolean& ---& boolean\\
+\hhline{|b:====:b|}
+\end{tabular}
+
+В переменную типа real можно записывать переменные типа integer, а наоборот нельзя.
+
+ n mod m - остаток при делении n на m
+
+ n mod 10 - последняя цифра
+
+ div - целая часть частного при делении n на m
+
+ n div 10 - отбрасывает последнюю цифру
+
+ Сначала выполняются действия слева на право: умножение, деление, mod, div, +, -
+
+ false<true
+
+ Операция сравнения происходит после всех выше перечисленных. Логические операции 
+выполняются раньше всех, поэтому следует ставить скобки.
+
+ В логических операциях порядок действий: not, and, or xor
+                 
+                             
+{\centering
+Таблица функций
+
+}
+
+\begin{tabular}{||c|c|c|c||}
+\hhline{|t:====:t|}
+\bfseries название функции&\bfseries Описание функции&\bfseries Тип аргумента&\bfseries Тип результата\\
+\hhline{|:====:|}
+ABS& вычисляет модуль& integer& integer\\
+      &                                 & real& real\\
+\hhline{||----||} 
+ARCTAN& вычисляет арктангенс, рез-тат в радианах& integer or real& real\\
+\hhline{||----||}
+COS& вычисляет косинус, рез-тат в радианах& integer or real& real\\
+\hhline{||----||}
+DEC& уменьшает значение аргумента на 1& integer& ---\\
+\hhline{||----|||}
+EXP& вычисляет экспоненту $E^x$& integer or real& real\\
+\hhline{||----||}
+FRAC& Дробная часть числа& integer or real& real\\
+\hhline{||----||}
+INC& Увеличивает значение аргумента на 1& integer& ---\\
+\hhline{||----||}
+INT& Находит целую часть числа& real or integer& real\\
+\hhline{||----||}
+LN& Натуральный логарифм&real or integer& real\\
+\hhline{||----||}
+ODD& Определяет, является ли число нечетным&  integer& boolean\\
+\hhline{||----||}
+ORD& номер значения перечислимого типа& перечислимый& integer\\
+\hhline{||----||}
+PI& возвращает значение П& ---& real\\
+\hhline{||----||}
+RANDOM& возвращает псевдослучайное число в диапазоне от 0 до 1& ---& real\\
+\hhline{||----||}
+RANDOM& возвращает целое случайное число от 0 до n-1& integer& integer\\
+\hhline{||----||}
+ROUND& округляет до целые& real or integer& integer\\
+\hhline{||----||}
+SIN& синус& real or integer& real\\
+\hhline{||----||}
+SQR& возвращает квадрат числа& integer& integer\\
+\hhline{||----||}
+SQRT& возвращает квадратный корень& integer or real& real\\
+\hhline{||----||}
+SUCC& переход к следующему значению перечислимого типа& перечислимый& перечислимый\\
+\hhline{||----||}
+TRUNC& отбрасывает дробную часть& integer or real& integer\\
+\hhline{|b:====:b|}
+\end{tabular}
+
+
+\begin{enumerate} 
+
+\item Числа называются псевдо случайными, потому что они генерируются некоторым
+математическим формулам, которые дают последовательность, похожую на случайную, но не 
+является ей. Компьютеры, где есть генераторы случайных чисел, также устройства очень
+дорогие.
+
+\item По умолчанию функция random всегда возвращает одну и ту же последовательность, что удобно для отладки. Перед первым разом, когда пишем рандом, нужно написать randomize.
+
+\end{enumerate}
+
+\end{document}

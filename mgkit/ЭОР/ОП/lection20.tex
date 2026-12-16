@@ -1,0 +1,278 @@
+\documentclass{article}
+\usepackage{xltxtra}
+
+\defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+
+\setmainfont{Times New Roman}
+
+\setromanfont{Times New Roman} 
+\setsansfont{Arial} 
+\setmonofont{Courier New} 
+\usepackage{listings}
+\usepackage{hhline}
+\begin{document}
+{\centering\Large\bfseries
+Указатели и списки
+
+}
+
+{\centering\large\bfseries
+Цели и задачи лекции
+
+}
+
+\begin{enumerate}
+\item изучить понятие указателя;
+\item изучить операции с указателями;
+\item изучить функции и процедуры для работы с указателями;
+\item изучить списки;
+\item рассмотреть примеры работы со списками.
+\end{enumerate}
+
+{\centering\large\bfseries
+
+Конспект-презентация лекции
+
+}
+
+
+
+Указатель - переменная, которая хранит адрес ячейки памяти. В Паскале указатели бывают 2-х типов: Типизированный и бестиповый.
+
+При работе с указателями есть 2 основные операции
+
+Объявление указателя типизированного p: \^ integer; - В переменой p будет храниться
+
+p:=@ i; - Берется адрес i, указываем на p
+
+p \^ :=p \^ +1;  - разыменование указателя. Работаем с I
+
+Бестиповый указатель
+
+var p:pointer; {Бестиповый}
+
+Хранит просто адрес, сведений о том, что там храниться нет.
+
+p:=@ i;
+
+integer(p \^);
+
+integer(p \^):=integer(p \^)+1;
+
+Существуют определенные правила.
+
+p:pointer
+
+typr pi= \^ integer;
+
+var p2:pi;
+
+p:=p2; 
+
+p2:=p - нельзя
+
+p2:=pi(p); - pi - указатель типа.
+
+{\centering
+Динамические переменные
+
+}
+
+p: \^ integer;
+
+New(p) - Создает динамическую переменную
+
+Dispose(p) - уничтожает
+
+Все переменные, которые были раньше - статические. Новые - динамические.
+
+Сравним их.
+
+\begin{tabular}{||p{0.45\textwidth}|p{0.45\textwidth}||}
+\hhline{|t:==:t|}
+\bfseries Статические&\bfseries Динамические\\
+\hhline{|:==:|} 
+ Имеют название& Названия не имеют,для обращения используются указатели\\ 
+\hhline{||--||}
+ Создаются в начале работы программы, процедуры или функции &  Создаются при помощи оператора New в любом месте программы \\
+\hhline{||--||}
+ Уничтожаются в конце работы программы&  Уничтожаются при помощи Dispose \\
+\hhline{|b:==:b|}
+\end{tabular}
+
+В ТП существует 3 области памяти: 
+
+\begin{enumerate}
+
+\item Глобальные
+
+\item Локальные - стек
+
+\item Динамические - Куча = Heap
+
+\end{enumerate}
+
+Чтобы понять, можно ли создать динамическую переменную или нет существует 2 функции
+
+MemAvail - Количество сввободной динамической памяти в байтах
+
+MaxAvail - Количество сбодной памяти в непрерывном блоке
+
+p: \^ integer;
+
+if MaxAvail>=sizeof(integer) then new(p) else writeln('error');
+
+{\centering
+Списки
+
+}
+
+Есть указатель, который указывается на область памяти, где хранится число, далее опять указывает. NIL - ознначает, что указатель не хранит адреса.
+
+Односвязный - с одним направлением
+
+Двусвязный - с двумя направлениями
+
+Две ячейки - число|указатель
+
+Пример. 
+ 
+\begin{lstlisting}
+
+unit holder;
+interface
+  function add(n:integer):boolean;
+  function drop(var n:integer):boolean;
+  function count:integer;
+
+
+
+implementation
+type  pitem= ^item;
+         item=record
+              value:integer;
+               next:pitem;
+         end;
+first:pitem;
+last:pitem;
+c:integer;
+function add(n:integer):boolean;
+var p:pitem;
+begin
+  if MaxAvail<sizeof(item) then add:false
+  else begin
+    New(p);
+    if first=NIL then begin
+      first:=p;
+      last:=p;
+    end
+    else begin
+      last^.next:=p;
+      last:=p;
+    end;
+  add:=true;  
+  p^.value:=n;
+  p^.next:=NIL:
+  end;  
+end;  
+function drop(var n:integer):boolean;
+var p:pitem;
+begin
+  if first=NIL then drop:=false else
+    if first^.next= NIL then begin
+      drop:=true;
+      c:=c-1;
+      n:=first^.value;
+      dispose(first);
+      first:=NIL;
+      last:=NIL; 
+    end 
+    else begin
+      p:=first; 
+      drop:=true;
+      c:=c-1    
+      while p^.next^.next<>NIL do
+        p:=p^.next;
+      dispose(p^.next);
+      p^.next:=NIL;   
+      last:=p;  
+  end;
+end;
+function count:integer;
+begin
+  first:=NIL;
+  last:=NIL:
+end.
+procedure print;
+var p:pitem;
+begin
+  p:=first;
+  while p<>NIL do begin
+    writeln(p^.value);
+    p:=p^next;
+  end;  
+end;
+\end{lstlisting}
+
+{\centering
+Сравним списки и массивы
+
+}
+
+\begin{tabular}{||p{0.45\textwidth}|p{0.45\textwidth}||}
+\hhline{|t:==:t|}
+\bfseries Списки&\bfseries Массивы\\
+\hhline{|:==:|} 
+ Количество элементов может меняться& Количество элементов фиксировано\\ 
+\hhline{||--||}
+ Обраться к элементу по номеру долго &  Обратиться к элементу по номеру можно быстро \\
+\hhline{||--||}
+ Удалить элемент можно быстро&  Удалять элемент долго( из любого места) \\
+\hhline{||--||}
+ Вставить новый элемент можно быстро (в любое место) & Вставлять элемент долго \\
+\hhline{||--||} 
+ На каждое значение тратится на 2-4 байта больше, чем в массиве &  <-- Написано там \\
+\hhline{|b:==:b|}
+\end{tabular}
+
+getmem(<указатель>,<количество памяти>)
+
+freemem (<указатель>,<Количество памяти>)
+
+Аналоги new и dispose - выделяет и освобождает память соответственно
+
+Пример:
+
+\begin{lstlisting}
+
+var p:pointer;
+  getmem(p,imagesize(0,0,10,10));
+  getimage(p^,0,0,10,10);
+  putimage(p^,10,10,copyput);
+  freemem(p,imagesize(0,0,10,10));
+
+\end{lstlisting}
+
+Пример 2.
+
+\begin{lstlisting}
+
+type arr=^array[1..65538] of integer;
+var p:^arr;
+  readln(n);
+  getmem(p,n*sizeof(integer));
+  p^[1],..,p^[n] - {Obrazhenie}
+  freemem(p,n*sizeof(integer));
+
+\end{lstlisting}
+
+Выделение памяти под нужное количество элементов массива. 
+
+{\centering\bfseries\large Выводы
+
+}
+
+В лекции рассмотрены понятия указателя и списка, рассмотрены, предусмотренные языком, способы работы с указателями,
+приведены примеры реализации алгоритмов над списками.
+
+\end{document}

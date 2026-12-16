@@ -1,0 +1,456 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №20}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №20
+\normalfont 
+19.04.12
+
+}
+
+{\centering
+Файлы продолжение
+
+}
+
+Добавка к типизированным файлам. 
+
+\begin{enumerate}
+
+\item Truncate(f) - из файла удаляется всё содержимое, начиная с текущего места.
+
+\item Erase(f) - удаление файла, при этом он должен быть закрыт, но Assign должен быть выполнен.
+
+\item Rename(f,name) - переименование файла. Файловая переменная, новый аргумент
+
+\item Chdir(name) - меняет текущий каталог.
+
+\item Getdir(d:byte; var s:string); - Получает содержимое текущего каталога. 0 - текущее, 1 - А и т.д. 
+
+\item Mkdir(name) - создает новый каталог.
+
+\item Rmdir(name) - удаляет каталог
+
+\end{enumerate}
+
+Дополение по текстовым файлам. 
+
+\begin{enumerate}
+
+\item Append(f) - Замена reset или rewrite. Открывает файл, ничего не стирает и устанавливает файловый курсор в конец файла. Дозапись. Работает только с текстовыми.
+
+\item var a:array[1..100] of integer; Settextbuf(f,a,sizeof(a)); Использование буфера искоряет работу. Заменя буфера. Можно указать сколько байт, указывается в sizeof
+
+\item Sizeof - позволяет найти количество байт переменной 
+
+\end{enumerate}
+
+Перенаправление ввода/вывода.
+
+1-й спобоб
+
+С текстовыми файлами мы на самом деле работали с самого начала учёбы.А именно существует 2 текстовых файла. Input Output. 1 связан с клавиатурой, второй с экраном.
+
+Writeln(a)=Writeln(outut,a). 
+
+Существует 2 способа изменить файлы Input Output
+
+\begin{lstlisting}
+Assign(Input,'in.txt');
+reset(input);
+Readln(n)
+\end{lstlisting}
+
+Readln будет читать из данного файла. 
+
+\begin{lstlisting}
+Assign(Output,'out.txt');
+rewrite(output)
+writeln(n);
+\end{lstlisting}
+
+Оптимизация. 
+
+2-й спобоб перенаправления.
+
+text.exe - скомпилированная прога. in.txt>out.txt - будет читать и записывать в файл.
+
+>> Означает, что файл не стирается, а дополняется.
+
+У команды Assign(f,''); или con - оначает, что файл связывается с клавиатурой или экраном.
+
+
+{\centering
+Бетиповые файлы
+
+}
+
+Файлы, где неконкретизированно, что храниться. Для работы с этими файлами
+
+var f:file;
+
+Применимы все операции, которые есть у типизированного, кроме read write. Модификации Reset Rewrite
+
+Reset(f,1) - Размер блока, с которым происходит работа. Меньше чем с ним работать нельзя. 1 - всегда.
+Blockread(f,v,сколько блоков,  может быть 4 аргумент, var n:word - передается, сколько реально блоков прочтено.)
+) v - результат
+
+Blockwrite(f,v,сколько блоков, может быть 4 аргумент, var n:word - передается, сколько реально блоков записано.)
+
+Пример: В файле храним последовательность строк вещественных числе и целых
+
+0 21 1 2,5 2 (4) Вася
+
+0 - целое
+
+1 - вещественное
+
+2 - строка - 4 - длина строки.
+
+Первая прогрмма записи.
+
+\begin{lstlisting}
+var f:file;
+       t:byte;
+       n:integer;
+       r:real;
+       s:string;
+       c:char;
+begin
+  Assign(f,'test.dat');
+  rewrite(f,1);
+  repeat
+    write('0 - celoe, 1 - vesh, 2 - stroka: ');
+    readln(t)
+    blockwrite(f,t,sizeof(t);
+    case t of
+      0: begin 
+            readln(n);
+            blockwrite(f,n,sizeof(n));
+          end;
+      1: begin
+            readln(r);
+            blockwrite(f,r,sizeof(r))
+          end;
+      2: begin
+            readln(s); 
+            t:=length(s);
+            blockwrite(f,t,sizeof(t));
+            for n:=1 to t do
+              blockwrite(f,s[n],sizeof(s[n]);
+          end;
+    end;
+    write('Prodolzhit?');
+    c:=readkey;
+  until c in ['N','n',H','h'];
+end.
+\end{lstlisting}
+
+2 вида текстовых файлов:
+
+Пример Бд оценок.
+
+Фамилия, Имя, Цена, Дата
+
+В файле csv - храниться также ''Иванов'',''Иван'',4,30.01.2000 - Для 1 и 2 уровня 2 и 3 файла.       
+
+Файл xml. 
+
+<bicycles>
+  <ride>
+    <name> название </name>
+    <hours>20</hours>
+    <length>40</length>
+  </ride>
+  <cyclist>
+       <name>-------</name>
+        <stag>10</stag>
+   </cyclist>
+</bicycles>
+
+Программа чтения
+
+\begin{lstlisting}
+var f:file;
+       t:byte;
+       n:integer;
+       r:real;
+       s:string;
+       c:char;
+begin
+  Assign(f,'test.dat');
+  reset(f,1);
+  while not eof(f) do
+  begin
+    blockread(f,t,sizeof(t);
+    case t of
+      0: begin 
+            blockread(f,n,sizeof(n));
+          end;
+      1: begin
+            blockread(f,r,sizeof(r))
+          end;
+      2: begin
+            s:='';
+            blockread(f,t,sizeof(t));
+            for n:=1 to t do begin
+              blockread(f,c,sizeof(c);
+              s:=s+c; 
+            end;
+        writeln(s);  
+        end;
+    end;
+    write('Prodolzhit?');
+    c:=readkey;
+  until c in ['N','n',H','h'];
+end.
+\end{lstlisting}
+
+{\centering
+Указатели
+
+}
+
+Указатель - переменная, которая хранит адрес ячейки памяти. В Паскале указатели бывают 2-х типов: Типизированный и бестиповый.
+
+При работе с указателями есть 2 основные операции
+
+Объявление указателя типизированного p: \^ integer; - В переменой p будет храниться
+
+p:=@ i; - Берется адрес i, указываем на p
+
+p \^ :=p \^ +1;  - разыменование указателя. Работаем с I
+
+Бестиповый указатель
+
+var p:pointer; {Бестиповый}
+
+Хранит просто адрес, сведений о том, что там храниться нет.
+
+p:=@ i;
+
+integer(p \^);
+
+integer(p \^):=integer(p \^)+1;
+
+Существуют определенные правила.
+
+p:pointer
+
+typr pi= \^ integer;
+
+var p2:pi;
+
+p:=p2; 
+
+p2:=p - нельзя
+
+p2:=pi(p); - pi - указатель типа.
+
+{\centering
+Динамические переменные
+
+}
+
+p: \^ integer;
+
+New(p) - Создает динамическую переменную
+
+Dispose(p) - уничтожает
+
+Все переменные, которые были раньше - статические. Новые - динамические.
+
+Сравним их.
+
+\begin{tabular}{||p{0.45\textwidth}|p{0.45\textwidth}||}
+\hhline{|t:==:t|}
+\bfseries Статические&\bfseries Динамические\\
+\hhline{|:==:|} 
+ Имеют название& Названия не имеют,для обращения используются указатели\\ 
+\hhline{||--||}
+ Создаются в начале работы программы, процедуры или функции &  Создаются при помощи оператора New в любом месте программы \\
+\hhline{||--||}
+ Уничтожаются в конце работы программы&  Уничтожаются при помощи Dispose \\
+\hhline{|b:==:b|}
+\end{tabular}
+
+В ТП существует 3 области памяти: 
+
+\begin{enumerate}
+
+\item Глобальные
+
+\item Локальные - стек
+
+\item Динамические - Куча = Heap
+
+\end{enumerate}
+
+Чтобы понять, можно ли создать динамическую переменную или нет существует 2 функции
+
+MemAvail - Количество сввободной динамической памяти в байтах
+
+MaxAvail - Количество сбодной памяти в непрерывном блоке
+
+p: \^ integer;
+
+if MaxAvail>=sizeof(integer) then new(p) else writeln('error');
+
+{\centering
+Списки
+
+}
+
+Есть указатель, который указывается на область памяти, где хранится число, далее опять указывает. NIL - ознначает, что указатель не хранит адреса.
+
+Односвязный - с одним направлением
+
+Двусвязный - с двумя направлениями
+
+Две ячейки - число|указатель
+
+Пример. 
+ 
+\begin{lstlisting}
+
+unit holder;
+interface
+  function add(n:integer):boolean;
+  function drop(var n:integer):boolean;
+  function count:integer;
+
+
+
+implementation
+type  pitem= ^item;
+         item=record
+              value:integer;
+               next:pitem;
+         end;
+first:pitem;
+last:pitem;
+c:integer;
+function add(n:integer):boolean;
+var p:pitem;
+begin
+  if MaxAvail<sizeof(item) then add:false
+  else begin
+    New(p);
+    if first=NIL then begin
+      first:=p;
+      last:=p;
+    end
+    else begin
+      last^.next:=p;
+      last:=p;
+    end;
+  add:=true;  
+  p^.value:=n;
+  p^.next:=NIL:
+  end;  
+end;  
+function drop(var n:integer):boolean;
+var p:pitem;
+begin
+  if first=NIL then drop:=false else
+    if first^.next= NIL then begin
+      drop:=true;
+      c:=c-1;
+      n:=first^.value;
+      dispose(first);
+      first:=NIL;
+      last:=NIL; 
+    end 
+    else begin
+      p:=first; 
+      drop:=true;
+      c:=c-1    
+      while p^.next^.next<>NIL do
+        p:=p^.next;
+      dispose(p^.next);
+      p^.next:=NIL;   
+      last:=p;  
+  end;
+end;
+function count:integer;
+begin
+  first:=NIL;
+  last:=NIL:
+end.
+procedure print;
+var p:pitem;
+begin
+  p:=first;
+  while p<>NIL do begin
+    writeln(p^.value);
+    p:=p^next;
+  end;  
+end;
+\end{lstlisting}
+
+{\centering
+Сравним списки и массивы
+
+}
+
+\begin{tabular}{||p{0.45\textwidth}|p{0.45\textwidth}||}
+\hhline{|t:==:t|}
+\bfseries Списки&\bfseries Массивы\\
+\hhline{|:==:|} 
+ Количество элементов может меняться& Количество элементов фиксировано\\ 
+\hhline{||--||}
+ Обраться к элементу по номеру долго &  Обратиться к элементу по номеру можно быстро \\
+\hhline{||--||}
+ Удалить элемент можно быстро&  Удалять элемент долго( из любого места) \\
+\hhline{||--||}
+ Вставить новый элемент можно быстро (в любое место) & Вставлять элемент долго \\
+\hhline{||--||} 
+ На каждое значение тратится на 2-4 байта больше, чем в массиве &  <-- Написано там \\
+\hhline{|b:==:b|}
+\end{tabular}
+
+getmem(<указатель>,<количество памяти>)
+
+freemem (<указатель>,<Количество памяти>)
+
+Аналоги new и dispose - выделяет и освобождает память соответственно
+
+Пример:
+
+\begin{lstlisting}
+
+var p:pointer;
+  getmem(p,imagesize(0,0,10,10));
+  getimage(p^,0,0,10,10);
+  putimage(p^,10,10,copyput);
+  freemem(p,imagesize(0,0,10,10));
+
+\end{lstlisting}
+
+Пример 2.
+
+\begin{lstlisting}
+
+type arr=^array[1..65538] of integer;
+var p:^arr;
+  readln(n);
+  getmem(p,n*sizeof(integer));
+  p^[1],..,p^[n] - {Obrazhenie}
+  freemem(p,n*sizeof(integer));
+
+\end{lstlisting}
+
+Выделение памяти под нужное количество элементов массива. 
+
+
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №8}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №8
+\normalfont  
+17.11.11
+
+}
+
+{\centering
+Строки
+
+}
+
+\begin{enumerate}
+
+\item Символьный тип (char) - хранит 1 символ. Внутри компа (для TP) символ храниться в 1 байте. 1 байт 0\dots255
+
+Существует стандартная таблица соответствия чисел.
+
+пробел 32 - код символа
+
+0 - 48
+
+1 - 49
+
+\dots
+
+9 - 57
+
+A - 65
+
+b - 66
+
+Z - 90
+
+а - 97
+
+b - 98
+
+z - 122
+
+Символы, имеющие код меньше 32 называются служебными. В частности, там есть символ табуляции, переход на следующую строку, удаление последнего введенного символа.
+
+Таблица 0\dots127 - ASCII 
+
+числа 128\dots255 - Национальные символы, кириллица.
+
+\end{enumerate}
+
+{\centering
+Литералы типа char
+
+}
+
+\verb|'A' #65 |
+\verb|# - pishem simvol |
+
+Символ' - ''''
+
+1 и последний - ограничения, 
+
+еще 2 - сам опостроф.
+
+var c:char;
+
+c:='A';
+
+{\centering
+Операции над символами
+
+}
+
+\begin{enumerate}
+
+\item ORD(c) - по символу возвращает код.
+
+\item CHR(48) - по коду вернет символ.
+
+\item Операция сравнения. Символы сравниваются по коду. '0'<'a' 'a'>'A' =<>>=<=
+
+\end{enumerate}
+
+Переменные типа char можно использовать в цикле for
+
+for c:='a' to 'z' do write(c);
+
+Переменные типа char можно использовать в операторе ветвления CASE
+
+CASE c of
+
+'0'\dots'9' writeln('цифра');
+
+'!' writeln('воскл. знак');
+
+Переменные типа char можно использовать как тип индекса
+
+a:array [char] of integer;
+
+a['A']:=5;
+
+Из переменной можно сделать ограниченный тип.
+
+\begin{lstlisting}
+
+uses crt;
+var c:charl;
+begin
+  clrscr;
+  for c:#32 to #255 do write(c,' - ', ord(c):3 'probel');
+end.
+
+\end{lstlisting}
+
+{\centering
+Строки. 
+
+}
+
+Обозначается string. в TP кол-во символов не больше 255.
+
+После стринг можно указать сколько символов будет в строке, это экономит память.
+
+Количество символов в строке может меняться.
+
+{\centering
+Литералы
+
+}
+
+s:='привет';
+
+s:='Mc Dolnald''s';
+
+\verb|s:='привет' #13#10'пока'; #13#10 - переход на другую строку. |
+
+{\centering
+Операции над строками
+
+}
+
+\begin{enumerate}
+
+\item s[6]:='T' - обращение к конкретному символу строки.
+
+\item Сложение строк s:='Привет'; s2:='Виталик' s3:=s+','+s2
+
+\item сравнение строк. Сравнение Лексикографически.
+
+'Привет' < 'Приветствую'
+
+'Дивуев'
+
+'Дима'
+
+'Дарья'
+
+'Александр'<всех
+
+Если все символы совпадают, то строка, где меньше символов больше.
+
+\end{enumerate}
+
+Пример:
+
+C клавиатуры вводится строка, вывести на экран статистику использования символов.
+
+\begin{lstlisting}
+
+var s:string;
+      a:array[#32..255] of integer;
+      c:char; i:integer;
+begin
+  readln(s);
+    for c:=#32 to #255 do a[c]:=0;
+      for i:=1 to lentgh(s) do 
+        a[s[i]]:=a[s[i]]+1;
+          for c:=#32 to #255 do
+            f a[i]>0 then writeln(c,'-',a[c]);
+end.
+
+\end{lstlisting}
+
+length - кол-во символов в строке.
+
+{\centering
+Процедуры и функции для работы со строками
+
+}
+
+\begin{enumerate}
+
+\item s4:=concat(s,s2,s3); - конкатенация, сложение строк.
+
+\item copy - выделение части строки.
+
+Пример:
+
+s:='Привет, Виталик',
+
+writeln(copy(s,9,7);{Виталик}
+
+1 - строка, 2 - начальный символ 3 - кол-во символов.
+
+\item Процедура DELETE
+
+DELETE(s,1,6); {s:=', Виталик'}
+
+\item Insert - Встваляет одну строку в другую.
+
+INSERT
+
+(s,'Пока',1); {s='Пока, Виталик'}
+
+\item LENGTH - количество симолов в строке
+
+\item POS - ищет в строке другую строку. n:=pos('Виталик',s);{7} - возвращает номер символа, с которого начинает подстрока. Если подстрока встречается несколько раз, она возвращает номер символа для 1 вхождения.  Если строка ни разу не встречается, то результат = 0.
+
+\item STR -  предназначена для перевода числа в строку.
+
+x:=5;
+
+str(x,s); {s='5'}
+
+x:=5.5;
+
+str (x:5:3,5); {s='5.500'}
+
+\item VAL -  переводит строку в число. val(s,x,e);
+
+e - integer;
+
+x - переменная для результата.
+
+e- ошибка.
+
+ Если е=0 все норм, если е>0  то ошибки есть.
+
+Пример:
+
+\begin{lstlisting}
+var s:string;
+      x,e:integer;
+val(s,x,e);
+  if e>0 then writeln('error')
+             else writeln(' vi vveli',x);
+end.
+
+\end{lstlisting}
+
+\end{enumerate}
+
+\begin{lstlisting}
+
+var i:integer;
+      b:boolean;
+      s:string;
+      j:integer;
+begin
+  readln(s);
+  b:=false; j:=0;
+  for i:=1 to  length(s) do
+    if b and (s[i]='space') then
+    b:=false;
+    if (not b)  and (s[i]<>'space')
+    then begin b:=true; j:=j+1; 
+end;
+writeln(j);
+end.      
+
+\end{lstlisting}
+
+\end{document}

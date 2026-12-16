@@ -1,0 +1,1720 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+%\usepackage{fullpage}
+\usepackage{listings}
+\usepackage{multicol}
+\lstset{language=Pascal,extendedchars=\true}
+\usepackage{amssymb}
+\voffset=-1in
+\addtolength{\voffset}{5mm}
+\hoffset=-1in
+\addtolength{\hoffset}{5mm}
+\topmargin=0cm
+\headheight=0cm
+\headsep=0cm
+\footskip=0cm
+\textheight=\paperheight
+\addtolength{\textheight}{-10mm}
+\oddsidemargin=0cm
+\marginparsep=0cm
+\marginparwidth=0cm
+\textwidth=\paperwidth
+\addtolength{\textwidth}{-20mm}
+\usepackage{paralist} %Экономия места на длинных \item[label]
+\newcommand{\head}{МГУТУ, университетский колледж \hfil Основы программирования \hfil к/р №9\\
+}
+\newcommand{\headwithvariant}[1]{\head{\centering \bfseries #1 вариант
+
+}}
+\newcommand{\descriptionrules}{
+{
+Правила оценивания: максимальное количество баллов за задачу указано в скобках. Частично решенные задачи
+оцениваются. Синтаксические ошибки в программах снижают оценку. 
+
+Разговоры и другие способы создания шума, 
+изучение работы соседа, использование каких-либо записей и/или электронных устройств приводят к появлению штрафных баллов.
+После сдачи работы в случае наличия свободных парт вы можете пересесть и делать самостоятельные/практические работы и/или
+повторять учебный материал (в том числе по другим дисциплинам); при этом разговаривать и создавать шум всё равно запрещено.
+
+\textbf{В программах необходимо использовать синтаксис, процедуры и функции допустимые в Turbo Pascal и/или во Free Pascal.}
+
+\underline{Не забудьте подписать работу и указать номер варианта.}
+
+}
+\vspace{5pt}
+
+{
+\centering
+\textbf{Правило перевода баллов в оценки:}
+
+\vspace{5pt}
+{
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+Количество баллов&Оценка&Количество баллов&Оценка&Количество баллов&Оценка&Количество баллов&Оценка\\
+\hline
+0--19&2&21--16&3&28--33&4&35--40&5\\
+20&3--&27&4--&34&5--&&\\
+
+
+
+\hline
+\end{tabular}
+
+}
+}
+
+\vspace{5pt}
+
+}
+\newcommand{\heading}[1]{\headwithvariant{#1}\descriptionrules
+}
+
+\begin{document}
+\pagestyle{empty}
+
+\heading{1}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов исходного списка, 
+удаления всех элементов, равных 0, добавления квадрата элемента
+после каждого элемента списка, полученного после завершения предыдущих преобразований (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+\end{enumerate}
+
+\newpage
+
+\heading{2}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения произведения всех элементов исходного списка, 
+удаления всех элементов, меньших 0, 
+добавления единицы после каждого четного элемента списка, полученного после завершения предыдущих преобразований. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{3}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех элементов исходного списка, удаления всех четных 
+элементов, 
+добавления копии элемента после каждого элемента списка, пропорционального 3. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{4}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов исходного списка, 
+удаления всех нечетных элементов, 
+добавления после каждого элемента исходного списка его номера (каким он был в исходном списке).(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{5}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для  нахождения суммы всех четных элементов исходного списка, 
+удаления всех чисел, оканчивающихся на 0, из списка,
+добавления после каждого элемента списка квадрата этого элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{6}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех четных элементов исходного списка, 
+удаления всех нечетных элементов и 
+добавления после каждого элемента списка, являющегося квадратом целого числа, значения $-1$. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{7}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов, больших нуля; 
+удаления всех отрицательных элементов и
+добавления после каждого элемента списка числа, на единицу большего.(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{8}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения суммы всех элементов; 
+удаления всех элементов, пропорциональных двум,
+добавления после каждого элемента  списка куба этого элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{9}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов, меньших нуля; 
+удаления всех элементов, последняя цифра которых равна 5,
+добавления после каждого элемента  списка числа, равного последней цифре данного элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{1}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов исходного списка, 
+удаления всех элементов, равных 0, добавления квадрата элемента
+после каждого элемента списка, полученного после завершения предыдущих преобразований (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{2}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения произведения всех элементов исходного списка, 
+удаления всех элементов, меньших 0, 
+добавления единицы после каждого четного элемента списка, полученного после завершения предыдущих преобразований. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{3}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех элементов исходного списка, удаления всех четных 
+элементов, 
+добавления копии элемента после каждого элемента списка, пропорционального 3. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{4}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов исходного списка, 
+удаления всех нечетных элементов, 
+добавления после каждого элемента исходного списка его номера (каким он был в исходном списке).(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{5}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для  нахождения суммы всех четных элементов исходного списка, 
+удаления всех чисел, оканчивающихся на 0, из списка,
+добавления после каждого элемента списка квадрата этого элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{6}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех четных элементов исходного списка, 
+удаления всех нечетных элементов и 
+добавления после каждого элемента списка, являющегося квадратом целого числа, значения $-1$. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{7}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов, больших нуля; 
+удаления всех отрицательных элементов и
+добавления после каждого элемента списка числа, на единицу большего.(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{8}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения суммы всех элементов; 
+удаления всех элементов, пропорциональных двум,
+добавления после каждого элемента  списка куба этого элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{9}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов, меньших нуля; 
+удаления всех элементов, последняя цифра которых равна 5,
+добавления после каждого элемента  списка числа, равного последней цифре данного элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{1}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов исходного списка, 
+удаления всех элементов, равных 0, добавления квадрата элемента
+после каждого элемента списка, полученного после завершения предыдущих преобразований (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{2}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения произведения всех элементов исходного списка, 
+удаления всех элементов, меньших 0, 
+добавления единицы после каждого четного элемента списка, полученного после завершения предыдущих преобразований. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{3}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех элементов исходного списка, удаления всех четных 
+элементов, 
+добавления копии элемента после каждого элемента списка, пропорционального 3. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{4}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов исходного списка, 
+удаления всех нечетных элементов, 
+добавления после каждого элемента исходного списка его номера (каким он был в исходном списке).(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{5}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для  нахождения суммы всех четных элементов исходного списка, 
+удаления всех чисел, оканчивающихся на 0, из списка,
+добавления после каждого элемента списка квадрата этого элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{6}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех четных элементов исходного списка, 
+удаления всех нечетных элементов и 
+добавления после каждого элемента списка, являющегося квадратом целого числа, значения $-1$. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{7}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов, больших нуля; 
+удаления всех отрицательных элементов и
+добавления после каждого элемента списка числа, на единицу большего.(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{8}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения суммы всех элементов; 
+удаления всех элементов, пропорциональных двум,
+добавления после каждого элемента  списка куба этого элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{9}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов, меньших нуля; 
+удаления всех элементов, последняя цифра которых равна 5,
+добавления после каждого элемента  списка числа, равного последней цифре данного элемента. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{1}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения суммы всех элементов исходного списка, 
+удаления всех элементов, равных 0, добавления квадрата элемента
+после каждого элемента списка, полученного после завершения предыдущих преобразований (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{2}
+\begin{enumerate}
+ \item  Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+ \item Напишите фрагмент, предназначенный для нахождения произведения всех элементов исходного списка, 
+удаления всех элементов, меньших 0, 
+добавления единицы после каждого четного элемента списка, полученного после завершения предыдущих преобразований. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+
+\heading{3}
+\begin{enumerate}
+\item
+Что выведет следующая программа на экран?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+
+\item Напишите фрагмент, предназначенный для нахождения максимума всех элементов исходного списка, удаления всех четных 
+элементов, 
+добавления копии элемента после каждого элемента списка, пропорционального 3. (20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+\newpage
+
+\heading{4}
+\begin{enumerate}
+ \item 
+Что выведет следующая программа на экран (10 баллов)?
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+ 
+\item Напишите фрагмент, предназначенный для нахождения минимума всех элементов исходного списка, 
+удаления всех нечетных элементов, 
+добавления после каждого элемента исходного списка его номера (каким он был в исходном списке).(20 баллов для любого 
+решения; 30 баллов для решения за один проход)
+
+Сам список описывается следующим образом:
+
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+
+
+\end{enumerate}
+
+
+\end{document}

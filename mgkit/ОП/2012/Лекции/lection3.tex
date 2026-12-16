@@ -1,0 +1,459 @@
+\documentclass{article}
+\usepackage[cp866]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{����}  
+\chead{\thepage}
+\rhead{������ �1}
+\pagestyle{fancy}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{calc}
+\usetikzlibrary{automata}
+\usetikzlibrary{decorations.pathmorphing}
+
+\newlength{\flowcharta} %a �� �����
+\newlength{\flowchartb} %b �� �����
+\setlength{\flowcharta}{15mm}
+\setlength{\flowchartb}{2\flowcharta} %������� �����
+
+
+%� ��������� ���������� ������ ��� ���������, ����� ������ ������ ������� ��������� ����-�����
+\makeatletter
+\pgfdeclareshape{fcloop}{
+\savedanchor{\upperleftcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=-0.5\flowcharta
+}
+\savedanchor{\leftcorner}{
+\pgf@y=0pt
+\pgf@x=-0.5\flowchartb
+}
+\savedanchor{\rightcorner}{
+\pgf@y=0pt
+\pgf@x=0.5\flowchartb
+}
+\savedanchor{\upperrightcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=0.5\flowcharta
+}
+\savedanchor{\downerleftcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=-0.5\flowcharta
+}
+\savedanchor{\downerrightcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowcharta
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downerrightcorner\pgf@x=0pt}
+\anchor{south}{\upperrightcorner\pgf@x=0pt}
+\anchor{east}{\pgf@y=0pt\pgf@x=.5\flowchartb}
+\anchor{west}{\pgf@y=0pt\pgf@x=-.5\flowchartb}
+\anchor{north east}{\downerrightcorner}
+\anchor{north west}{\downerleftcorner}
+\anchor{south west}{\upperleftcorner}
+\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+   \upperleftcorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   \upperrightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   \downerrightcorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%
+   \rightcorner                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  \downerleftcorner   
+  \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \leftcorner                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+\pgfdeclareshape{fcdata}{
+\savedanchor{\upperleftcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=-0.5\flowchartb
+%\advance\pgf@x by -0.125\flowcharta
+}
+\savedanchor{\upperrightcorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=0.5\flowchartb
+\advance\pgf@x by -0.25\flowcharta
+}
+\savedanchor{\downerleftcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=-0.5\flowchartb
+\advance\pgf@x by 0.25\flowcharta
+}
+\savedanchor{\downerrightcorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb
+%\advance\pgf@x by 0.125\flowcharta
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb\advance\pgf@x by -0.125\flowcharta
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downerrightcorner\pgf@x=0pt}
+\anchor{south}{\upperrightcorner\pgf@x=0pt}
+\anchor{east}{\pgf@y=0pt\pgf@x=.5\flowchartb}
+\anchor{west}{\pgf@y=0pt\pgf@x=-.5\flowchartb}
+\anchor{north east}{\downerrightcorner}
+\anchor{north west}{\downerleftcorner}
+\anchor{south west}{\upperleftcorner}
+\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+   \upperleftcorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   \upperrightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   \downerrightcorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  \downerleftcorner   
+  \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+\pgfdeclareshape{fcif}{
+\savedanchor{\leftcorner}{
+\pgf@y=0pt
+\pgf@x=-0.5\flowchartb
+}
+\savedanchor{\rightcorner}{
+\pgf@y=0pt
+\pgf@x=0.5\flowchartb
+}
+\savedanchor{\uppercorner}{
+\pgf@y=-0.5\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downercorner}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.5\flowcharta
+\pgf@x=0.5\flowchartb
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downercorner}
+\anchor{south}{\uppercorner}
+\anchor{east}{\rightcorner}
+\anchor{west}{\leftcorner}
+%\anchor{north east}{\downerrightcorner}
+%\anchor{north west}{\downerleftcorner}
+%\anchor{south west}{\upperleftcorner}
+%\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+   \uppercorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   \rightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   \downercorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%                                                                                                                                    
+   \pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  \leftcorner   
+  \pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+
+\pgfdeclareshape{fccircle}{
+\savedanchor{\leftcorner}{
+\pgf@y=0pt
+\pgf@x=-0.25\flowcharta
+}
+\savedanchor{\rightcorner}{
+\pgf@y=0pt
+\pgf@x=0.25\flowcharta
+}
+\savedanchor{\uppercorner}{
+\pgf@y=-0.25\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downercorner}{
+\pgf@y=0.25\flowcharta
+\pgf@x=0pt
+}
+\savedanchor{\downerrightcornerr}{
+\pgf@y=0.25\flowcharta
+\pgf@x=0.25\flowcharta
+}
+ \savedanchor\text{%                                                                                                                                                               
+    \pgf@x=-.5\wd\pgfnodeparttextbox%                                                                                                                                               
+    \pgf@y=-.5\ht\pgfnodeparttextbox%                                                                                                                                               
+    \advance\pgf@y by.5\dp\pgfnodeparttextbox%                                                                                                                                      
+  }    
+\anchor{north}{\downercorner}
+\anchor{south}{\uppercorner}
+\anchor{east}{\rightcorner}
+\anchor{west}{\leftcorner}
+%\anchor{north east}{\downerrightcorner}
+%\anchor{north west}{\downerleftcorner}
+%\anchor{south west}{\upperleftcorner}
+%\anchor{south east}{\upperrightcorner}
+\anchor{center}{\pgfpointorigin}
+\anchor{text}{\text}
+\anchorborder{
+\@tempdima=\pgf@x
+\@tempdimb=\pgf@y
+\pgfpointborderrectangle{\pgfpoint{\@tempdima}{\@tempdimb}}{\downerrightcornerr}
+}
+\backgroundpath{
+  \pgfpathcircle{\pgfpoint{0pt}{0pt}}{0.25\flowcharta}
+%   \uppercorner \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+   %\rightcorner \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+   %\downercorner \pgf@xc=\pgf@x \pgf@yc=\pgf@y
+   %\pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                    
+   %\pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%                                                                                                                                    
+   %\pgfpathlineto{\pgfpoint{\pgf@xc}{\pgf@yc}}%                                                                                                                                   
+  %\leftcorner   
+  %\pgfpathlineto{\pgfpoint{\pgf@x}{\pgf@y}}%                                                                                                                                   
+%   \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%                                                                                                                                   
+  \pgfpathclose%       
+}
+}
+
+
+\makeatother
+\newlength{\flowchartc}
+\flowchartc=\flowchartb
+\advance\flowchartc by -0.5\flowcharta
+
+\tikzstyle{startstop}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=0.5\flowcharta,rounded corners=0.25\flowcharta]
+\tikzstyle{oper}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=\flowcharta]
+\tikzstyle{begloop}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=0.5\flowcharta]
+\tikzstyle{endloop}=[align=center,rectangle,draw,text width=\flowchartb, minimum height=0.5\flowcharta]
+\tikzstyle{loop}=[align=center,fcloop,draw,text width=\flowcharta, minimum height=0.5\flowcharta]
+\tikzstyle{data}=[fcdata,draw,text width=\flowchartc,minimum height=\flowcharta,align=center] %align=center,xslant=0.4,draw,text width=\flowchartb, minimum height=\flowcharta
+\tikzstyle{if}=[fcif,draw,align=center, text width=0.6\flowchartb,minimum height=\flowcharta]
+
+
+\begin{document}
+
+������ �4 08.09.11
+
+�� ������� \ref{nervo} ������������ ����-����� ������� �����������  $ax+b>0$.
+
+                              ������ ����������������.
+1) ��������� 
+2) �������� - ���������������
+3) �����������
+ �������� �������� ������������ ����������������: ����� �������� ����������� �� �����, 
+������ �� ������ ����� ���� 1 ����� � � ����� ���� ������ 1 ����. �����������:
+ ��������� ���������� ����� ��������. ��������� ������ ��������: ���� � ���������.
+ ���������� 2 ��������� ������ ���������� ����������: ���������� � ����������
+ - ����������: ������� ��������� �������� ��������, � ������� � �������� �������� 
+����������� ������, ��� �� ��������� ���������. ������ ��������� ��������� ��� ���� 
+��������������� ��������.
+                                  ������: ����-�����.
+ ����������� �������:
+1. ��������� ���������� ����������.
+2. ������ ����������� �� ���������, � ���������� ����� ������� �������� ��� ����������� 
+������, ���������� �� ����������� � �������, ��� �� ������.
+3. ����� ������ ��������� ������������ ���������� ������ ���������� �������������, �.�.
+��������������� �������� ����� ��������� ������ ����.
+ ������������:  ��-����������� ���� ��������� ��������� � �������������� ���������������.
+ ��-������� ���� ����� ���������� ������ ����.
+ - ����������: ������� ������� ����� ������� ���������, � ����� � �� ��������������, 
+����� �������, �� ��� ���, ���� �� ����� ������ ������.
+ �� �������� ����������, ��� ������������ ���������� ��� ������� ������������.
+                         ��������� ���� ������������ ����������.
+1. ���������� ������
+2. ����� ������ �������.
+3. �������� ���������.
+4. ����������� - ������ ��������� �� ����� ����������������.
+5. �������.
+6. ��������� � �������������
+7. ����� �� ������������.
+                           ��� ����� ��������:
+1. ���������� ������
+2. �������� ������ ���������� ������������ �������� (��������).
+3. �������� ����������� ������������ ��������. ���� ������: ����� ����� ����������������,
+������������ �������, ������� (��������� ����������).
+4. ���������������� (�����������, ��������).
+5. ������������, ������� (�����������).
+6. ��������� -------------
+7. �������������---------->>> ��������� �������������
+8. ����� �� ������������--
+                                     ����������������
+                            ��������� �������� �� ����� Pascal
+ �������� ����������, �����, �������, ��������
+ begin-----
+----------->>> ���� ���������
+end.-------
+var, �������� a,b:<��� ����������> c:<���>
+��������� ���������� �������� �������������. ������������� � Pascal - ������������������
+��������� ����, ���� � ������ �������������, ������������ � ����� ��� ����� �������������.
+�������� � ��������� ����� �� �����������.
+                                          ������� ������� ����� � Turbo Pascal
+                                                                 �����
+
+\begin{tabular}{||c|c|c||}
+\hhline{|t:===:t|}
+\bfseries �������� ����&\bfseries ��������� ��������&\bfseries ����� ������, � ������\\
+\hhline{|:===:|}
+integer&$-32768$\dots$32767$&2\\ 
+\hhline{||---||}
+byte & $0$\dots $255$&1\\
+\hhline{||---||}
+ word & $0$\dots$65535$&2\\
+\hhline{||---||}
+ shortint& $-128$\dots $127$&1\\
+\hhline{||---||}
+ longint & $-2^{31}$\dots$2^{31}-1$&4\\
+\hhline{|b:===:b|}
+\end{tabular}
+                                                             ������������
+ real - (6�)    11-12
+ double - (8�) 15-16
+ single - (4�) 7-8
+ comp - (8�) 0...$2^64-1$ 
+ extendell - (10�) 19-20
+ Boolean - ���������� ���, ����� 2 �������: true and false
+                                         ������� ���������� �������� ( � �����)
+                                                       �������� �����
+ ������������ ����� ������� � ������������� ����������� ���, ��������� ����� type � ��������� ������ ���� <�������� ����> <��������> <��������>
+ type count=word ������ ���� ����������� ����� ���� ������� � ��������� �������:
+ 1) ��� ���� ����� �������� ���� ����� ����� ����������, ��� ��������� � ����������.
+ 2) ���� � ��������� ����� �������� ���� ��� �� ������, �� � ���������������� �������� �������� ������ ������, � � ��������� ������ �����, ��� ������������ �������� �����.
+type cont=word - byte
+                                                        ������������ ���
+<������ ��������>...<��������� ��������>
+1..5;
+type mark=1...5;
+var b:mark;
+1) ������������ ��� ������ ����� ������������ ��� �������� �������������. 
+2) ����� ����, ���������� ����� ������ ��������� ���������� �������� ����������.
+                                                       ������������ ���
+��� �������� ���� ���������� ��������� ��� ��������� �������� ����������, ��� ���� ���������� �������� �� ������ 256.
+(<��������>,<��������>...)
+������ �������� �������� ���������������.
+type color=(red, yellow, green);
+vae c:color;
+�������� ��� ���������� ����������� ���� ����������: ������ ������� �� �����.
+������: readln(c), writeln(c)
+�����: c:=pred - �������� � ����������� ��������
+            c:= succ(c) - ������� � ���������� ��������
+            a:= ord(c) - ���������� ������ ��������
+             ���� c=yellow ord(c)=1
+                                                        �������� ��������
+��������� - ������������� ��������.
+const <��������> =<��������> 
+const num=100;
+                                                      �������������� ���������
+ �������������� ��������� �� �������� ����������, ��� �������� ����������. ���������� �������� ���������� ��������.
+const <��������:<���>=<��������>
+const my favorite mark:mark=5;
+                                                     �������� ���������
+1) ������������
+2) ���� � ����������
+3) ����� �� �����
+
+ \verb| read(x,y); |
+
+ \verb| readln(x,y); |
+
+
+ �������� read(readln) �������� ��������� �������: ������������������ ������ ��������� � ���������, ���� ������������ ������ � ���������� ������ � ������ enter, ����� �����, ������ ������������� � ������ �������� �������� � ������ ����������, ������ �� ������ etc. �������� ����������� ����� ��� ����������� ��������� ��� enter.
+                                             ���������� �� ������������ �������
+1) ������������ ������ readln.
+2) � ����� ��������� �������� ������ ���� ����������.
+ �������� write(writeln) ������������ ����� �� �����, ��� ���� � �������, ����� �������: (�������� ����������, �������� ���������, ������, ������� ��������� �� ����� ���������.)
+ ��� ������������� ��������� ���������� �� ��������� ������.
+                                           ���������� �� ������������ �������
+1) ��� ������� ��������� ������ ���������� �� ����� �� ������� ��������.
+2) ����� ������ ������ ��������, ����� ������� �����������, ���������� �������� ��������� ��������.
+                                                       ���������������	���
+����� ������� ��������� write ��� writeln ����� ��������� ��������� � ������� �����, ������� ����� ��������� ���������� ���������� �� �����, ������� ����� ��������� ��������.
+writeln(x:5, y:5)
+ �������������� ����� ������ ��� ������ �� ����� �������.
+
+
+\begin{figure}
+\caption{���� ����� ��������� ������� ����������� $ax+b>0$}
+\label{nervo}                                      
+\centering
+\begin{tikzpicture}[auto]
+\node[startstop]  (1) {������};
+\node[data] (2) [below =of 1] {$a$, $b$};
+\node[if] (3) [below =of 2] {$a>0$};
+\node[data] (3r) [right =of 3] {$\left(-\frac{b}{a};\infty\right)$};
+\draw[->] (1) -- (2);
+\draw[->] (2) -- (3);
+\draw[->] (3) -- node {��} (3r);
+\node[if] (4) [below =of 3] {$a=0$};
+\node[data] (4r) [right =of 4] {$\left(-\infty;-\frac{b}{a}\right)$};
+\draw[->] (3) -- node {���} (4);
+\draw[->] (4) -- node {��} (4r);
+\node[if] (5) [below =of 4] {$b>0$};
+\node[data] (5r) [right =of 5] {����� �����};
+\draw[->] (4) -- node {���} (5);
+\draw[->] (5) -- node {��} (5r);
+\node[data] (6) [below =of 5] {��� �������};
+\draw[->] (5) -- node {���} (6);
+\node[startstop] (7) [below =of 6] {�����};
+\draw[->] (6) -- (7);
+\coordinate (a) at ($(3r.east)+(10mm,0mm)$);
+\coordinate (b) at ($(6.south)+(0mm,-5mm)$);
+\coordinate (br) at ($(6.south)+(10mm,-5mm)$);
+\coordinate (c) at ($(b)!(a)!(br)$);
+\draw[->] (3r) -- (a) -- (c)  -- (b);
+\draw[->] (4r) -- ($(a)!(4r.east)!(c)$);
+\draw[->] (5r) -- ($(a)!(5r.east)!(c)$);
+\end{tikzpicture}
+\end{figure}
+
+
+\end{document}
+                      

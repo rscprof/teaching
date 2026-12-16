@@ -1,0 +1,600 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{xltxtra}
+\usepackage{xunicode}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{listings}
+\setmainlanguage[babelshorthands=true,indentfirst=true]{russian}
+\setotherlanguage{english}
+%\setotherlanguage{english}
+
+
+\defaultfontfeatures{Ligatures=TeX,Mapping=tex-text}
+
+
+\setmainfont{Times New Roman}
+\setromanfont{Times New Roman} 
+\setsansfont{Arial} 
+\setmonofont{Courier New}
+
+
+\newfontfamily{\cyrillicfont}{Times New Roman} 
+\newfontfamily{\cyrillicfontrm}{Times New Roman}
+\newfontfamily{\cyrillicfonttt}{Courier New}
+\newfontfamily{\cyrillicfontsf}{Arial}
+
+\usepackage{hyperref}
+
+\begin{document}
+
+
+{\Large\bfseries\centering Практическое задание 
+
+<<Списки>>
+
+}
+
+\section{Цели и задачи выполнения практического задания}
+
+Цель работы -- Закрепление знаний о динамической памяти и динамических структурах данных.
+
+
+Задачи практического задания: 
+\begin{enumerate}
+\item Разработка алгоритма
+\item Кодирование
+\item Отладка
+\item Тестирование
+\end{enumerate}
+
+\section{Методические указания по выполнению задания}
+
+Осуществите изучение темы <<Указатели и списки>> и реализуйте индивидуальное задание.
+
+
+
+
+\section{Задания}
+
+
+{\centering\bfseries 1. Цель работы
+
+}
+
+
+\subsubsection*{Задания нулевого уровня}
+
+%\begin{enumerate}
+%  \item[16-0-0]
+% 
+% Разработайте модуль для работы со списком типа <<множество>>. Модуль должен содержать следующие функции и процедуры:
+% \begin{lstlisting}
+% type arr=array[1..100] of integer;
+% function createSet: PSet;
+% function insert (a:arr;n:integer;s: PSet): boolean;
+% function simsub   (s,s2: PSet): Pset
+% procedure print(p:Pset);
+% procedure erase(p:Pset);
+% procedure eraseAll;
+% \end{lstlisting}
+% Функция createSet создает новое множество и возвращает его дескриптор (NIL в случае ошибки).
+% Функция insert добавляет элементы из массива a с номерами от $1$ до $n$ в множество s и возвращает true в случае успеха
+% Процедура simsub создает новое множество, куда входят элементы s и s2, входящие ровно в один из них, и возвращает дескриптор нового множества или NIL в случае ошибки
+% Функция isExist проверяет наличие элемента el в множестве s и возвращает true в случае его наличия.
+% Процедура erase очищает множество.
+% Процедура print печатает содержимое множества p.
+% Процедура eraseAll очищает память, занимаемую модулем.
+% 
+%  Напишите программу тестирования данного модуля.
+% 
+% \textbf{Замечание}. При добавлении в множество уже существующего значения, это множество меняться не должно.
+
+%%%%%% Стеки %%%%%%%%%%
+%\end{enumerate}
+
+Обозначим $n$ -- номер варианта.
+
+Процедура добавления элемента в список выбирается учащимся исходя из значения \verb|n mod 3+2|
+
+\begin{enumerate}
+\item \verb|function push (el: integer): boolean|
+вставляет элемент в начало списка;
+\item \verb|function add (el: integer): boolean|
+вставляет элемент в конец списка;
+\item \verb|function insert (el,n: integer): boolean|
+вставляет элемент на позицию n (нумерация идет с единицы) с начала списка;
+\item \verb|function insert (els:ar;count,n: integer): boolean|
+вставляет count элементов массива els начиная с позиции n
+\end{enumerate}
+
+Процедура удаления элемента из списка выбирается учащимся исходя из значения \verb|n div 3 mod 3+2|:
+
+\begin{enumerate}
+\item \verb|function delete: boolean|
+удаляет элемент из начала списка
+\item \verb|function delete: boolean|
+удаляет элемент с конца списка
+\item \verb|function delete (n: integer): boolean|
+удаляет элемент с позиции n
+\item \verb|function delete (count,n: integer): boolean|
+вставляет count элементов начиная с позиции n
+\end{enumerate}
+
+Процедура печати элементов списка выбирается учащимся исходя из значения \verb|n mod 4+2|:
+
+\begin{enumerate}
+\item \verb|procedure print;| печатает все элементы
+\item \verb|procedure print;| печатает первый элемент списка
+\item \verb|procedure print;| печатает последний элемент списка
+\item \verb|procedure print(n: integer);| печатает элемент списка, имеющий позицию n
+\item \verb|procedure print(count,n: integer);| печатает count элементов списка, начиная с позиции n
+\end{enumerate}
+
+Кроме того должна быть реализована процедура eraseAll, которая очищает весь список.
+
+\textbf{Обратите внимание, что выбор способа хранения списка обуславливается эффективностью выполнения перечисленных
+процедур и функций}. 
+
+Список должен быть реализован в виде модуля.
+
+\subsubsection*{Задания первого уровня}
+
+\begin{enumerate}
+ \item[П14-1-1]
+Разработайте модуль для работы со списками типа <<очередь>> (pList -- указатель на список). Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function addItem (l: PList, el: integer): boolean;
+function pop (l: PList; var el: integer): boolean;
+procedure merge (l: PList, l2: PList);
+procedure createList: PList;
+\end{lstlisting}
+Функция addItem должна добавлять в список, на который указывает l, последний элемент el и возвращать true в случае успеха. Функция pop должна удалять первый элемент из списка l и  передавать его значение в el, возвращать true в случае успеха. 
+Процедура merge должна добавять к списку l список l2.
+Процедура createList возвращает указатель на пустой список.
+
+
+ \item[П14-1-2]
+Разработайте модуль для работы со списком, поддерживающим следующие операции (pList -- указатель на список):
+\begin{lstlisting}
+function createList (var l: PList, el: integer): boolean;
+procedure merge (l,l2: PList);
+function getItem (l: PList; n: integer; var el: integer): boolean;
+procedure erase (l: PList);
+\end{lstlisting}
+Функция createList создает список, состоящий из одного элемента el.
+Процедура merge склеивает списки l и l2 (именно в этом порядке).
+Функция addItem должна добавлять в список, на который указывает l, элемент el в позицию n и возвращать true в случае успеха. 
+Функция getItem должна возвращать элемент из списка l, стоящий в позиции n, и  передавать его значение в el, возвращать true в случае успеха. 
+Процедура erase должна освобождать память, выделенную списку l.
+
+% 
+%  Разработайте модуль для работы со списком типа <<упорядоченный вектор>>. 
+% Модуль должен содержать следующие функции и процедуры:
+% \begin{lstlisting}
+% function getValue (n: integer; var el: integer): boolean;
+% function addValue (el: integer): boolean;
+% function getSize: integer;
+% procedure erase;
+% \end{lstlisting}
+% Функция getValue помещает элемент расположенный на позиции $n$ в $el$  и возвращает true в случае успеха. 
+% addValue добавляет новый элемент el к вектору таким образом, чтобы элементы вектора были отсортированы по возрастанию, и возвращает true 
+% в случае успеха. Функция getSize возвращает количество элементов в векторе. 
+% Процедура erase удаляет все элементы из вектора. 
+% Способ хранения должен быть оптимизирован таким образом, чтобы первые и 
+% последние элементы читались и записывались наиболее быстро. Напишите программу тестирования данного модуля.
+ \item[П14-1-3]
+
+Разработайте модуль для работы со списком типа <<множество>>. Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function createSet: PSet;
+function insert (el:integer;s: PSet): boolean;
+function intersection (s,s2: PSet): PSet;
+function isExist (el: integer;s:PSet): boolean;
+procedure erase;
+\end{lstlisting}
+Функция createSet создает новое множество и возвращает его дескриптор (NIL в случае ошибки).
+Функция insert добавляет элемент el в множество s и возвращает true в случае успеха
+Функция intersection создает новое множество -- объединение s и s2 и вовзращает его дескриптор (NIL в случае ошибки)
+Функция isExist проверяет наличие элемента el в множестве s и возвращает true в случае его наличия.
+Процедура erase очищает все множества. Напишите программу тестирования данного модуля.
+
+\textbf{Замечание}. При добавлении в множество уже существующего значения, это множество меняться не должно.
+
+\item[П14-1-4]
+
+Разработайте модуль для работы со списками типа <<очередь>> (pList -- указатель на список). Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function addItem (l: PList, el: integer): boolean;
+function pop (l: PList; var el: integer): boolean;
+function merge (l: PList; n: integer;l2: PList): boolean
+procedure createList: PList;
+\end{lstlisting}
+Функция addItem должна добавлять в список, на который указывает l, первый элемент el и возвращать true в случае успеха. 
+Функция pop должна удалять первый элемент из списка l и  передавать его значение в el, возвращать true в случае успеха. 
+Функиця merge должна вставлять список l2 в список l начиная с позиции $n$ (если $n=1$, то с начала списка). При этом возвращается
+true в случае успеха.
+Процедура createList возвращает указатель на пустой список.
+
+\item[П14-1-5]
+
+  Разработайте модуль для работы со списком, поддерживающим следующие операции (pList -- указатель на список):
+\begin{lstlisting}
+function addItem (l: PList; n: integer; el: integer): boolean;
+function getItem (l: PList; n: integer; var el: integer): boolean;
+procedure createList: PList;
+procedure erase (l: PList);
+\end{lstlisting}
+Функция addItem должна добавлять в список, на который указывает l, элемент el в позицию n и возвращать true в случае успеха. 
+Функция getItem должна возвращать элемент из списка l, стоящий в позиции n, и  передавать его значение в el, возвращать true в случае успеха. 
+Процедура createList возвращает указатель на пустой список.
+Процедура erase должна освобождать память, выделенную списку l.
+
+
+\item[П14-1-6]
+
+  Разработайте модуль для работы со списком, поддерживающим следующие операции (pList -- указатель на список):
+\begin{lstlisting}
+function push (l: PList; el: integer): boolean;
+function delItem (l: PList): boolean;
+procedure createList: PList;
+procedure erase;
+procedure print(l: PList);
+function count(l: Plist): integer;
+\end{lstlisting}
+Функция push должна добавлять в конец списка, на который указывает l, элемент el
+и возвращать true в случае успеха. 
+
+Функция delItem должна удалить первый элемент из списка l и возвращать true в случае успеха.
+
+Процедура createList возвращает указатель на пустой список.
+
+Процедура erase должна освобождать память, выделенную всем спискам
+
+Процедура print выводит экран содержимое списка l на экран 
+
+Функция count возвращает количество элементов в списке l
+
+\item[П14-1-7]
+
+  Разработайте модуль для работы со списком, поддерживающим следующие операции (pList -- указатель на список):
+\begin{lstlisting}
+type ar=array[1..10] of integer;
+function push (l: PList; count:integer; els: ar): boolean;
+function delItem (l: PList): boolean;
+procedure createList: PList;
+procedure erase;
+procedure print(l: PList);
+function count(l: Plist): integer;
+\end{lstlisting}
+Функция push должна добавлять в список, на который указывает l, count элементов массива els
+начиная с конца списка и возвращать true в случае успеха. 
+
+Функция delItem должна удалить последний элемент из списка l и возвращать true в случае успеха.
+
+Процедура createList возвращает указатель на пустой список.
+
+Процедура erase должна освобождать память, выделенную всем спискам
+
+Процедура print выводит экран содержимое списка l на экран 
+
+Функция count возвращает количество элементов в списке l
+
+\item[П14-1-8]
+
+  Разработайте модуль для работы со списком, поддерживающим следующие операции (pList -- указатель на список):
+\begin{lstlisting}
+type ar=array[1..10] of integer;
+function insertItems (l: PList; n,count: integer; els: ar): boolean;
+function delItem (l: PList; n: integer): boolean;
+procedure createList: PList;
+procedure erase;
+procedure print(l: PList);
+function count(l: Plist): integer;
+\end{lstlisting}
+Функция insertItems должна добавлять в список, на который указывает l, count элементов массива els
+с позиции n (нумерация с 1) от начала списка и возвращать true в случае успеха. 
+
+Функция delItem должна удалить элемент из списка l, стоящий в позиции n с начала списка (нумерация с 1) и возвращать true в случае успеха.
+
+Процедура createList возвращает указатель на пустой список.
+
+Процедура erase должна освобождать память, выделенную всем спискам
+
+Процедура print выводит экран содержимое списка l на экран 
+
+Функция count возвращает количество элементов в списке l
+
+\item[П14-1-9]
+
+Разработайте модуль для работы со списком типа <<множество>>. Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function createSet: PSet;
+function insert (el:integer;s: PSet): boolean;
+function subset (s,s2: PSet): boolean;
+procedure sub   (s,s2: PSet)
+procedure erase;
+\end{lstlisting}
+Функция createSet создает новое множество и возвращает его дескриптор (NIL в случае ошибки).
+Функция insert добавляет элемент el в множество s и возвращает true в случае успеха
+Функция subset проверяет, является ли множество s подмножеством s2 и возвращает результат (истину или ложь).
+Процедура sub удаляет из множества s все элементы множества s2.
+Функция isExist проверяет наличие элемента el в множестве s и возвращает true в случае его наличия.
+Процедура erase очищает множество. Напишите программу тестирования данного модуля.
+
+\textbf{Замечание}. При добавлении в множество уже существующего значения, это множество меняться не должно.
+
+\item[П14-1-10]
+  Разработайте модуль для работы со списком, поддерживающим следующие операции (pList -- указатель на список):
+\begin{lstlisting}
+function addItem (l: PList; n: integer; el: integer): boolean;
+function popItem (l: PList; var el: integer): boolean;
+procedure createList: PList;
+procedure erase (l: PList);
+\end{lstlisting}
+Функция addItem должна добавлять в список, на который указывает l, элемент el в позицию n и возвращать true в случае успеха. 
+Функция popItem должна возвращать элемент из списка l, стоящий в начале списка, удалять его и  передавать его значение в el, возвращать true в случае успеха. 
+Процедура createList возвращает указатель на пустой список.
+Процедура erase должна освобождать память, выделенную списку l.
+
+\end{enumerate}
+
+
+
+\subsubsection*{Задания второго уровня}
+
+\begin{enumerate}
+ \item[П14-2-1]
+ Разработайте модуль для работы со списком типа <<ассоциативный массив>>. Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function insert (key: string; el: integer): boolean;
+function get (key: string; var el: integer): boolean;
+procedure erase; 
+function isExist (key: string): boolean;
+\end{lstlisting}
+Функция insert помещает элемент el по ключу key (или заменяет, если элемент с таким ключом существует), возвращает false в случае ошибки;
+функция get возвращает элемент в параметр el по ключу key, возвращает false в случае ошибки; процедура erase очищает ассоциативный массив;
+функция isExist возвращает true, если элемент с ключом key существует.
+Данный модуль не требуется оптимизировать по скорости его работы. 
+ Напишите программу тестирования данного модуля.
+ \item[П14-2-2]
+ Разработайте модуль для работы со списком типа <<динамический массив>>. Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function createArray: PArray;
+function insert (p: PArray;key: integer; el: integer): boolean;
+function get (p: PArray;key: integer; var el: integer): boolean;
+procedure erase(p: PArray); 
+function isExist (p: PArray;key: integer): boolean;
+\end{lstlisting}
+Функция createArray возвращает дескриптор нового массива (или NIL в случае ошибки).
+Функция insert помещает элемент el по ключу key в массив p (или заменяет, если элемент с таким ключом существует), возвращает false в случае ошибки;
+функция get возвращает элемент в параметр el по ключу key из массива p, возвращает false в случае ошибки; процедура erase очищает ассоциативный массив;
+функция isExist возвращает true, если элемент с ключом key существует в массиве p.
+Процедура erase уничтожает массив по дескриптору.
+Данный модуль не требуется оптимизировать по скорости его работы. Метод хранения должен быть достаточно оптимальным. 
+ Напишите программу тестирования данного модуля.
+ \item[П14-2-3]
+
+Разработайте модуль для работы со списком, реализующим динамический массив, в котором элементы могут иметь различные типы.
+
+\begin{lstlisting}
+function insertInteger (key: integer; el: integer): boolean;
+function insertReal (key: integer; el: real): boolean;
+function getInteger (key: integer; var el: integer): boolean;
+function getReal (key: integer; var el: integer): boolean;
+function getType (key: integer): boolean;
+procedure erase; 
+function isExist (key: integer): boolean;
+\end{lstlisting}
+Функции insertInteger и insertReal помещают элемент el по ключу key (или заменяет, если элемент с таким ключом существует), возвращает false в случае ошибки;
+функции getInteger и getReal возвращают элемент в параметр el по ключу key, возвращает false в случае ошибки; процедура erase очищает ассоциативный массив;
+функция getType возвращает тип элемента по ключу key: false для integer, true для real;
+функция isExist возвращает true, если элемент с ключом key существует.
+Процедура erase очищает весь список.
+Данный модуль не требуется оптимизировать по скорости его работы. Метод хранения должен быть достаточно оптимальным. 
+ Напишите программу тестирования данного модуля.
+
+
+ \item[П14-2-4]
+
+ Разработайте модуль для работы со списком типа <<ассоциативный массив>>. Модуль должен содержать следующие функции и процедуры:
+\begin{lstlisting}
+function createArray: PArray;
+function insert (p: PArray;key: string; el: integer): boolean;
+function get (p: PArray;key: string; var el: integer): boolean;
+procedure erase(p: PArray); 
+function isExist (p: PArray;key: string): boolean;
+\end{lstlisting}
+Функция createArray возвращает дескриптор нового массива (или NIL в случае ошибки).
+Функция insert помещает элемент el по ключу key в массив p (или заменяет, если элемент с таким ключом существует), возвращает false в случае ошибки;
+функция get возвращает элемент в параметр el по ключу key из массива p, возвращает false в случае ошибки; процедура erase очищает ассоциативный массив;
+функция isExist возвращает true, если элемент с ключом key существует в массиве p.
+Данный модуль не требуется оптимизировать по скорости его работы. 
+Процедура erase уничтожает массив по дескриптору.
+ Напишите программу тестирования данного модуля.
+
+
+ \item[П14-2-5]
+
+Разработайте модуль для работы с таблицей. Модуль должен содержать следующие процедуры и функции.
+\begin{lstlisting}
+ function addColumn(s: string): boolean;
+ function addRow(s: string): boolean;
+ function addItem (n,m:integer;s:string): boolean;
+ procedure erase ;
+ procedure print;
+ procedure delRow (n:integer);
+\end{lstlisting}
+\begin{itemize}
+ \item \verb|addColumn| добавляет колонку в таблицу с названием s и возвращает флаг успеха
+ \item \verb|addRow| добавляет строку в таблицу с названием s и возвращает флаг успеха
+ \item \verb|addItem| заполняет ячейку в $n$-ой строке и $m$-ом столбце значением s и возвращает флаг успеха
+ \item \verb|erase| очищает таблицу
+ \item \verb|print| выводит таблицу на экран
+ \item \verb|delRow| удаляет строку по номеру n
+\end{itemize}
+
+
+\item[П14-2-6]
+
+ Разработайте модуль для хранения информации о родословной. Модуль должен поддерживать следующие процедуры и функции:
+\begin{lstlisting}
+function createPerson (fio: string; father: PPersonp;mother: PPerson): PPerson;
+function getChild (p: PPerson; n: word): PPerson;
+function getMother (p: PPerson): PPerson;
+function getFather (p: PPerson): PPerson;
+function getPerson (n: word): PPerson;
+function getFio (p: PPerson): string;
+\end{lstlisting}
+Функция createPerson создает запись о человеке, fio -- фамилия+имя+отчество, father -- указатель на отца (может быть NIL), mother --
+указатель на мать (может быть NIL); возвращает указатель на созданного человека или NIL.
+Функция getChild возвращает указатель на $n$-го ребенка $p$.
+Функция getMother возвращает указатель на мать p, функция getFather возвращает указатель на отца p.
+Функция getPerson возвращает указатель на $n$-го человека, хранящегося в модуле.
+Функция getFio по указателю на человека возвращает его ФИО.
+ Напишите программу тестирования данного модуля.
+
+
+% Разработайте модуль для работы со списком типа <<множество>>. Модуль должен содержать следующие функции и процедуры:
+% \begin{lstlisting}
+% type ar=array[1..255] of integer
+% function createSet(a:ar;n:integer): PSet;
+% function delete (el:integer;s: PSet): boolean;
+% function join (s,s2: PSet): PSet;
+% procedure print (s:PSet);
+% procedure erase;
+% \end{lstlisting}
+% Функция createSet создает новое множество, в которое помещает все элементы массива a с индеками от 1 до n 
+% и возвращает его дескриптор (NIL в случае ошибки).
+% Функция delete удаляет элемент el из множества s и возвращает true в случае успеха
+% Функция join создает новое множество -- объединение s и s2 и вовзращает его дескриптор (NIL в случае ошибки)
+% Процедура print печатает на экране содержимое множества s
+% Процедура erase очищает множество. Напишите программу тестирования данного модуля.
+% 
+% \textbf{Замечание}. При добавлении в множество уже существующего значения, это множество меняться не должно.
+
+
+
+\item[П14-2-7]
+Разработайте модуль для хранения информации о дружбе и вражде между людьми. Модуль должен содержать следующие процедуры
+и функции:
+\begin{lstlisting}
+function registerHuman (last_name: string, name: string): PHuman;
+function registerFriendLink (p1,p2: PHuman): boolean;
+function registerEnemyLink (p1,p2: PHuman): boolean;
+function unregisterFriendLink (p1,p2: PHuman): boolean;
+function unregisterEnemyLink (p1,p2: PHuman): boolean;
+function getListFriends (p: PHuman): PListHuman;
+function getListEnemies (p: PHuman): PListHuman;
+procedure erase;
+function getFirstListItem (p: PListHuman): PHuman;
+function getNextListItem (p: PListHuman, h: PHuman): PHuman;
+function getLastName (p: PHuman): string;
+function getName (p: PHuman): string;
+\end{lstlisting}
+
+\begin{itemize}
+ \item registerHuman -- регистрация человека; аргументы: last\_name -- фамиилия, name -- имя; результат -- дескриптор человека 
+(NIL в случае ошибки)
+ \item registerFriendLink -- регистрация дружбы между людьми: p1,p2 -- дескрипторы людей; результат -- флаг успеха
+ \item registerEnemyLink -- регистрация вражды между людьми: p1,p2 -- дескрипторы людей; результат -- флаг успеха
+ \item unregisterFriendLink -- отмена регистрации дружбы между людьми: p1,p2 -- дескрипторы людей; результат -- флаг успеха
+ \item unregisterEnemyLink -- отмена регистрации вражды между людьми: p1,p2 -- дескрипторы людей; результат -- флаг успеха
+ \item getListFriends -- получение дескриптора списка друзей данного человека; аргумент p -- дескриптор человека; результат -- дескриптор списка друзей (NIL в случае ошибки)  
+ \item getListEnemies -- получение дескриптора списка врагов данного человека; аргумент p -- дескриптор человека; результат -- дескриптор списка врагов (NIL в случае ошибки)
+ \item Erase -- очистка всей информации, хранящейся в модуле
+ \item getFirstListItem -- получение дескриптора первого человека в списке; аргумент p -- дескриптор списка; результат -- дескриптор человека (NIL  в случае, если список пуст)
+ \item getNextListItem -- получение дескриптора следующего человека в списке; аргументы p -- дескриптор списка, h -- дескриптор человека (предыдущего); результат -- дескриптор человека (NIL  в случае, если список окончился)
+ \item getLastName -- получение фамилии человека; аргумент p -- дескриптор человека; результат -- фамилия
+ \item getName -- получение имени человека; аргумент p -- дескриптор человека; результат -- имя
+\end{itemize}
+
+\item[П14-2-8]
+ Разработайте модуль для работы с двоичным деревом. Модуль должен содержать следующие функции и процедуры (здесь PItem -- указатель
+на элемент дерева):
+\begin{lstlisting}
+function addItem (parent: PItem; el: integer; isLeft: boolean): boolean;
+function delItem (p: pItem): boolean;
+function  getValue(p: pItem; var el: integer): boolean;
+procedure erase; 
+function getChild (p: pItem; isLeft: boolean): pItem;
+\end{lstlisting}
+Функция addItem добавляет вершину в дерево: parent -- указатель на описание родительской вершины 
+(NIL -- если добавляется первая вершина - корень), el -- значение, хранящееся в вершине дерева, isLeft -- добавление левой или правой вершины 
+к дереву; возвращает false в случае ошибки. delItem -- удаляет вершину и все дочерние вершины из дерева, возвращает false в случае ошибки.
+getValue -- получает значение из вершины p в элемент el, возращает  false в случае ошибки; erase -- очищает дерево; getChild возвращает
+дочернюю вершину дерева (NIL -- если она остутствует): p -- вершина дерева, isLeft -- true, если левая подвершина.
+ Напишите программу тестирования данного модуля.
+
+\item[П14-2-9]
+Разработайте модуль для работы с деревом. Модуль должен содержать следующие функции и процедуры (здесь PItem -- указатель
+на элемент дерева):
+\begin{lstlisting}
+function addItem (parent: PItem; el: integer): boolean;
+function delItem (p: pItem): boolean;
+function  getValue(p: pItem; var el: integer): boolean;
+procedure erase; 
+function getChild (p: pItem; var n: word): pItem;
+\end{lstlisting}
+Функция addItem добавляет вершину в дерево: parent -- указатель на описание родительской вершины 
+(NIL -- если добавляется первая вершина - корень), el -- значение, хранящееся в вершине дерева; возвращает false в случае ошибки. 
+delItem -- удаляет вершину и все дочерние вершины из дерева, возвращает false в случае ошибки.
+getValue -- получает значение из вершины p в элемент el, возращает  false в случае ошибки; erase -- очищает дерево; 
+getChild возвращает
+дочернюю вершину дерева (NIL -- если она остутствует): p -- вершина дерева, n -- номер дочерней вершины (нумеруются с 0, для перечисления
+всех дочерних вершин дерева для данной нужно просто вызывать getChild для $n$ начиная с $0$ пока функция не вернет значение NIL).
+ Напишите программу тестирования данного модуля.
+
+\item[П14-2-10]
+Разработайте модуль для работы со списком гиперссылок. Модуль должен содержать следующие процедуры и функции:
+\begin{lstlisting}
+function addPage (s: string): pPage; 
+procedure dropPage (p: pPage);
+function addLink (s: pPage; d: pPage): boolean;
+function dropLink (s: pPage; d: pPage);
+function getString (p: pPage): string;
+function getFirstLink (p: pPage): pLink;
+function getDestination (p: pLink): pPage;
+function getNextLink (p: pLink): pLink;
+\end{lstlisting}
+
+\verb|addPage| добавляет в модуль информацию о новой странице (\verb|s| - ее название) и возвращает дескриптор этой страницы (или NIL в
+случае нехватки памяти).
+
+\verb|dropPage| удаляет из модуля информацию о странице по дескриптору \verb|p| и всех гиперссылках на нее или с нее.
+
+\verb|addLink| добавляет информацию о наличии гиперссылки со страницы \verb|s| на страницу \verb|d|, возвращает флаг успеха
+
+\verb|dropLink| удаляет информацию о наличии гиперссылки со страницы \verb|s| на страницу \verb|d|
+
+\verb|getString| возвращает строку-описание страницы по дескриптору \verb|p|
+
+\verb|getFirstLink| возвращает дескриптор первой гиперссылки со страницы \verb|p|
+
+\verb|getDestination| возвращает дескриптор страницы, на которую ведет гиперссылка \verb|p|
+
+\verb|getNextLink| возвращает дескрпитор следующей гиперссылки со страницы. NIL означает, что ссылки кончились.
+
+Также напишите программу проверки модуля.
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+\section{Контрольные вопросы}
+
+\begin{enumerate}
+ \item[4.1] Что такое указатель? Как он описывается в языке Паскаль (типизированный указатель)?
+ \item[4.2] Что такое список?
+ \item[4.3] Перечислите и опишите операции над указателями.
+ \item[4.4] Перечислите и опишите операторы, основные процедуры и функции для работы с динамической памятью во Free Pascal.
+\end{enumerate}
+
+
+\end{document}

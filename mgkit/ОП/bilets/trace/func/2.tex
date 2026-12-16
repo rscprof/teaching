@@ -1,0 +1,14 @@
+Напишите, что выведет следующая программа на экран. Подробно объясните свой ответ.
+\begin{lstlisting}[multicols=2]
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+a-b;
+  a:=b-1;
+  b:=x+1;
+end;
+begin
+  a:=2;b:=3;writeln (f(4)*f(5));
+  a:=2;b:=3;writeln (f(5)*f(4));
+end.
+\end{lstlisting}

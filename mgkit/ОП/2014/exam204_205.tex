@@ -1,0 +1,1780 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+%\usepackage{fullpage}
+
+\voffset=-1in
+\addtolength{\voffset}{5mm}
+\hoffset=-1in
+\addtolength{\hoffset}{10mm}
+\topmargin=0cm
+\headheight=15mm
+\headsep=0.5cm
+\footskip=0.5cm
+\textheight=\paperheight
+\addtolength{\textheight}{-40mm}
+\oddsidemargin=0cm
+\marginparsep=0cm
+\marginparwidth=0cm
+\textwidth=\paperwidth
+\addtolength{\textwidth}{-30mm}
+
+
+\usepackage{amssymb}
+%\usepackage{listings}
+\usepackage{pstricks,pst-bar,pst-plot,pstricks-add}
+\usepackage{pstricks-add}
+\usepackage{pst-bar}
+\usepackage{ulem}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{calc}
+\usepackage{listings}
+\lstloadlanguages{Pascal}
+\lstset{language=Pascal,extendedchars=\true}
+\lstset{extendedchars=\true}
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+%\lhead{Экзамен по курсу <<Основы программирования>>}
+%\rhead{\thepage}
+%\chead{}
+%\lfoot{Специальность: 230115}
+%\cfoot{}
+%\rfoot{}
+
+\begin{document}
+\begin{tabular}{p{0.44\textwidth}p{0.14\textwidth}p{0.30\textwidth}}
+\multicolumn{3}{p{0.88\textwidth}}{\centering 
+Министерство образования и науки Российской Федерации
+
+ФГБОУ ВО <<МГУТУ им. К. Г. Разумовского (Первый казачий университет)>>
+
+Университетский колледж информационных технологий
+
+}\\
+Рассмотрено предметной (цикловой)
+комиссией общепрофессиональных дисциплин
+программирования
+
+Протокол №\underline{\hspace{80pt}}&&
+{
+%\centering
+Утверждаю
+
+зам. директора по УМР
+
+<<\underline{\hspace{20pt}}>> \underline{\hspace{70pt}} 2014 г.
+
+\underline{\hspace{40pt}} /Лындина В. В./
+}
+\\ <<\underline{\hspace{20pt}}>> \underline{\hspace{70pt}} 2014 г.
+
+Председатель \underline{\hspace{40pt}} /Доррер Т. В./ 
+
+\vspace{10pt}
+\\
+% \multicolumn{3}{c}{\bfseries Вопросы для подготовки к экзамену по дисциплине}\\
+% \multicolumn{3}{c}{\bfseries <<Основы програмирования>>}\\
+% \multicolumn{3}{c}{для студентов группы П-203 специальности 09.02.03}\\
+% \multicolumn{3}{c}{преподаватель Глускер А. И.}\\
+\centering 
+\vspace{10pt}
+\end{tabular}
+
+{
+\centering
+
+Вопросы для повторения к экзамену по дисциплине\\
+{\bfseries \underline{<<Основы програмирования>>}}\\
+Специальность: 09.02.03, группы П-204, П-205к.
+
+
+}
+
+{
+\bfseries\underline{Теоретическая часть.}
+}
+
+
+\begin{enumerate}
+\item Опишите классификацию языков программирования. Приведите примеры языков программирования каждого класса. 
+Опишите основную идею, используемую при написании программы, в каждом классе языков программирования. 
+
+\item Дайте определение понятия <<алгоритм>>. Перечислите способы записи алгоритмов. Приведите пример алгоритма. 
+Перечислите и опишите свойства алгоритмов. Дайте классификацию типов алгоритмов, 
+опишите каждый класс и приведите пример алгоритма каждого класса. 
+Опишите основные методы создания алгоритмов. 
+
+\item Модульное программирование. Принципы модульного программирования. Модули в языке
+Turbo Pascal (Free Pascal). Опишите цикл жизни программного обеспечения. 
+Охарактеризуйте каждый этап жизненного цикла, какие специалисты участвуют в каждом этапе жизненного цикла ПО? 
+
+
+\item 
+ Дайте определение понятию <<переменная>>. Что такое <<тип переменной>>? 
+Как записывается и как выполняется оператор присваивания? 
+Совместимость типов. Явное преобразование типов. Как описываются
+переменные в программе на языке Паскаль? Как могут называться переменные в языке Паскаль? Приведите примеры.  
+%Работа с параметрами командной строки в языке Паскаль.
+
+\item Опишите операторы ввода-вывода языка Паскаль. Приведите примеры. 
+Как осуществляется форматированный вывод в языке Паскаль? 
+Опишите модуль CRT.
+
+\item Опишите работу с файлами в языке Паскаль. Приведите примеры.
+
+\item Опишите указатели в языке Паскаль и операции с ними. Приведите примеры.
+
+%\item
+%Опишите работу с типизированными и текстовыми файлами в языке Паскаль (включая все процедуры и функции для работы с ними).
+%Опишите способ отключения стандартной обработки ошибок. Стандартные потоки ввода/вывода и способа их перенаправления.
+
+%\item
+%Опишите работу с бестиповыми файлами в языке Паскаль (включая все процедуры и функции для работы с ними).
+%Опишите способ отключения стандартной обработки ошибок.
+%Опишите указатели, операции для работы с указателями %(включая бестиповые)
+%и 
+%динамическими переменными (процедуры и функции,
+%предназначенные для работы с динамической памятью). Приведите примеры. 
+
+\item Опишите управляющие операторы языка Паскаль. Как они записываются во всех формах? 
+Как выполняются компьютером? Сравните операторы ветвления между собой. 
+Сравните операторы цикла между собой. Приведите примеры. Что такое инвариант цикла?
+
+\item Опишите способ (фрагмент программы) поиска максимума/минимума в массиве, а также количества
+элементов массива, удовлетворяющего какому-либо условию.
+
+\item Опишите, как создаются и выполняются пользовательские процедуры и функции в языке Паскаль. 
+Укажите, какие бывают параметры в процедурах и функциях. 
+Сравните процедуры и функции. Приведите примеры процедуры и функции. Побочный эффект.
+ Рекурсия. Локальные и глобальные переменные.
+Процедурный тип.
+
+\item Дайте классификацию типов данных в языке Паскаль. 
+Опишите ограниченный и перечислимый типы, функции и процедуры для работы со значениями этих типов. 
+Опишите логический тип и операции, предназначенные для работы с логическими значениями. Приведите примеры.
+
+\item Опишите типы данных: массив, запись (включая записи с вариантами). Сравните эти типы данных. 
+Перечислите и опишите операции. Приведите примеры. Опишите идею метода сортировки пирамидой.
+
+ 
+
+\item Опишите тип данных <<множество>> и все операции для работы с этим типом данных. Приведите примеры.
+ Строки. Операции, процедуры и функции для работы со строками. Символьный тип. Операции, процедуры и функции для
+работы с символами.
+
+
+\item Напишите фрагмент программы, описывающий список (тип списка -- на ваш выбор). Фрагмент должен включать
+подпрограмму добавления и удаления элемента из списка, а также описание необходимых типов данных и переменных.
+
+\item Опишите структуру программы на языке Паскаль. 
+Предназначение и способ описания констант (включая типизированные). 
+Описание пользовательских типов. Понятие составного оператора.
+ Выражения в языке Паскаль. Операции для работы с целыми и вещественными числами. 
+Функции и процедуры для работы с вещественными и целыми числами. Приведите 
+примеры.
+
+%\item ООП в Object Pascal. Основные понятия ООП. Примеры.
+\item Напишите программу сортировки массивов методом <<пузырька>>.
+\item Напишите программу сортировки массива методом простого выбора.
+\item Напишите программу сортировки массива вставками.
+\item Опишите идеи методов быстрой сортировки, метода сортировки слиянием и поразрядной сортировки.
+\item Напишите программу сортировки массива методов Шелла.
+
+%\item Дайте представление о структурах данных и способе их реализации в Паскале: очередь, дек, очередь с приоритетом
+%\item Дайте представление о структуре данных <<бинарное дерево>>  и о способе его реализации в Паскале
+%\item Дайте представление о структурах данных  и способе их реализации в Паскале: кольцевой буфер, стек.
+%\item Дайте представление о структуре данных  и способе его реализации в Паскале: ассоциативный массив.	
+%\item Дайте представление о структуре данных  и способе его реализации в Паскале: хеш-таблица
+%\item Дайте представление о структуре данных  и способе его реализации в Паскале: граф
+%\item Дайте представление о структуре данных  и способе его реализации в Паскале: АВЛ-дерево
+%\item Дайте представление о структуре данных  и способе его реализации в Паскале: список с пропусками.
+\end{enumerate}
+
+{\bfseries\underline{Практическая часть.}}
+
+\subsection*{Список заданий на трассировку программ}
+\subsubsection*{Трассировка циклов}
+\begin{enumerate}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило
+\begin{lstlisting}
+b:=1;while a>0 do begin b:=b*a;a:=a-1;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=1;while a>0 do begin b:=b*a;a:=a-2;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=1;while a>0 do begin b:=b+a;a:=a-1;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=1;while a>0 do begin b:=b+a;a:=a-2;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=1;while a>0 do begin b:=b+2*a;a:=a-1;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=0;while a>0 do begin b:=b+3*a*a-3*a+1;a:=a-1;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило
+\begin{lstlisting}
+b:=0;while a>0 do begin b:=b+(a mod 2)*2-1;a:=a-1;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная с положительным значением. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=0;while a>0 do begin b:=b+a mod 10;a:=a div 10;end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная с положительным значением (integer, не более 32767). Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+c:=10000;b:=0;while c>0 do begin b:=b+a div c mod 10; c:=c div 10; end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная с положительным значением (integer, не более 32767). Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+c:=1;b:=0;while c<=1000 do begin b:=b+a div c mod 10; c:=c*10; end;
+\end{lstlisting}
+\item Пусть $a$ -- целая переменная с положительным значением. Чему будет равна переменная $b$ после выполнения следующего фрагмента программы? Приведите несколько
+примеров ее работы (что будет получено при задании конкретных данных), после чего сформулируйте общее правило 
+\begin{lstlisting}
+b:=0;while a>0 do begin b:=1-b;a:=a-1; end;
+\end{lstlisting}
+
+\end{enumerate}
+\subsubsection*{Трассировка программ, предназначенных для работы со строками}
+\begin{enumerate}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных 
+исходных данных) и сформулируйте общее правило
+\begin{lstlisting}
+var i: integer;
+    b: boolean;
+    s: string;
+    j: integer;
+begin
+  readln(s);
+  b:=false;j:=0;
+  for i:=1 to length(s) do
+    if b and (s[i]=' ') then b:=false 
+    else if (not b) and (s[i]<>' ') then begin b:=true;j:=j+1;end;
+  writeln(j);
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных 
+исходных данных) и сформулируйте общее правило
+\begin{lstlisting}
+var i: integer;
+    b: boolean;
+    s: string;
+    j: integer;
+    j2: integer;
+begin
+  readln(s);
+  b:=false;j:=0;j2:=0;
+  for i:=1 to length(s) do
+    if b and (s[i]=' ') then begin b:=false;if j2<j then j2:=j;end
+    else if b and (s[i]<>' ') then j:=j+1
+    else if (not b) and (s[i]<>' ') then begin b:=true;j:=1;end;
+  if b then if j2<j then j2:=j;
+  writeln(j2);
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных 
+исходных данных) и сформулируйте общее правило
+\begin{lstlisting}
+var i: integer;
+    b: boolean;
+    s: string;
+    j: integer;
+    j2: integer;
+begin
+  readln(s);
+  b:=false;j:=0;j2:=256;
+  for i:=1 to length(s) do
+    if b and (s[i]=' ') then begin b:=false;if j2>j then j2:=j;end
+    else if b and (s[i]<>' ') then j:=j+1
+    else if (not b) and (s[i]<>' ') then begin b:=true;j:=1;end;
+  if b then if j2>j then j2:=j;
+  writeln(j2);
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило
+\begin{lstlisting}
+var i: integer;
+    b: boolean;
+    s,s2: string;
+begin
+  readln(s);
+  b:=false;
+  s2:='';
+  for i:=1 to length(s) do
+  begin
+    if b  then s2:=s2+'а';
+    s2:=s2+s[i];
+    b:=s[i]='а';
+  end;
+  if b  then s2:=s2+'а';
+  writeln(s2);
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило 
+\begin{lstlisting}
+var i: integer;
+    s,s2: string;
+begin
+  readln(s);
+  s2:='';
+  for i:=1 to length(s) do
+  begin
+    s2:=s2+s[i];
+    s2:=s[i]+s2;
+  end;
+  writeln(s2);
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило 
+\begin{lstlisting}
+var i: integer;
+    s,s2: string;
+begin
+  readln(s);
+  s2:='';
+  for i:=1 to length(s) do
+  begin
+    s2:=s[i]+s2;
+  end;
+  writeln(s2);
+end.
+\end{lstlisting}
+\item
+ Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило
+\begin{lstlisting}
+var i: integer;
+    s: string;
+    f: boolean;
+    
+begin
+  readln(s);
+  i:=1;f:=false;
+  while (i<=length(s)) and (not f) do
+  begin
+    f:=(s[i]>='A')and(s[i]<='Z');
+    i:=i+1;
+  end;
+  if f then writeln (s[i-1]) else writeln (i-1); 
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило 
+\begin{lstlisting}
+var i: integer;
+    s: string;
+    f,g: boolean;
+    
+begin
+  readln(s);
+  i:=1;f:=false;g:=false;
+  while (i<=length(s)) and (not g) do
+  begin
+    g:=f and (s[i]>='A')and(s[i]<='Z');
+    f:=(s[i]>='A')and(s[i]<='Z');
+    i:=i+1;
+  end;
+  if g then writeln (s[i-2],s[i-1]) else writeln (i-1); 
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило 
+\begin{lstlisting}
+var i: integer;
+    s: string;
+    g: boolean;
+    x: integer;
+begin
+  readln(s);
+  i:=1;g:=false;x:=0;
+  while (i<=length(s)) and (not g) do
+  begin
+    g:=not (s[i] in ['0'..'9']);
+    if not g then x:=x*10+ord(s[i])-48;
+    i:=i+1;
+  end;
+  writeln (x);
+end.
+\end{lstlisting}
+\item Для чего предназначена следующая программа?  Приведите несколько примеров ее работы (каков будет результат при вводе конкретных исходных данных) и сформулируйте общее
+правило 
+\begin{lstlisting}
+var i: integer;
+    s: string;
+    g: boolean;
+    x: integer;
+begin
+  readln(s);
+  i:=length(s);g:=false;x:=0;
+  while (i>=1) and (not g) do
+  begin
+    g:=not (s[i] in ['0'..'9']);
+    if not g then x:=x*10+ord(s[i])-48;
+    i:=i-1;
+  end;
+  writeln (x);
+end.
+\end{lstlisting}
+
+\end{enumerate}
+\subsubsection*{Трассировка программ, содержащих указатели}
+
+\begin{enumerate}
+
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+  var p,p2: ^integer;
+       a,b: integer;
+begin
+  a:=2;
+  p:=@a;
+  b:=3;
+  p2:=p;
+  p:=@b;
+  p2^:=p^*10+p2^;
+  writeln (a,' ',b);
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+  var p,p2: ^integer;
+       a,b: integer;
+begin
+  a:=5;
+  p:=@b;
+  b:=6;
+  p2:=p;
+  p:=@a;
+  p2^:=p^*10+p2^;
+  writeln (a,' ',b);
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+t=record
+  e: integer;
+  n: pt;
+end;
+var
+p: pt;
+x: integer;
+begin
+  new (p);
+  p^.e:=3;
+  new (p^.n);
+  p^.n^.n:=nil;
+  p^.n^.e:=4;
+  x:=0;
+  while (p<>nil) do
+  begin
+    x:=x*10+p^.e;
+    p:=p^.n;
+  end;
+  writeln (x);
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+t=record
+  e: integer;
+  n: pt;
+end;
+var
+p: pt;
+x,s: integer;
+begin
+  new (p);
+  p^.e:=3;
+  new (p^.n);
+  p^.n^.n:=nil;
+  p^.n^.e:=4;
+  x:=0;
+  s:=1;
+  while (p<>nil) do
+  begin
+    x:=x+p^.e*s;
+    p:=p^.n;
+    s:=s*10;
+  end;
+  writeln (x);
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=p;
+    p:=p2;
+  end;
+  while (p<>nil) do begin
+    writeln (p^.e);
+    p:=p^.n;
+  end;
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*4;
+    p2^.n:=p;
+    p:=p2;
+  end;
+  while (p<>nil) do begin
+    writeln (p^.e);
+    p:=p^.n;
+  end;
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e+4;
+    p2^.n:=p;
+    p:=p2;
+  end;
+  while (p<>nil) do begin
+    writeln (p^.e);
+    p:=p^.n;
+  end;
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=i;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 5 do begin
+    new (p2);
+    p2^.e:=p^.e+3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+\item Что выведет следующая программа на экран?
+\begin{lstlisting}
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2,p3: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  p3:=p;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*3;
+    p2^.n:=nil;
+    p^.n:=p2;
+    p:=p2;
+  end;
+  while (p3<>nil) do begin
+    writeln (p3^.e);
+    p3:=p3^.n;
+  end;
+end.
+\end{lstlisting}
+\end{enumerate}
+
+
+\subsubsection*{Задания на побочный эффект}
+Определите, что выведет следующая программа на экран.
+\begin{enumerate}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+a+b;
+  a:=b;
+  b:=x;
+end;
+begin
+  a:=2;b:=3;writeln (f(4)*f(5));
+  a:=2;b:=3;writeln (f(5)*f(4));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+a-b;
+  a:=b-1;
+  b:=x+1;
+end;
+begin
+  a:=2;b:=3;writeln (f(4)*f(5));
+  a:=2;b:=3;writeln (f(5)*f(4));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b-2;
+  b:=x+1;
+end;
+begin
+  a:=1;b:=4;writeln (f(4)*f(5));
+  a:=1;b:=4;writeln (f(5)*f(4));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+2*a+b;
+  a:=b-1;
+  b:=x+1;
+end;
+begin
+  a:=2;b:=4;writeln (f(4)*f(5));
+  a:=2;b:=4;writeln (f(5)*f(4));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+2*a+2*b;
+  a:=b-1;
+  b:=x+1;
+end;
+begin
+  a:=5;b:=3;writeln (f(4)*f(5));
+  a:=5;b:=3;writeln (f(5)*f(4));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+3*a-2*b;
+  a:=b-2;
+  b:=x+1;
+end;
+begin
+  a:=4;b:=6;writeln (f(4)*f(5));
+  a:=4;b:=6;writeln (f(5)*f(4));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-2*a-b;
+  a:=b-1;
+  b:=x+1;
+end;
+begin
+  a:=3;b:=5;writeln (f(1)*f(5));
+  a:=3;b:=5;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a-b;
+  a:=b-2;
+  b:=x-1;
+end;
+begin
+  a:=2;b:=1;writeln (f(1)*f(5));
+  a:=2;b:=1;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+a-b;
+  a:=b+2;
+  b:=x-1;
+end;
+begin
+  a:=1;b:=2;writeln (f(1)*f(5));
+  a:=1;b:=2;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b-2;
+  b:=x-1;
+end;
+begin
+  a:=2;b:=2;writeln (f(1)*f(5));
+  a:=2;b:=2;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b-3;
+  b:=x-2;
+end;
+begin
+  a:=5;b:=2;writeln (f(1)*f(5));
+  a:=5;b:=2;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b+3;
+  b:=x+2;
+end;
+begin
+  a:=3;b:=1;writeln (f(1)*f(5));
+  a:=3;b:=1;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b-3;
+  b:=x-2;
+end;
+begin
+  a:=3;b:=1;writeln (f(1)*f(5));
+  a:=3;b:=1;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b-4;
+  b:=x+2;
+end;
+begin
+  a:=5;b:=2;writeln (f(2)*f(3));
+  a:=5;b:=2;writeln (f(3)*f(2));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a-b;
+  a:=b-1;
+  b:=x+1;
+end;
+begin
+  a:=4;b:=5;writeln (f(2)*f(5));
+  a:=4;b:=5;writeln (f(5)*f(2));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x+2*a+b;
+  a:=b+1;
+  b:=x-1;
+end;
+begin
+  a:=1;b:=2;writeln (f(1)*f(5));
+  a:=1;b:=2;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,b: integer;
+function f(x:integer):integer;
+begin
+  f:=x-a+b;
+  a:=b-4;
+  b:=x+1;
+end;
+begin
+  a:=3;b:=1;writeln (f(1)*f(5));
+  a:=3;b:=1;writeln (f(5)*f(1));
+end.
+\end{lstlisting}
+\end{enumerate}
+
+\subsubsection*{Задания на параметры-переменные и параметры-значения}
+\begin{enumerate}
+\item  Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(x:integer; var y,z:integer);
+  var a: integer;
+begin
+  a:=x+y;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=2;z:=3;x:=4;y:=5;p:=6;
+  p2(a,z,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x,y:integer; z:integer);
+  var a: integer;
+begin
+  a:=x+y;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=3;z:=2;x:=4;y:=1;p:=5;
+  p2(a,z,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x,p:integer; z:integer);
+  var a: integer;
+begin
+  a:=x+y;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=3;z:=2;x:=4;y:=1;p:=5;
+  p2(a,z,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x,y:integer; z:integer);
+  var a: integer;
+begin
+  a:=x+y;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=3;z:=2;x:=4;y:=1;p:=5;
+  p2(y,x,p);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x,y:integer; z:integer);
+  var a: integer;
+begin
+  a:=x+y+z;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=1;z:=2;x:=3;y:=4;p:=5;
+  p2(y,x,z);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x: integer;y:integer; var z:integer);
+  var a: integer;
+begin
+  a:=x+y+z;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=1;z:=2;x:=3;y:=4;p:=5;
+  p2(y,z,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var x: integer;y:integer; var z:integer);
+  var a: integer;
+begin
+  a:=2*x+y+z;
+  z:=y-2*p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=5;z:=4;x:=3;y:=2;p:=1;
+  p2(z,y,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;x:integer; var z:integer);
+  var a: integer;
+begin
+  a:=x+y+z;
+  z:=y-p;
+  p:=2-p;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=5;z:=4;x:=3;y:=2;p:=1;
+  p2(z,y,x);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;z:integer; var x:integer);
+  var a: integer;
+begin
+  a:=x+y+z;
+  z:=y+p;
+  p:=p+1;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=1;z:=2;x:=3;y:=4;p:=5;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;z:integer; var x:integer);
+  var a: integer;
+begin
+  a:=x-y-z;
+  z:=y+p;
+  p:=p+1;
+  x:=a*2;
+  y:=x div 2;
+end;
+begin
+  a:=1;z:=2;x:=3;y:=4;p:=5;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;z:integer; var x:integer);
+  var a: integer;
+begin
+  a:=x-y-z;
+  z:=y+p;
+  p:=p+1;
+  x:=a-2;
+  y:=x div 2;
+end;
+begin
+  a:=1;z:=2;x:=3;y:=4;p:=5;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;z:integer; var x:integer);
+  var a: integer;
+begin
+  a:=x-y-z;
+  z:=y-p;
+  p:=p-1;
+  x:=a-2;
+  y:=x div 2;
+end;
+begin
+  a:=2;z:=1;x:=3;y:=0;p:=5;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;var z:integer; x:integer);
+  var a: integer;
+begin
+  a:=x+y-z;
+  z:=y+2*p;
+  p:=p-3;
+  x:=a-2;
+  y:=x div 2;
+end;
+begin
+  a:=2;z:=1;x:=3;y:=0;p:=5;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;var z:integer; x:integer);
+  var a: integer;
+begin
+  a:=x+y-z;
+  z:=y+2+p;
+  p:=p-3;
+  x:=a-2;
+  y:=x div 2;
+end;
+begin
+  a:=2;z:=1;x:=-1;y:=0;p:=5;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;var z:integer; x:integer);
+  var a: integer;
+begin
+  a:=x+y-z;
+  z:=y+2+p;
+  p:=p-3;
+  x:=a-2;
+  y:=x div 2;
+end;
+begin
+  a:=1;z:=5;x:=2;y:=4;p:=3;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;var z:integer; x:integer);
+  var a: integer;
+begin
+  a:=x-y-z;
+  z:=y-2+p;
+  p:=p+3;
+  x:=a-2;
+  y:=x+3;
+end;
+begin
+  a:=1;z:=5;x:=2;y:=4;p:=3;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Определите, что выведет следующая программа на экран.
+\begin{lstlisting}
+  var a,z,x,y,p: integer;
+procedure p2(var y: integer;var z:integer; x:integer);
+  var a: integer;
+begin
+  a:=x-y;
+  z:=y-2;
+  p:=p+3+a;
+  x:=p-2;
+  y:=x+3;
+end;
+begin
+  a:=1;z:=5;x:=2;y:=4;p:=3;
+  p2(x,z,y);
+  writeln (a,' ',z,' ',x,' ',y,' ',p);
+end.
+\end{lstlisting}
+\item Что выведет на экран следующая программа?
+\begin{lstlisting}
+var a,b,c: integer;
+procedure f(var d:integer;c:integer);
+procedure p(var b:integer;d:integer);
+  var a: integer;
+begin
+  a:=b+2*d;writeln ('p:a:',a);
+  b:=d+2*a;writeln ('p:b:',b);
+  d:=a+b+d;writeln ('p:d:',d);
+  c:=d-a;writeln ('p:c:',c);
+end;
+begin
+  a:=b+2*d;writeln ('pp:a:',a);
+  b:=d+2*a;writeln ('pp:b:',b);
+  d:=a+b+d;writeln ('pp:d:',d);
+  c:=d-a;writeln ('pp:c:',c);
+  p(c,b);
+  writeln ('pp: a:', a,' b:', b,' c:',c,
+	  ' d:', d);
+end;
+begin
+  a:=1;b:=2;c:=3;
+  f(a,b);
+  writeln ('a:', a,' b:', b,' c:',c);
+end.
+\end{lstlisting}
+% pp:a:4
+% pp:b:12
+% pp:d:20
+% pp:c:0
+% p:a:24
+% p:b:60
+% p:d:96
+% p:c:72
+% pp: a:20 b:12 c:72 d:20
+% a:20 b:12 c:3
+
+\end{enumerate}
+
+\subsection*{Список заданий, требующих написание программ по темам первой половины курса}
+\subsubsection*{Список заданий на нахождение суммы ряда}
+Напишите программу, предназначенные для нахождения суммы ряда. Исходным данным является $\epsilon$.
+Суммирование прекращается, когда слагаемое становится по модулю меньше $\epsilon$. Использование
+вложенных циклов, массивов, процедур и функций при написании этой программы запрещено.
+Условные обозначения: $f_i$ -- числа Фибоначчи; 
+$n!!=n(n-2)\cdot \dots\cdot 2$, если $n$ четное; $n!!=n(n-2)\cdot \dots\cdot 1$, если $n$ нечетное.
+\begin{enumerate}
+%
+\item $\frac{1}{2!}+\frac{1}{4!}+\frac{1}{6!}+\dots$
+%
+\item $\frac{f_1}{1!}+\frac{f_2}{3!}+\frac{f_3}{5!}+\dots$
+%
+\item $\frac{f_1\cdot 2^1}{1!}+\frac{f_2 \cdot 2^2}{2!}+\frac{f_3 \cdot 2^3}{3!}+\dots$
+%
+\item $\frac{f_2\cdot 3^1\sqrt{2}}{1!}+\frac{f_3 \cdot 3^3\sqrt{3}}{2!}+\frac{f_4 \cdot 3^5\sqrt{4}}{3!}+\dots$
+\item $\frac{f_1\cdot 3^1\sqrt{2}}{1!}+\frac{f_3 \cdot 3^3\sqrt{4}}{3!}+\frac{f_5 \cdot 3^5\sqrt{6}}{5!}+\dots$
+%
+\item $\frac{1}{1!}+\frac{1}{3!}+\frac{1}{5!}+\dots$
+%
+\item $\frac{f_2}{1!}+\frac{f_3}{3!}+\frac{f_4}{5!}+\dots$
+%
+\item $\frac{f_2\cdot 3^1}{1!}+\frac{f_3 \cdot 3^2}{2!}+\frac{f_4 \cdot 3^3}{3!}+\dots$
+%
+\item $\frac{f_1\cdot 4^1\sqrt{2}}{1!}+\frac{f_2 \cdot 4^3\sqrt{3}}{2!}+\frac{f_3 \cdot 4^5\sqrt{4}}{3!}+\dots$
+\item $\frac{f_1\cdot 2^1\ln{2}}{1!}+\frac{f_3 \cdot 2^3\ln{4}}{3!}+\frac{f_5 \cdot 2^5\ln{6}}{5!}+\dots$
+%
+\item $\frac{1}{1!}+\frac{1}{4!}+\frac{1}{7!}+\dots$
+%
+\item $\frac{f_1}{2!}+\frac{f_2}{4!}+\frac{f_3}{6!}+\dots$
+%
+\item $\frac{f_3\cdot 4^1}{2!}+\frac{f_4 \cdot 4^2}{3!}+\frac{f_5 \cdot 4^3}{4!}+\dots$
+%
+\item $\frac{f_1\cdot 4^2\sqrt{2}}{2!}+\frac{f_2 \cdot 4^3\sqrt{3}}{3!}+\frac{f_3 \cdot 4^4\sqrt{4}}{4!}+\dots$
+%
+\item $\frac{f_2\cdot 2^1\ln{2}}{2!}+\frac{f_3 \cdot 2^3\ln{4}}{4!}+\frac{f_4 \cdot 2^5\ln{6}}{6!}+\dots$
+%
+\item $\frac{1}{2!}+\frac{1}{5!}+\frac{1}{8!}+\dots$
+\item $\frac{f_2}{1!}+\frac{f_4}{3!}+\frac{f_6}{5!}+\dots$
+%
+\item $\frac{f_1\cdot 3^1}{1!}+\frac{f_2 \cdot 3^2}{2!}+\frac{f_3 \cdot 3^3}{3!}+\dots$
+%
+\item $\frac{f_2\cdot 4^2 2^2}{2!}+\frac{f_3 \cdot 4^3 3^2}{3!}+\frac{f_4 \cdot 4^4 4^2}{4!}+\dots$
+\item $\frac{f_1\cdot 3^1\ln{2}}{1!}+\frac{f_3 \cdot 3^3\ln{4}}{3!}+\frac{f_5 \cdot 3^5\ln{6}}{5!}+\dots$
+%
+\item $\frac{1}{2!!}+\frac{1}{4!!}+\frac{1}{6!!}+\dots$
+%
+\item $\frac{f_4}{1!}+\frac{f_5}{2!}+\frac{f_6}{3!}+\dots$
+\item $\frac{f_1\cdot 4^1}{2!}+\frac{f_1 \cdot 4^2}{3!}+\frac{f_2 \cdot 4^3}{4!}+\frac{f_2 \cdot 4^4}{5!}+\dots$
+%
+\item $\frac{f_3\cdot 4^2\sqrt{2}}{1!}+\frac{f_4 \cdot 4^3\sqrt{3}}{2!}+\frac{f_5 \cdot 4^4\sqrt{4}}{3!}+\dots$
+\item $\frac{f_1\cdot 2^1\ln{2}}{1!}+\frac{f_3 \cdot 2^3\ln{4}}{4!}+\frac{f_5 \cdot 2^5\ln{6}}{7!}+\dots$
+%
+\item $\frac{1}{1!!}+\frac{1}{3!!}+\frac{1}{5!!}+\dots$
+\item $\frac{f_3}{1!}+\frac{f_5}{2!}+\frac{f_7}{3!}+\dots$
+\item $\frac{f_2\cdot 4^1}{2!}+\frac{f_2 \cdot 4^2}{3!}+\frac{f_3 \cdot 4^3}{4!}+\frac{f_3 \cdot 4^4}{5!}+\dots$
+%
+\item $\frac{f_1\cdot 6^2\sqrt{2}}{1!}+\frac{f_2 \cdot 6^3\sqrt{3}}{2!}+\frac{f_3 \cdot 6^4\sqrt{4}}{3!}+\dots$
+\item $\frac{f_1\cdot 2^1\ln{2}}{1!}-\frac{f_3 \cdot 2^3\ln{4}}{4!}+\frac{f_5 \cdot 2^5\ln{6}}{7!}-\dots$
+\item $\frac{1}{1!!}+\frac{1}{2!!}+\frac{1}{3!!}+\dots$
+\item $\frac{f_2}{1!}+\frac{f_5}{2!}+\frac{f_8}{3!}+\dots$
+%
+\item $\frac{f_1\cdot 7^1}{2!}-\frac{f_2 \cdot 7^2}{3!}+\frac{f_3 \cdot 7^3}{4!}-\frac{f_4 \cdot 7^4}{5!}+\dots$
+%
+\item $\frac{f_2\cdot 6^2 \cdot 2^3}{1!}+\frac{f_3 \cdot 6^3 \cdot 3^3}{2!}+\frac{f_3 \cdot 6^4 \cdot 4^3}{3!}+\dots$
+\item $\frac{f_1\cdot 2^1\ln{2}}{1!!}-\frac{f_3 \cdot 2^3\ln{4}}{3!!}+\frac{f_5 \cdot 2^5\ln{6}}{5!!}-\dots$
+\item $\frac{1}{2!!}+\frac{1}{3!!}+\frac{1}{4!!}+\dots$
+\item $\frac{f_4}{1!}+\frac{f_6}{2!}+\frac{f_8}{3!}+\dots$
+\item $\frac{f_2 \cdot \sin 2}{2!}+\frac{f_2 \cdot \sin 3}{3!}+\frac{f_3 \cdot \sin 4}{4!}+\frac{f_3 \cdot \sin 5}{5!}+\dots$
+%
+\item $\frac{f_1}{6^1 \cdot 1!}+\frac{f_2}{6^2 \cdot 2!}+\frac{f_3}{6^3 \cdot 3!}+\dots$
+\item $\frac{f_1\cdot 2^1\ln{2}}{1!!}-\frac{f_3 \cdot 2^3\ln{4}}{3!!}+\frac{f_5 \cdot 2^5\ln{6}}{5!!}-\dots$
+\item $\frac{1}{2!!}+\frac{1}{4!!}+\frac{1}{6!!}+\dots$
+\item $\frac{f_4}{1!}+\frac{f_6}{3!}+\frac{f_8}{5!}+\dots$
+\item $\frac{f_2 \cdot \cos 2}{1!}+\frac{f_2 \cdot \cos 3}{2!}+\frac{f_3 \cdot \cos 4}{3!}+\frac{f_3 \cdot \cos 5}{4!}+\dots$
+%
+\item $\frac{f_1}{5^2 \cdot 1!}+\frac{f_2}{5^3 \cdot 2!}+\frac{f_3}{5^4 \cdot 3!}+\dots$
+\item $\frac{f_1\cdot 5^1\ln{2}}{2!!}-\frac{f_3 \cdot 5^3\ln{4}}{4!!}+\frac{f_5 \cdot 5^5\ln{6}}{6!!}-\dots$
+\item $\frac{1}{3!!}+\frac{1}{5!!}+\frac{1}{7!!}+\dots$
+\item $\frac{f_1}{1!}-\frac{f_3}{3!}+\frac{f_5}{5!}+\dots$
+\item $\frac{f_1 \cdot \cos 2}{1!}+\frac{f_1 \cdot \cos 3}{3!}+\frac{f_3 \cdot \cos 4}{5!}+\frac{f_3 \cdot \cos 5}{7!}+\dots$
+\item $\frac{f_2}{5^1 \cdot 1!}+\frac{f_4}{5^3 \cdot 2!}+\frac{f_6}{5^5 \cdot 3!}+\dots$
+\item $\frac{f_1\cdot 5^1}{\ln{2} \cdot 2!!}-\frac{f_3 \cdot 5^3}{\ln{4} \cdot 4!!}+\frac{f_5 \cdot 5^5}{\ln 6 \cdot 6!!}-\dots$
+\item $\frac{1}{3!!}+\frac{1}{4!!}+\frac{1}{5!!}+\dots$
+\item $\frac{f_1}{2!}+\frac{f_3}{4!}+\frac{f_5}{6!}+\dots$
+\item $\frac{f_1 \cdot e^2}{1!}+\frac{f_3 \cdot e^3}{2!}+\frac{f_5 \cdot e^4}{3!}+\dots$
+%
+\item $\frac{f_1}{4^2 \cdot 1!}-\frac{f_2}{4^3 \cdot 2!}+\frac{f_3}{4^4 \cdot 3!}-\dots$
+\item $\frac{f_2\cdot 5^1\ln{2}}{2!!}-\frac{f_4 \cdot 5^3\ln{4}}{4!!}+\frac{f_6 \cdot 5^5\ln{6}}{6!!}-\dots$
+%
+\item $\frac{1}{3!!}+\frac{1}{5!!}+\frac{1}{7!!}+\dots$
+\item $\frac{f_1}{2!}-\frac{f_3}{4!}+\frac{f_5}{6!}-\dots$
+\item $\frac{f_1 \cdot e^2}{1!}+\frac{f_1 \cdot e^3}{2!}+\frac{f_2 \cdot e^4}{3!}+\frac{f_2 \cdot e^5}{3!}+\dots$
+\item $\frac{f_2}{4^2 \cdot 1!}-\frac{f_4}{4^3 \cdot 2!}+\frac{f_6}{4^4 \cdot 3!}-\dots$
+\item $\frac{5^1\ln{2}}{f_2 2!!}-\frac{5^3\ln{4}}{f_3 4!!}+\frac{5^5\ln{6}}{f_4 6!!}-\dots$
+\item $\frac{1}{4!!}+\frac{1}{6!!}+\frac{1}{8!!}+\dots$
+\item $\frac{f_2}{1!}-\frac{f_4}{2!}+\frac{f_6}{3!}-\dots$
+%
+\item $\frac{f_2 \cdot e^2}{1!}+\frac{f_3 \cdot e^3}{2!}+\frac{f_4 \cdot e^4}{3!}+\frac{f_5 \cdot e^5}{3!}+\dots$
+\item $\frac{f_2}{4^2 \cdot 1!}-\frac{f_2}{4^3 \cdot 2!}+\frac{f_3}{4^4 \cdot 3!}-\frac{f_3}{4^5 \cdot 4!}+\dots$
+\item $\frac{5^1\ln{2}}{f_1 2!!}-\frac{5^3\ln{4}}{f_2 4!!}+\frac{5^5\ln{6}}{f_3 6!!}-\dots$
+\end{enumerate}
+%\subsection*{Список заданий на написание программы}
+\subsubsection*{Написание программ, реализующих ветвящиеся алгоритмы}
+Напишите программу
+\begin{enumerate}
+\item решения неравенства $ax+b>0$;
+\item решения неравенства $ax+b<0$;
+\item решения неравенства $ax+b\geqslant 0$;
+\item решения неравенства $ax+b\leqslant 0$;
+\item решения неравенства $a|x|+b>0$;
+\item решения неравенства $a|x|+b<0$;
+\item решения неравенства $a|x|+b\geqslant 0$;
+\item решения неравенства $a|x|+b\leqslant 0$;
+\item решения уравнения $ax^2+bx+c=0$.
+\end{enumerate}
+\subsubsection*{Программы, предназначенные для работы с одномерными массивами}
+\begin{enumerate}
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. Выведите на экран массив, в котором замените элементы, кратные 5, увеличенные в два раза. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. В массиве удалите элементы, кратные 5; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. В массиве после каждого числа $n$, кратного 5, вставьте $n$; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. В массиве удалите числа, в которых число десятков меньше числа единиц; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. В массиве удалите числа, в которых есть цифра $4$; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. После каждого числа $n$, в котором число десятков меньше числа единиц, вставьте $n$; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. После каждого числа $n$, в которых есть цифра $4$, вставьте $n$; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. После каждого числа $n$, в которых есть цифра $4$, вставьте $n$; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. После каждого числа  вставьте сумму его цифр; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\item С клавиатуры вводится одномерный массив целых чисел: сначала вводится количество элементов в массиве (от $1$ до $100$), а потом вводятся собственно элементы массива. После каждого числа  вставьте произведение его цифр; после чего выведите массив на экран. Программа должна работать по следующему алгоритму: ввод, обработка, вывод. 
+\end{enumerate}
+
+\subsubsection*{Программы, предназначенные для работы с множествами}
+\begin{enumerate}
+\item С клавиатуры вводится две строки. Выведите на экран символы, которые встречаются в обоих строках. В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится две строки. Выведите на экран символы, которые встречаются хотя бы в одной строке. В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится две строки. Выведите на экран символы, которые встречаются в первой строке, но отсутствуют во второй. В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится две строки. Проверьте, совпадают ли множество символов первой строки и множество символов второй.  В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится два натуральных числа, не превышающее $65535$. Выведите на экран список цифр, участвующих в обоих числах.  В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится два натуральных числа, не превышающее $65535$. Проверьте, совпадают ли множество цифр первого числа и множество цифр второго.  В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится два натуральных числа, не превышающее $65535$. Выведите на экран список цифр, участвующих хотя бы в одном числе.  В программе необходимо обязательно максимально полно использовать множества.
+\item С клавиатуры вводится два натуральных числа, не превышающее $65535$. Выведите на экран список цифр, которые присутствуют в первом числе, но отсутствуют во втором.  В программе необходимо обязательно максимально полно использовать множества.
+\end{enumerate}
+
+\subsubsection*{Задания на написание процедур и функций}
+\begin{enumerate}
+\item Напишите \underline{функцию}, которая возвращает сумму всех делителей данного натурального числа $n$.
+\item Напишите \underline{функцию}, которая возвращает произведение всех делителей данного натурального числа $n$.
+\item Напишите \underline{функцию}, которая возвращает максимальный делитель данного натурального числа $n$, меньший $n$.
+\item Напишите \underline{функцию}, которая возвращает минимальный  делитель данного натурального числа $n$, больший $1$.
+\item Напишите \underline{функцию}, которая возвращает сумму цифр данного натурального числа $n$.
+\item Напишите \underline{функцию}, которая возвращает произведение цифр данного натурального числа $n$.
+\item Напишите \underline{функцию}, которая возвращает максимальную цифру цифр данного натурального числа $n$.
+\item Напишите \underline{функцию}, которая возвращает минимальную цифру данного натурального числа $n$.
+\item Напишите \underline{процедуру}, сокращающую дробь. Два ее параметра -- числитель и знаменатель. Результат возвращается через эти же параметры.
+\item Напишите \underline{процедуру}, суммирующую две дроби. Первые два параметра -- числитель и знаменатель первой дроби, третий и четвертый -- числитель и знаменатель второй, 
+пятый и шестой -- числитель и знаменатель результата.
+\item Напишите \underline{процедуру}, находящую разность двух дробей. Первые два параметра -- числитель и знаменатель первой дроби, третий и четвертый -- числитель и знаменатель второй, 
+пятый и шестой -- числитель и знаменатель результата.
+\item Напишите \underline{процедуру}, находящую произведение двух дробей. Первые два параметра -- числитель и знаменатель первой дроби, третий и четвертый -- числитель и знаменатель второй, 
+пятый и шестой -- числитель и знаменатель результата.
+\end{enumerate}
+% \subsubsection*{Задания на работу с последовательностями}
+% \begin{enumerate}
+% \item Последовательно вводятся целые числа, последовательность оканчивается нулем. Найдите второе по максимальности и среднее гармоническое чисел, входящих в последовательность
+% (не включая 0). Пользоваться массивами и другими сложными типами данных запрещено, запрещено также использовать собственные процедуры и функции. 
+% Среднее гармоническое чисел $a_1$, $\dots$, $a_n$:
+% $$
+% \frac{n}{\frac{1}{a_1}+\dots+\frac{1}{a_n}}
+% $$
+% \item Последовательно вводятся натуральные числа, последовательность оканчивается нулем. Найдите количество чисел в последовательности, которые слева направо и справо налево читаются одинаково.
+% \item Последовательно вводятся натуральные числа, последовательность оканчивается нулем. Найдите количество чисел в последовательности, которые являются числами Фибоначчи.
+% Напоминаем, что последовательность Фибоначчи определяется следующим образом: $f_1=1$, $f_2=1$, $f_{n+1}=f_{n}+f_{n-1}$.
+% \end{enumerate}
+
+\subsubsection*{Программы, предназначенные для работы с двумерными массивами}
+\begin{enumerate}
+    \item Напишите программу, которая осуществляет ввод с клавиатуры двумерного массива, обмен местами в нем максимального 
+и минимального значений (любого из максимальных и любого из минимальных) и вывод его на экран. Размерность
+вводимого массива не превышает $10\times 10$.
+    \item Напишите программу, которая осуществляет ввод с клавиатуры двумерного массива, замену в нем все максимальные элементы строк на нули и вывод его на экран. Размерность вводимого массива не превышает $10\times 10$.
+    \item Напишите программу, которая осуществляет ввод с клавиатуры двумерного массива, замену в нем все минимальные элементы строк на нули и вывод его на экран. Размерность вводимого массива не превышает $10\times 10$.
+    \item Напишите программу, которая осуществляет ввод с клавиатуры двумерного массива, замену в нем все максимальные элементы столбцов на нули и вывод его на экран. Размерность вводимого массива не превышает $10\times 10$.
+    \item Напишите программу, которая осуществляет ввод с клавиатуры двумерного массива, замену в нем все минимальные элементы столюцов на нули и вывод его на экран. Размерность вводимого массива не превышает $10\times 10$.
+\item Напишите программу, которая заполняется двумерный массив размерностью $n\times n$ ($n<10$) змейкой. Например, при $n=4$ результат
+должен быть следующим:
+
+{
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+1&2&3&4\\
+\hline
+8&7&6&5\\
+\hline
+9&10&11&12\\
+\hline
+16&15&14&13\\
+\hline
+\end{tabular}
+
+}
+\item Напишите программу, которая заполняется двумерный массив размерностью $n\times n$ ($n<10$) змейкой. Например, при $n=4$ результат
+должен быть следующим:
+
+{
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+1&8&9&16\\
+\hline
+2&7&10&15\\
+\hline
+3&6&11&14\\
+\hline
+4&5&12&13\\
+\hline
+\end{tabular}
+
+}
+\item Напишите программу, которая находит одну из строк, в которой сумма значений максимальна, и заменяет в ней все элементы на противоположные.
+\item Напишите программу, которая находит одну из строк, в которой произведение значений минимально, и заменяет в ней все элементы на обратные.
+\item Напишите программу, которая находит один из столбцов, в котором сумма значений минимальна, и заменяет в нем все элементы на противоположные.
+\item Напишите программу, которая находит один из столбцов, в котором произведение значений максимально, и заменяет в нем все элементы на обратные.
+
+
+\end{enumerate}
+\subsubsection*{Программы, предназначенные для работы со строками}
+\begin{enumerate}
+\item Напишите программу, осуществляющую нахождение количества слов в строке. Под словом понимается любая последовательность символов, не 
+включающая пробелы.
+\item Напишите программу, находящую длину самого длинного слова в строке. Под словом понимается любая последовательность символов, не 
+включающая пробелы.
+\item Напишите программу, находящую длину самого короткого слова в строке. Под словом понимается любая последовательность символов, не 
+включающая пробелы.
+\item Напишите программу, выводящую на экран самое длинное слово в строке. Под словом понимается любая последовательность символов, не 
+включающая пробелы.
+\item Напишите программу, выводящую на экран самое короткое слово в строке. Под словом понимается любая последовательность символов, не 
+включающая пробелы.
+\item Напишите программу, выводящую на экран количество слов в строке, начинающихся с символа <<A>>. Под словом понимается любая последовательность символов, не включающая пробелы.
+\item Напишите программу, выводящую на экран количество слов, оканчивающихся символом <<а>>.  Под словом понимается любая последовательность символов, не включающая пробелы.
+\item Напишите программу, выводящую на экран количество слов, начинающихся и заканчивающихся одной и той же буквой. Под словом понимается любая последовательность символов, не включающая пробелы.
+\item Напишите программу, выводящую на экран все слова из строки, имеющие длину $n$ (вводится с клавиатуры). Под словом понимается любая последовательность символов, не включающая пробелы.
+\item Напишите программу, проверяющую, входит ли в строку запись натурального числа, превышающего 999.
+\item Напишите программу, которая в данной строке заменяет все вхождения слова <<МГКИТ>> на колледж, и удаляющую слово <<ВУЗ>>.
+\end{enumerate}
+
+\subsection*{Список заданий, требующих написание программ по темам второй половины курса}
+\subsubsection*{Написание программ для работы с записями}
+\begin{enumerate}
+      \item С клавиатуры вводится информация о компьютерах: марка, производитель, цена. Вывести на экран все компьютеры дешевле 10000 рублей.
+      \item С клавиатуры вводится информация об учащихся: фамилия, имя и оценка по информатике. Вывести на экран всех учащихся, фамилия которых
+	    начинается с буквы А.
+      \item С клавиатуры вводится информация об олимпиадах: название, количество участников, город проведения. Вывести на экран информацию об
+	    олимпиадах, проводимых в Москве с количеством участников не менее 100.
+      \item С клавиатуры вводится информация о книгах: автор, название, количество страниц. Вывести на экран список книг, 
+	    у которых количество страниц меньше среднего.
+      \item с клавиатуры вводится информация о компьютерах: марка, производитель, цена. Вывести на экран все компьютеры дороже 10000 рублей.
+      \item с клавиатуры вводится информация об учащихся: фамилия, имя и оценка по информатике. Вывести на экран всех учащихся, фамилия которых
+	    начинается с буквы Б.
+      \item с клавиатуры вводится информация об олимпиадах: название, количество участников, город проведения. Вывести на экран информацию об
+	    олимпиадах, проводимых в Москве с количеством участников более 100.
+      \item с клавиатуры вводится информация о книгах: автор, название, количество страниц. Вывести на экран список книг, 
+	    у которых количество страниц больше среднего.
+      \item с клавиатуры вводится информация о телефонах: марка, производитель, цена. Вывести на экран все телефоны дороже 3000 рублей.
+      \item с клавиатуры вводится информация о преподавателях: фамилия, имя и предмет. Вывести на экран всех преподавателей, фамилия которых
+	    начинается с буквы А.
+      \item с клавиатуры вводится информация о банках: название, размер уставного капитала, город регистрации. Вывести на экран информацию о
+	    Московских банках с уставным капиталам более 1000 млн рублей.
+      \item с клавиатуры вводится информация о фильмах: киностудия, название, длительность. Вывести на экран список фильмов, 
+	    у которых длительность выше среднего.
+\end{enumerate}
+\subsubsection*{Программы, предназначенные для работы со списками}
+\begin{enumerate}
+      \item Напишите фрагмент программы, осуществляющей суммирование чисел, хранящихся в односвязном списке. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, осуществляющей проверку, хранится ли в односвязном списке число, введенное с клавиатуры. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, предназначенной для нахождения произведения элементов односвязного списка. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, предназначенной для нахождения максимального элемента односвязного списка. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, предназначенной для нахождения минимального элемента односвязного списка. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, предназначенной для нахождения количества четных чисел, хранящихся в односвязном списке. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, предназначенной для нахождения количества нечетных чисел, хранящихся в односвязном списке. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, предназначенной для заполнения пустого (то есть first=nil) односвязанного списка числами Фибоначчи с первого по $n$-ый ($n$
+вводится с клавиатуры). Числа Фибоначчи -- это последовательность, начинающаяся с двух единиц; а каждое
+следующее число в ней равно сумме двух чисел стоящих перед ним (таким образом последовательность начинается так: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55). При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, удаляющий из списка элементы, равные нулю. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, удаляющий из списка положительные элементы. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+      \item Напишите фрагмент программы, удаляющий из списка отрицательные элементы. При этом список описывается
+            следующей последовательностью предложений языка Паскаль:
+\begin{lstlisting}
+ type PItem=^TItem;
+      TItem=record
+        el: integer;
+        next: PItem;
+      end;
+ var first: PItem;
+\end{lstlisting}
+\end{enumerate}
+
+\subsubsection*{Программы, предназначенные для работы с файлами}
+\begin{enumerate}
+\item Напишите программу, которая считывает из типизированного файла, хранящего значения типа integer, все значения и выводит на экран
+их сумму
+\item Напишите программу, которая считывает из типизированного файла, хранящего значения типа integer, все значения и выводит на экран
+их произведение
+\item Напишите программу, которая считывает из типизированного файла, хранящего значения типа integer, все значения и выводит на экран
+максимальное из них
+\item Напишите программу, которая считывает из типизированного файла, хранящего значения типа integer, все значения и выводит на экран
+минимальное из них
+\item Напишите программу, которая записывает в типизированный файла, хранящий значения типа integer, первые $n$ (членов последовательности
+Фибоначчи ($n$ вводится с клавиатуры). Числа Фибоначчи -- это последовательность, начинающаяся с двух единиц; а каждое
+следующее число в ней равно сумме двух чисел стоящих перед ним (таким образом последовательность начинается так: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55). 
+\item Напишите программу, которая выводит на экран максимальную оценку в группе среди учащихся. Информация хранится в текстовом файле,
+каждая строка которой имеет следующий формат:\\
+\textit{Фамилия} \textit{Оценка}
+
+Фамилия -- последовательность букв (заглавных и строчных) латинского алфавита; оценка -- число от 1 до 5. Между фамилией
+и оценкой стоит ровно один пробел. Пример файла:
+
+\begin{verbatim}
+Иванов 5
+Петров 4
+Сидоров 3
+\end{verbatim}
+\item Напишите программу, которая выводит на экран минимальную оценку в группе среди учащихся. Информация хранится в текстовом файле,
+каждая строка которой имеет следующий формат:\\
+\textit{Фамилия} \textit{Оценка}
+
+Фамилия -- последовательность букв (заглавных и строчных) латинского алфавита; оценка -- число от 1 до 5. Между фамилией
+и оценкой стоит ровно один пробел. Пример файла:
+
+\begin{verbatim}
+Иванов 5
+Петров 4
+Сидоров 3
+\end{verbatim}
+\item Напишите программу, которая выводит на экран среднее арифметическое оценок в группе среди учащихся. Информация хранится в текстовом файле,
+каждая строка которой имеет следующий формат:\\
+\textit{Фамилия} \textit{Оценка}
+
+Фамилия -- последовательность букв (заглавных и строчных) латинского алфавита; оценка -- число от 1 до 5. Между фамилией
+и оценкой стоит ровно один пробел. Пример файла:
+
+\begin{verbatim}
+Иванов 5
+Петров 4
+Сидоров 3
+\end{verbatim}
+
+\item Бестиповый файл имеет следующую структуру:
+
+\begin{tabular}{||c||c|c|c|c|c||}
+\hline
+количество байт&1 байт&несколько байт&1 байт&несколько байт&\dots\\
+\hline
+что хранится&тип числа&значение&тип числа&значение&\dots\\
+\hline
+\end{tabular}
+
+При этом тип числа равен $0$, если последующее значение имеет тип integer; $1$ -- если  longint. Значение занимает 
+столько байт, сколько занимает значение типа integer или longint соответственно. Напишите программу, считывающую данный 
+файл, и выводящую на экран сумму чисел.
+\item Бестиповый файл имеет следующую структуру:
+
+\begin{tabular}{||c||c|c|c|c|c||}
+\hline
+количество байт&1 байт&несколько байт&1 байт&несколько байт&\dots\\
+\hline
+что хранится&тип числа&значение&тип числа&значение&\dots\\
+\hline
+\end{tabular}
+
+При этом тип числа равен $0$, если последующее значение имеет тип integer; $1$ -- если  longint. Значение занимает 
+столько байт, сколько занимает значение типа integer или longint соответственно. Напишите программу, считывающую данный 
+файл, и выводящую на экран произведение чисел.
+
+ \item Даны два типизированных файла целых чисел. Записать в третий файл целых чисел числа из исходных файлов
+в следующем порядке: первое число первого файла, первое число второго файла, второе число первого файла, второе число 
+второго файла и т. д. пока не закончится любой из данных файлов.
+ \item Даны два типизированных файла целых чисел. Записать в третий текстовый файл числа из исходных файлов
+в следующем порядке: первое число первого файла, первое число второго файла, второе число первого файла, второе число 
+второго файла и т. д. пока не закончится любой из данных файлов. Каждое число в выходном файле должно располагаться
+на отдельной строке.
+ \item Дан типизированный файл целых чисел. Записать в первый выходной файл все числа, стоящие на нечетных 
+позициях в файле, а в другой выходной файл -- на чётных.
+ \item Даны два типизированных файла целых чисел. Записать в третий файл целых чисел суммы
+соответствующих чисел из исходных файлов, пока не закончится любой из данных файлов.
+ \item Даны два типизированных файла целых чисел. Записать в третий текстовый файл целых чисел суммы
+соответствующих чисел из исходных файлов, пока не закончится любой из данных файлов. Каждое число в выходном файле должно располагаться
+на отдельной строке.
+ \item Дан файл целых чисел. В третий файл записать следующую информацию: очередное число исходного файла
+и сколько раз оно встретилось подряд. Пример: в исходном файле хранятся числа 2;2;2;3;3;2; тогда в результирующем
+файле должны быть записаны числа 2;3;3;2;2;1.
+ \item Даны два файла: файл целых чисел и файл логических значений. В выходной файл целых чисел записать
+только те числа из первого исходного файла, которым соответствует значение true во втором файле. 
+ \item Даны два файла: файл целых чисел и файл значений перечислимого типа \verb|(vInc,vDec,vConst)|. В
+результирующий файл целых чисел запишите числа -- результаты операций над числами исходного файла. Операции закодированы
+соответствующими значениями второго файла: \verb|vInc| -- увеличение на $1$; \verb|vDec| -- уменьшение на $1$; 
+\verb|vConst| -- отсутствие изменения числа.  Запись прекращается, когда оканчивается любой из входных
+файлов.
+ \item Дан файл целых чисел. Четные числа запишите в один выходной файл, а нечетные -- в другой.
+\item Дан текстовый файл, в котором записаны целые числа, разделенные одним или несколькими пробелами построчно.
+Выведите на экран наибольшее из средних арифметических чисел, записанных в одной строке.
+\item Дан текстовый файл, в котором записаны целые числа, разделенные одним или несколькими пробелами построчно.
+Выведите на экран максимальное среди минимальных чисел строк.
+
+\end{enumerate}
+
+Преподаватель \underline{\hspace{2cm}} Александров Р. В.
+
+\end{document}

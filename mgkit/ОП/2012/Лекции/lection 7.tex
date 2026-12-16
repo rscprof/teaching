@@ -1,0 +1,132 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{fancyhdr}
+\usepackage[margin=0.5cm,includehead]{geometry}
+\usepackage{listings}
+\usepackage{hhline}
+\lstset{language=Pascal}
+\lhead{ОАИП}  
+\chead{\thepage}
+\rhead{Лекция №7}
+\pagestyle{fancy}
+\begin{document}
+{\Large \bfseries \centering 
+Лекция №7
+\normalfont 
+20.10.11
+
+}
+
+{\centering
+2-х мерные массивы
+
+}
+
+\verb| var a: array [ 1...5, boolean] of integer; |
+        \verb|  array [1...5] of array [boolean] of integer; |
+
+a [2] [false]
+
+a [2,false]
+
+\begin{lstlisting}
+
+const maxn=10;
+var a:array [1...maxn, 1...maxn] of integer;
+                     i,j,n,m,max,min: integer;
+begin
+  write('input kol-vo strok');
+  repeat
+    readln(m); 
+    if (  m<1) or (m>maxn) then write('never vvod, povt');
+    until (m>=1) and (m<=maxn);
+  write('input kol-vo slotb');
+  repeat
+    readln(n);
+    if (n<1) and (n>-maxn) then write('neverni, povtorite');
+  until (n>=1) and (n<=maxn);
+  FOR i:=1 to m do
+     FOR j:=1 to n do
+     begin
+       write('a[',i,',',j,']=');
+       readln(a[i,j]);
+     end;
+     FOR i:=1 to m do
+     begin
+       max:= a[i,1];
+       FOR j:=2 to n do
+       if a[i,j]> max then max:= a[i,j];
+         if i=1 then min:=max
+         else if min>max then min:= max;
+     end;
+     writeln('min max element in stroke',min);
+     FOR i:=1 to m do
+       FOR j:=1 to n do
+         if a[i,j]=j then a[i,j]:=j
+           FOR i:=1 to m do
+           begin
+             FOR j:=1 to n do write (a[i,j]:6);
+               writeln;
+           end;
+end. 
+
+\end{lstlisting}
+
+{\centering
+Многомерные массивы
+
+}
+
+Оценки в массиве
+
+\begin{lstlisting}
+
+const n students=33; max=100
+var a: array[ 1...nstudents,(autumn, lent),(oaip, pppn)
+                    1 ...maxn] of 2...5;
+
+\end{lstlisting}
+
+{\centering
+Метод простого выбора
+
+}
+
+В массиве ищется наименьший элемент
+
+7 2 10 4 0
+
+Ищется минимальнй элемент, начиная со второго
+
+0 2 10 4 7
+
+Ищется минимальный элемент, начиная с 4
+
+0 2 4 10 7
+
+Ищется минимальный среди последних 2-х
+
+0 2 4 7 10
+
+a- массив
+
+n - кол-во элементов
+
+\begin{lstlisting}
+
+var i,j,m,c: integer;
+  FOR i:=1 to n-1 do
+    begin
+      m:=i
+      FOR j:=i+1 to n do
+        IF a[j] < a[m] then m:=j;
+        c:=a[a];
+        a[i]:=a[m];
+        a[m]:=c;
+    end;
+end.
+
+\end{lstlisting}       
+
+\end{document}

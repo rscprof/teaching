@@ -1,0 +1,26 @@
+Напишите, что выведет следующая программа на экран. Подробно объясните способ решения этой задачи.
+\begin{lstlisting}[multicols=2]
+type pt=^t;
+  t=record
+  e: integer;
+  n: pt;
+end;
+var
+p,p2: pt;
+i: integer;
+begin
+  new (p);
+  p^.e:=1;
+  p^.n:=nil;
+  for i:=2 to 3 do begin
+    new (p2);
+    p2^.e:=p^.e*4;
+    p2^.n:=p;
+    p:=p2;
+  end;
+  while (p<>nil) do begin
+    writeln (p^.e);
+    p:=p^.n;
+  end;
+end.
+\end{lstlisting}

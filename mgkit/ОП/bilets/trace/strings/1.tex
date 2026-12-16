@@ -1,0 +1,19 @@
+Опишите, для чего предназначена следующая программа.
+Приведите несколько примеров ее работы (каков будет результат при вводе конкретных 
+исходных данных) и сформулируйте общее правило. Подробно опишите свое решение.
+\begin{lstlisting}
+var i: integer;
+    b: boolean;
+    s: string;
+    j: integer;
+begin
+  readln(s);
+  b:=false;j:=0;
+  for i:=1 to length(s) do
+    if b and (s[i]=' ') 
+		then b:=false 
+    else if (not b) and (s[i]<>' ') 
+	then begin b:=true;j:=j+1;end;
+  writeln(j);
+end.
+\end{lstlisting}
