@@ -28,8 +28,23 @@ EXCLUDE_DIRS = {
     "ПП-СР1-2014_2015",          # student coursework, surnames in filenames/content
 }
 EXCLUDE_FILES = {
-    os.path.join("ОП", "2013", "for_parents.tex"),   # student full name + grades
-    os.path.join("ОП", "2014", "parents.txt"),       # student surnames + comments
+    os.path.join("ОП", "2013", "for_parents.tex"),   # ФИО студента + оценки
+    os.path.join("ОП", "2014", "parents.txt"),       # фамилии студентов + комментарии
+}
+
+# Технические исходники (.txt), содержимое которых уже опубликовано PDF-файлом
+# того же каталога (скомпилированы из TeX-фрагментов / \item-списков). PDF —
+# результат, исходники ничего не добавляют и засоряют указатели.
+TECH_SOURCE_COVERED = {
+    os.path.join("ОС", "bilets", "teor.txt"),
+    os.path.join("ОС", "bilets", "questions.txt"),
+    os.path.join("ОС", "bilets", "practice.txt"),
+    os.path.join("ОСиС", "bilets", "teor.txt"),
+    os.path.join("ОСиС", "bilets", "questions.txt"),
+    os.path.join("ОСиС", "bilets", "practice.txt"),
+    os.path.join("ОСиС", "bilets_206", "teor.txt"),
+    os.path.join("ОСиС", "bilets_206", "questions.txt"),
+    os.path.join("ОСиС", "bilets_206", "practice.txt"),
 }
 
 # extensions never listed on the pages (build helpers and Office sources —
@@ -65,8 +80,8 @@ DIR_LABELS = {
     "ОП/2023": ("2023 год", "сборник практических работ для ИСП (09.02.07)"),
     "ОП/bilets": ("Программы к экзаменационным билетам", "трассировки на Паскале: массивы, списки, указатели"),
     "ОС/bilets": ("Билеты и вопросы к экзамену", "вопросы, практика, теория, шаблон билета"),
-    "ОСиС/bilets": ("Билеты и вопросы к экзамену", "набор вопросов 208, практика, шаблоны"),
-    "ОСиС/bilets_206": ("Билеты и вопросы к экзамену (206)", "наборы вопросов 206 и 208, практика, шаблоны"),
+    "ОСиС/bilets": ("Билеты и вопросы к экзамену", "наборы вопросов к экзамену"),
+    "ОСиС/bilets_206": ("Билеты и вопросы к экзамену (206)", "наборы вопросов 206 и 208"),
     "СП/2021 bilets": ("Билеты 2021 года", "экзаменационные билеты (304, 305), вопросы, практика, шаблоны"),
     "ЭОР/ОП": ("Основы программирования: лекции и задачи", "лекции 13, 18, 20–22; задачи 10–15"),
     "ЭОР/СП": ("Прикладное и системное программирование: задачи и самостоятельные работы", "задачи 1–6, темы, независимые работы, Flat Assembler"),
@@ -194,25 +209,17 @@ FILE_LABELS = {
     "ОС/practice11.pdf": "Практическая работа №11: командная строка Linux",
     "ОС/practice9_11.pdf": "Замечание к практикам 9-11 (нумерация)",
     "ОС/practice_2021.pdf": "Практическая работа №1 (2021): установка Windows и командная строка",
-    "ОС/bilets/practice.txt": "Практика",
-    "ОС/bilets/questions.pdf": "Вопросы",
-    "ОС/bilets/questions.txt": "Вопросы",
-    "ОС/bilets/teor.txt": "Теория",
+    "ОС/bilets/questions.pdf": "Вопросы к экзамену",
     # ОСиС
+    "ОСиС/bilets.pdf": "Экзаменационные билеты",
     "ОСиС/practice.txt": "Практика: обработка массива",
     "ОСиС/questions1.txt": "Вопросы: операционные системы и среды",
     "ОСиС/questions2.txt": "Вопросы: языки программирования",
-    "ОСиС/bilets/practice.txt": "Практика",
     "ОСиС/bilets/questions.pdf": "Вопросы",
-    "ОСиС/bilets/questions.txt": "Вопросы",
     "ОСиС/bilets/questions_208.pdf": "Вопросы (набор 208)",
-    "ОСиС/bilets/teor.txt": "Теория",
-    "ОСиС/bilets_206/practice.txt": "Практика",
     "ОСиС/bilets_206/questions.pdf": "Вопросы",
-    "ОСиС/bilets_206/questions.txt": "Вопросы",
     "ОСиС/bilets_206/questions_206.pdf": "Вопросы (набор 206)",
     "ОСиС/bilets_206/questions_208.pdf": "Вопросы (набор 208)",
-    "ОСиС/bilets_206/teor.txt": "Теория",
     # СП
     "СП/API_operatsionnykh_sistem.pdf": "Лекция: API операционных систем",
     "СП/Flat_assembler.pdf": "Лекция: Fasm (flat assembler)",
@@ -336,7 +343,7 @@ def excluded(rel):
     parts = rel.split(os.sep)
     if parts[0] in EXCLUDE_DIRS:
         return True
-    if rel in EXCLUDE_FILES:
+    if rel in EXCLUDE_FILES or rel in TECH_SOURCE_COVERED:
         return True
     # .cpt are bare "\input{...}" stubs (ticket assembly helpers) - never published
     if os.path.splitext(rel)[1].lower() == '.cpt':
@@ -355,6 +362,9 @@ def visible_file(d, fn):
         return False
     if fn.startswith('template'):
         return False  # internal stubs (template.tex / template_common.pdf)
+    rel = os.path.relpath(os.path.join(d, fn), DST)
+    if excluded(rel):
+        return False  # excluded by name (grades, student data, covered tech sources)
     ext = os.path.splitext(fn)[1].lower()
     if ext in HIDDEN_EXT or ext in IMAGE_EXT or ext in ARTIFACT_EXT:
         return False
