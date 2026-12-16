@@ -120,13 +120,19 @@ def excluded(rel):
     if rel in EXCLUDE_FILES:
         return True
     # .cpt are bare "\input{...}" stubs (ticket assembly helpers) - never published
-    return os.path.splitext(rel)[1].lower() == '.cpt'
+    if os.path.splitext(rel)[1].lower() == '.cpt':
+        return True
+    # _-prefixed files/dirs are stripped by Jekyll on GitHub Pages (404 there);
+    # they are legacy drafts (_p/_q1/_q2.txt duplicates), never published
+    return any(p.startswith('_') for p in parts)
 
 
 def visible_file(d, fn):
     """Whether a file in directory d should be listed."""
-    if fn.startswith('.') or fn == 'index.html':
+    if fn.startswith('.') or fn.startswith('_') or fn == 'index.html':
         return False
+    if fn.startswith('template'):
+        return False  # internal stubs (template.tex / template_common.pdf)
     ext = os.path.splitext(fn)[1].lower()
     if ext in HIDDEN_EXT or ext in IMAGE_EXT or ext in ARTIFACT_EXT:
         return False
@@ -228,6 +234,29 @@ def file_sha(path):
     return h.hexdigest()
 
 
+def transcode_utf8(path):
+    """Rewrite legacy 8-bit text files (cp1251/cp866/koi8-r) as UTF-8: browsers
+    default to UTF-8, so cp1251 sources render as mojibake otherwise."""
+    try:
+        data = open(path, 'rb').read()
+    except OSError:
+        return
+    try:
+        data.decode('utf-8')
+        return  # already utf-8
+    except UnicodeDecodeError:
+        pass
+    for enc in ('cp1251', 'cp866', 'koi8-r', 'iso8859-5'):
+        try:
+            text = data.decode(enc)
+        except UnicodeDecodeError:
+            continue
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            f.write(text)
+        print(f'  transcoded to utf-8: {os.path.relpath(path, DST)} (was {enc})')
+        return
+
+
 def sync():
     """Copy vetted sources from Nextcloud, keeping generated PDFs/indexes."""
     if not os.path.isdir(SRC):
@@ -257,6 +286,8 @@ def sync():
         if not os.path.exists(dst_p):
             copied += 1
         shutil.copy2(os.path.join(SRC, rel), dst_p)
+        if rel.lower().endswith(('.txt', '.pas')):
+            transcode_utf8(dst_p)
         # tex content changed -> drop stale CI-generated PDF so it recompiles
         if (rel.endswith('.tex') and old.get(rel) != src_files[rel]):
             gen_pdf = dst_p[:-4] + '.pdf'
@@ -327,9 +358,16 @@ def write_indexes():
         if depth:
             crumbs.append(f'<a href="{up}index.html">УКИТ</a>')
             for i, part in enumerate(parts):
-                href = "../" * (depth - i - 1) + quote(part) + "/index.html"
                 lab = dir_label(os.sep.join(parts[:i + 1]))
-                crumbs.append(f'<a href="{href}">{lab[0] if lab else part}</a>')
+                label = lab[0] if lab else part
+                if i == depth - 1:
+                    crumbs.append(label)  # current page: plain text, not a self-link
+                else:
+                    # climbing depth-i-1 levels from the page dir already lands on
+                    # this crumb's own directory; appending the part name doubled
+                    # the segment (ОП/ОП/index.html -> 404)
+                    href = "../" * (depth - i - 1) + "index.html"
+                    crumbs.append(f'<a href="{href}">{label}</a>')
         items = []
         for d in sorted(dirs, key=_sort_key):
             if not has_content(os.path.join(root, d)):

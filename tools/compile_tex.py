@@ -27,19 +27,38 @@ AUX_EXT = ('.aux', '.log', '.out', '.toc', '.fls', '.fdb_latexmk',
 
 
 def pick_engine(dirpath, text):
-    # local .cls / template fragments may pull in fontspec/xltxtra etc.
-    # (e.g. bilets.cls \documentclass{bilets} -> requires XeTeX)
-    aux = text
-    try:
-        for a in sorted(os.listdir(dirpath)):
-            if a.endswith('.cls') or (a.startswith('template') and a.endswith('.tex')):
-                try:
-                    with open(os.path.join(dirpath, a), encoding='utf-8', errors='replace') as af:
-                        aux += af.read()
-                except OSError:
-                    pass
-    except OSError:
-        pass
+    # Follow the document's *actual* local dependencies: \documentclass{X} pulls
+    # in X.cls, \input/\include pull in F.tex (recursively). Scanning the whole
+    # directory instead dragged XeLaTeX into plain pdflatex docs that merely sit
+    # next to a fontspec-using .cls (questions.tex beside bilets.cls) -- and
+    # XeLaTeX without fontspec mangles T2A Cyrillic into blank glyphs.
+    blobs = [text]
+    seen = set()
+    i = 0
+    while i < len(blobs):
+        # strip comments so commented-out inputs/documentclass don't count
+        code = '\n'.join(re.split(r'(?<!\\)%', line, maxsplit=1)[0]
+                         for line in blobs[i].splitlines())
+        i += 1
+        deps = []
+        for m in re.finditer(r'\\documentclass(?:\[[^\]]*\])?\{([^}]+)\}', code):
+            for name in m.group(1).split(','):
+                deps.append(name.strip() + '.cls')
+        for m in re.finditer(r'\\(?:input|include)\{([^}]+)\}', code):
+            name = m.group(1).strip()
+            deps.append(name if name.endswith('.tex') else name + '.tex')
+        for name in deps:
+            p = os.path.join(dirpath, name)
+            rp = os.path.realpath(p)
+            if rp in seen or not os.path.exists(p):
+                continue
+            seen.add(rp)
+            try:
+                with open(p, encoding='utf-8', errors='replace') as af:
+                    blobs.append(af.read())
+            except OSError:
+                pass
+    aux = '\n'.join(blobs)
     if re.search(r'fontspec|polyglossia|xltxtra|unicode-math|RequireXeTeX', aux):
         return 'xelatex'
     if re.search(r'\\usepackage(\[.*\])?\{pstricks|\\usepackage(\[.*\])?\{pst-', aux):
@@ -81,6 +100,11 @@ def main():
         basenames = set(files)
         for fn in sorted(files):
             if not fn.endswith('.tex'):
+                continue
+            if fn.startswith('template'):
+                # internal stubs with |PROBLEM_x| / |INCLUDE| placeholders --
+                # never standalone material (compiled they render placeholder junk)
+                skipped.append(rel + ' (template)')
                 continue
             src = os.path.join(dirpath, fn)
             rel = os.path.relpath(src, TARGET)
