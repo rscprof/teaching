@@ -68,9 +68,9 @@ DIR_LABELS = {
     "ОСиС/bilets": ("Билеты и вопросы к экзамену", "набор вопросов 208, практика, шаблоны"),
     "ОСиС/bilets_206": ("Билеты и вопросы к экзамену (206)", "наборы вопросов 206 и 208, практика, шаблоны"),
     "СП/2021 bilets": ("Билеты 2021 года", "экзаменационные билеты (304, 305), вопросы, практика, шаблоны"),
-    "ЭОР/ОП": ("Основы программирования", "лекции 13, 18, 20–22; задачи 10–15"),
-    "ЭОР/СП": ("Прикладное и системное программирование", "задачи 1–6, темы, независимые работы, Flat Assembler"),
-    "ЭОР/РМП": ("Разработка мобильных приложений", "задачи 1–16"),
+    "ЭОР/ОП": ("Основы программирования: лекции и задачи", "лекции 13, 18, 20–22; задачи 10–15"),
+    "ЭОР/СП": ("Прикладное и системное программирование: задачи и самостоятельные работы", "задачи 1–6, темы, независимые работы, Flat Assembler"),
+    "ЭОР/РМП": ("Разработка мобильных приложений: практические задания", "задачи 1–16"),
     "ЭОР/МДК.05.02": ("МДК.05.02", "лабораторные (UML-диаграммы, генерация кода), практические, задачи"),
     "ОП/2012/Лекции": ("Лекции", "лекции по основам программирования (PDF, тексты, программы)"),
     "ОП/2012/КР": ("Контрольные работы", "варианты контрольных работ 2012 года"),
@@ -88,6 +88,8 @@ DIR_LABELS = {
 
 # explicit, human-readable captions for files whose names are opaque
 FILE_LABELS = {
+    # корень сайта
+    "Квал/bilets.pdf": "Билеты квалификационного экзамена",
     # ОП — уровень курса
     "ОП/exam.pdf": "Экзаменационные материалы (2018)",
     "ОП/ktp.pdf": "Календарно-тематический план",
@@ -163,9 +165,9 @@ FILE_LABELS = {
     "ОП/2019/20131009.pdf": "Опросник (5 декабря 2019)",
     "ОП/2019/kr_1_2.pdf": "Контрольная работа (осень 2019/2020)",
     "ОП/2019/mkr4_2015_203.pdf": "Письменный опрос (28.11.2019, П-203)",
-    # ОП/2022, ОП/2023 — ИСП
-    "ОП/2022/problems_for_isp.pdf": "Сборник практических работ для ИСП (09.02.07)",
-    "ОП/2023/problems_for_isp.pdf": "Сборник практических работ для ИСП (09.02.07)",
+    # ОП/2022, ОП/2023 — ИСП (разные редакции сборников)
+    "ОП/2022/problems_for_isp.pdf": "Сборник практических работ для ИСП (09.02.07), 2022",
+    "ОП/2023/problems_for_isp.pdf": "Сборник практических работ для ИСП (09.02.07), 2023",
     # ОП/bilets/trace — программы для трассировки
     "ОП/bilets/trace/arrays/1.pas": "Программа 1",
     "ОП/bilets/trace/arrays/2.pas": "Программа 2",
@@ -178,8 +180,8 @@ FILE_LABELS = {
     "ОП/bilets/trace/arrays/12.pas": "Программа 12",
     "ОП/bilets/trace/arrays/13.pas": "Программа 13",
     "ОП/bilets/trace/arrays/14.pas": "Программа 14",
-    "ОП/bilets/trace/lists/1.pas": "Программа 1",
-    "ОП/bilets/trace/pointers/5.pas": "Программа 5",
+    "ОП/bilets/trace/lists/1.pas": "Программа 1 (списки)",
+    "ОП/bilets/trace/pointers/5.pas": "Программа 5 (указатели)",
     # ОС
     "ОС/files.pdf": "Файловые системы и управление файлами",
     "ОС/mkr1_2019_20x.pdf": "Письменный опрос №1 (13.12.2018), вариант 1",
@@ -592,8 +594,27 @@ def write_indexes():
                     href = "../" * (depth - i - 1) + "index.html"
                     crumbs.append(f'<a href="{href}">{label}</a>')
         items = []
+        # file links: direct files + the single file of a one-file folder
+        # (a folder holding exactly one file is shown as that file itself)
+        links = []  # (href, label, size, fname)
+        vis = sorted((f for f in files if visible_file(root, f)), key=_sort_key)
+        for f in vis:
+            links.append((quote(f), base_label(root, f, rel),
+                          human_size(os.path.getsize(os.path.join(root, f))), f))
         for d in sorted(dirs, key=_sort_key):
-            if not has_content(os.path.join(root, d)):
+            dpath = os.path.join(root, d)
+            if not has_content(dpath):
+                continue
+            d_vis = [f for f in os.listdir(dpath) if visible_file(dpath, f)]
+            d_subs = [s for s in os.listdir(dpath)
+                      if not s.startswith('.')
+                      and os.path.isdir(os.path.join(dpath, s))
+                      and has_content(os.path.join(dpath, s))]
+            if len(d_vis) == 1 and not d_subs:
+                fn = d_vis[0]
+                rel_sub = os.path.join(rel, d) if rel != "." else d
+                links.append((f"{quote(d)}/{quote(fn)}", base_label(dpath, fn, rel_sub),
+                              human_size(os.path.getsize(os.path.join(dpath, fn))), fn))
                 continue
             lab = dir_label(os.path.join(rel, d) if rel != "." else d)
             if lab:
@@ -602,22 +623,18 @@ def write_indexes():
                              f'<span class="size">{desc}</span></li>')
             else:
                 items.append(f'<li><a class="dir" href="{quote(d)}/index.html">📁 {d}/</a></li>')
-        vis = sorted((f for f in files if visible_file(root, f)), key=_sort_key)
-        labels = {f: base_label(root, f, rel) for f in vis}
         counts = {}
-        for f in vis:
-            counts[labels[f]] = counts.get(labels[f], 0) + 1
-        for f in vis:
-            lab = labels[f]
+        for _, lab, _, _ in links:
+            counts[lab] = counts.get(lab, 0) + 1
+        for href, lab, size, fn in links:
             if counts[lab] > 1:  # same title twice -> append a distinguishing token
-                stem, ext = os.path.splitext(f)
+                stem, ext = os.path.splitext(fn)
                 nums = re.findall(r'\d+', stem)
                 if nums and not any(n in lab for n in nums):
                     lab = f"{lab} {nums[-1]}"
                 else:
                     lab = f"{lab} ({ext.lstrip('.')})"
-            size = human_size(os.path.getsize(os.path.join(root, f)))
-            items.append(f'<li><a href="{quote(f)}">{lab}</a>'
+            items.append(f'<li><a href="{href}">{lab}</a>'
                          f'<span class="size">{size}</span></li>')
         if rel == ".":
             title = "УКИТ — материалы курсов"
