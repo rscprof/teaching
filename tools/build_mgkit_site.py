@@ -38,7 +38,8 @@ HIDDEN_EXT = {'.cls', '.sh', '.py', '.docx', '.doc'}
 # images and TeX intermediate artifacts are assets, not downloadable documents
 IMAGE_EXT = {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.bmp', '.webp', '.ico'}
 ARTIFACT_EXT = {'.xdv', '.aux', '.log', '.out', '.toc', '.lof', '.lot',
-                '.fls', '.fdb_latexmk', '.ps', '.dvi', '.gz', '.bbl', '.blg'}
+                '.fls', '.fdb_latexmk', '.ps', '.dvi', '.gz', '.bbl', '.blg',
+                '.idx', '.ilg', '.ind'}
 
 COURSE_TITLES = {
     "ОП":        ("Основы программирования", "лекции, экзаменационные билеты, задачи, рабочие программы"),
@@ -50,6 +51,32 @@ COURSE_TITLES = {
     "ЭОР":       ("Электронные образовательные ресурсы", "лекции, задачи и практики по курсам ОП, СП, РМП, МДК.05.02"),
     "about_pks": ("О специальностях", "презентации о специальностях ПКС (09.02.03) и ИСП (09.02.07)"),
 }
+
+# descriptive display names for nested folders (raw dir names are cryptic)
+DIR_LABELS = {
+    "ОП/2012": ("2012 год", "лекции, контрольные работы, экзаменационные билеты"),
+    "ОП/2013": ("2013 год", "лекции, контрольные работы, задачи, МКР, экзаменационные билеты"),
+    "ОП/2014": ("2014 год", "экзаменационные билеты, материалы экзамена, МКР"),
+    "ОП/2015": ("2015 год", "письменные опросы (группа П-203)"),
+    "ОП/2019": ("2019 год", "опросники, контрольная работа, письменные опросы"),
+    "ОП/2022": ("2022 год", "сборник практических работ для ИСП (09.02.07)"),
+    "ОП/2023": ("2023 год", "сборник практических работ для ИСП (09.02.07)"),
+    "ОП/bilets": ("Программы к экзаменационным билетам", "трассировки на Паскале: массивы, списки, указатели"),
+    "ОС/bilets": ("Билеты и вопросы к экзамену", "вопросы, практика, теория, шаблон билета"),
+    "ОСиС/bilets": ("Билеты и вопросы к экзамену", "набор вопросов 208, практика, шаблоны"),
+    "ОСиС/bilets_206": ("Билеты и вопросы к экзамену (206)", "наборы вопросов 206 и 208, практика, шаблоны"),
+    "СП/2021 bilets": ("Билеты 2021 года", "экзаменационные билеты (304, 305), вопросы, практика, шаблоны"),
+    "ЭОР/ОП": ("Основы программирования", "лекции 13, 18, 20–22; задачи 10–15"),
+    "ЭОР/СП": ("Прикладное и системное программирование", "задачи 1–6, темы, независимые работы, Flat Assembler"),
+    "ЭОР/РМП": ("Разработка мобильных приложений", "задачи 1–16"),
+    "ЭОР/МДК.05.02": ("МДК.05.02", "лабораторные (UML-диаграммы, генерация кода), практические, задачи"),
+}
+
+
+def dir_label(rel):
+    """(name, desc) display label for a directory rel, or None."""
+    rel = rel.replace(os.sep, "/")
+    return DIR_LABELS.get(rel) or COURSE_TITLES.get(rel)
 
 PAGE_TMPL = """<!doctype html>
 <html lang="ru">
@@ -90,7 +117,10 @@ def excluded(rel):
     parts = rel.split(os.sep)
     if parts[0] in EXCLUDE_DIRS:
         return True
-    return rel in EXCLUDE_FILES
+    if rel in EXCLUDE_FILES:
+        return True
+    # .cpt are bare "\input{...}" stubs (ticket assembly helpers) - never published
+    return os.path.splitext(rel)[1].lower() == '.cpt'
 
 
 def visible_file(d, fn):
@@ -298,13 +328,15 @@ def write_indexes():
             crumbs.append(f'<a href="{up}index.html">УКИТ</a>')
             for i, part in enumerate(parts):
                 href = "../" * (depth - i - 1) + quote(part) + "/index.html"
-                crumbs.append(f'<a href="{href}">{part}</a>')
+                lab = dir_label(os.sep.join(parts[:i + 1]))
+                crumbs.append(f'<a href="{href}">{lab[0] if lab else part}</a>')
         items = []
         for d in sorted(dirs, key=_sort_key):
             if not has_content(os.path.join(root, d)):
                 continue
-            if rel == "." and d in COURSE_TITLES:
-                name, desc = COURSE_TITLES[d]
+            lab = dir_label(os.path.join(rel, d) if rel != "." else d)
+            if lab:
+                name, desc = lab
                 items.append(f'<li><a class="dir" href="{quote(d)}/index.html">📁 {name}</a>'
                              f'<span class="size">{desc}</span></li>')
             else:
@@ -326,7 +358,11 @@ def write_indexes():
             size = human_size(os.path.getsize(os.path.join(root, f)))
             items.append(f'<li><a href="{quote(f)}">{lab}</a>'
                          f'<span class="size">{size}</span></li>')
-        title = "УКИТ — материалы курсов" if rel == "." else rel.replace(os.sep, " / ")
+        if rel == ".":
+            title = "УКИТ — материалы курсов"
+        else:
+            lab = dir_label(rel)
+            title = lab[0] if lab else rel.replace(os.sep, " / ")
         html = PAGE_TMPL.format(title=title, crumbs=" → ".join(crumbs), items="\n".join(items))
         with open(os.path.join(root, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(html)
